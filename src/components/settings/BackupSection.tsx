@@ -282,10 +282,10 @@ export default function BackupSection() {
   return (
     <div className="space-y-6 select-none">
       <div>
-        <h3 className="text-base font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
+        <h3 className="text-base font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
           {t("backup.title")}
         </h3>
-        <p className="text-sm text-[#444746] dark:text-[#C4C7C5] mt-1">
+        <p className="text-sm text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] mt-1">
           {t("backup.description")}
         </p>
       </div>
@@ -293,30 +293,30 @@ export default function BackupSection() {
       {/* Source folders Card */}
       <div
         id="backup-folders"
-        className="p-6 bg-white dark:bg-[#0c0d0f] border border-slate-200/90 dark:border-white/[0.06] rounded-2xl space-y-4 shadow-xs">
+        className="p-6 bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] border border-slate-200/90 dark:border-white/[0.06] rounded-2xl space-y-4 shadow-xs">
         <div className="flex items-start gap-3.5">
-          <div className="h-10 w-10 rounded-full bg-[#C2E7FF]/60 dark:bg-[#004A77]/40 border border-[#0B57D0]/20 dark:border-[#1a73e8]/20 flex items-center justify-center text-[#0B57D0] dark:text-[#8ab4f8] shrink-0 mt-0.5">
+          <div className="h-10 w-10 rounded-full bg-[color:var(--c-C2E7FF)]/60 dark:bg-[color:var(--c-004A77)]/40 border border-[color:var(--c-0B57D0)]/20 dark:border-[color:var(--c-1A73E8)]/20 flex items-center justify-center text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] shrink-0 mt-0.5">
             <Folder className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0 space-y-3">
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
+              <h4 className="text-sm font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                 {t("backup.folders.title")}
               </h4>
-              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#060709] border border-transparent dark:border-white/[0.06] text-[#444746] dark:text-[#C4C7C5]">
+              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[color:var(--c-060709)] border border-transparent dark:border-white/[0.06] text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
                 {paths.length}/{MAX_FOLDERS}
               </span>
               {isSaving && (
-                <span className="text-[11px] text-[#747775] italic">
+                <span className="text-[0.6875rem] text-[color:var(--c-747775)] italic">
                   {t("backup.folders.saving")}
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#444746] dark:text-[#C4C7C5] leading-relaxed">
+            <p className="text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] leading-relaxed">
               {t("backup.folders.description")}
             </p>
             {paths.length === 0 ? (
-              <p className="text-xs text-[#747775] italic py-1">
+              <p className="text-xs text-[color:var(--c-747775)] italic py-1">
                 {t("backup.folders.empty")}
               </p>
             ) : (
@@ -324,11 +324,11 @@ export default function BackupSection() {
                 {paths.map((p) => (
                   <li
                     key={p}
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060709] border border-slate-200/70 dark:border-white/[0.06] text-xs"
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[color:var(--c-060709)] border border-slate-200/70 dark:border-white/[0.06] text-xs"
                   >
-                    <Folder className="h-4 w-4 text-[#0B57D0] dark:text-[#8ab4f8] shrink-0" />
+                    <Folder className="h-4 w-4 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] shrink-0" />
                     <span
-                      className="flex-1 truncate font-mono text-[11px] text-[#1F1F1F] dark:text-[#E3E3E3]"
+                      className="flex-1 truncate font-mono text-[0.6875rem] text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]"
                       title={p}
                     >
                       {p}
@@ -336,7 +336,7 @@ export default function BackupSection() {
                     <button
                       type="button"
                       onClick={() => removeFolder(p)}
-                      className="h-6 w-6 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center text-[#747775] hover:text-rose-600 transition-colors"
+                      className="h-6 w-6 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center text-[color:var(--c-747775)] hover:text-rose-600 transition-colors"
                       aria-label={t("backup.remove", { item: p })}
                     >
                       <X className="h-3.5 w-3.5" />
@@ -353,7 +353,7 @@ export default function BackupSection() {
                 disabled={paths.length >= MAX_FOLDERS}
                 className="rounded-full text-xs font-medium border-slate-300 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 cursor-pointer h-9 px-4"
               >
-                <FolderPlus className="h-3.5 w-3.5 mr-1.5 text-[#0B57D0] dark:text-[#8ab4f8]" />
+                <FolderPlus className="h-3.5 w-3.5 mr-1.5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
                 {t("backup.folders.add")}
               </Button>
               {!isMobilePlatform() && (
@@ -361,7 +361,7 @@ export default function BackupSection() {
                   type="button"
                   onClick={() => setFolderDialogOpen(true)}
                   disabled={paths.length >= MAX_FOLDERS}
-                  className="text-xs text-[#0B57D0] dark:text-[#8ab4f8] hover:underline px-2 py-1"
+                  className="text-xs text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] hover:underline px-2 py-1"
                 >
                   {t("backup.folders.enterManually")}
                 </button>
@@ -369,19 +369,19 @@ export default function BackupSection() {
             </div>
 
             <Dialog open={folderDialogOpen} onOpenChange={setFolderDialogOpen}>
-              <DialogContent className="max-w-md p-6 bg-white dark:bg-[#161719] border border-slate-200/80 dark:border-white/[0.08] rounded-2xl">
+              <DialogContent className="max-w-md p-6 bg-[color:var(--c-surface)] dark:bg-[color:var(--c-161719)] border border-slate-200/80 dark:border-white/[0.08] rounded-2xl">
                 <DialogHeader>
-                  <DialogTitle className="text-base font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
+                  <DialogTitle className="text-base font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                     {t("backup.folders.dialog.title")}
                   </DialogTitle>
-                  <DialogDescription className="text-xs text-[#444746] dark:text-[#C4C7C5]">
+                  <DialogDescription className="text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
                     {t("backup.folders.dialog.description")}
                   </DialogDescription>
                 </DialogHeader>
 
                 {isMobilePlatform() && (
                   <div className="space-y-2 mt-2">
-                    <span className="text-xs font-medium text-[#444746] dark:text-[#C4C7C5]">
+                    <span className="text-xs font-medium text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
                       {t("backup.folders.dialog.presets")}
                     </span>
                     <div className="grid grid-cols-2 gap-2">
@@ -401,12 +401,12 @@ export default function BackupSection() {
                                 : "hover:bg-slate-50 dark:hover:bg-white/[0.04] border-slate-200/80 dark:border-white/[0.08] active:scale-[0.98]"
                             )}
                           >
-                            <Icon className="h-4 w-4 text-[#0B57D0] dark:text-[#8ab4f8] shrink-0" />
+                            <Icon className="h-4 w-4 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] shrink-0" />
                             <div className="min-w-0 flex-1 truncate">
-                              <div className="font-medium text-[#1F1F1F] dark:text-[#E3E3E3] truncate">
+                              <div className="font-medium text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] truncate">
                                 {preset.label}
                               </div>
-                              <div className="text-[10px] text-[#747775] truncate font-mono">
+                              <div className="text-[0.625rem] text-[color:var(--c-747775)] truncate font-mono">
                                 {preset.path.split("/").slice(-2).join("/")}
                               </div>
                             </div>
@@ -418,14 +418,14 @@ export default function BackupSection() {
                 )}
 
                 <div className="space-y-2 mt-3">
-                  <label className="text-xs font-medium text-[#444746] dark:text-[#C4C7C5]">
+                  <label className="text-xs font-medium text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
                     {t("backup.folders.dialog.customPath")}
                   </label>
                   <Input
                     value={manualFolderInput}
                     onChange={(e) => setManualFolderInput(e.target.value)}
                     placeholder={t("backup.folders.dialog.pathPlaceholder")}
-                    className="text-xs font-mono h-9 bg-slate-50 dark:bg-[#060709] border-slate-300 dark:border-white/[0.08]"
+                    className="text-xs font-mono h-9 bg-slate-50 dark:bg-[color:var(--c-060709)] border-slate-300 dark:border-white/[0.08]"
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         e.preventDefault();
@@ -451,7 +451,7 @@ export default function BackupSection() {
                     size="sm"
                     onClick={() => handleConfirmManualFolder()}
                     disabled={!manualFolderInput.trim()}
-                    className="rounded-full text-xs bg-[#0B57D0] hover:bg-[#0B57D0]/90 text-white"
+                    className="rounded-full text-xs bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0B57D0)]/90 text-white"
                   >
                     {t("backup.folders.dialog.add")}
                   </Button>
@@ -463,31 +463,31 @@ export default function BackupSection() {
       </div>
 
       {/* Exclude patterns Card */}
-      <div className="p-6 bg-white dark:bg-[#0c0d0f] border border-slate-200/90 dark:border-white/[0.06] rounded-2xl space-y-4 shadow-xs">
+      <div className="p-6 bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] border border-slate-200/90 dark:border-white/[0.06] rounded-2xl space-y-4 shadow-xs">
         <div className="flex items-start gap-3.5">
-          <div className="h-10 w-10 rounded-full bg-[#C2E7FF]/60 dark:bg-[#004A77]/40 border border-[#0B57D0]/20 dark:border-[#1a73e8]/20 flex items-center justify-center text-[#0B57D0] dark:text-[#8ab4f8] shrink-0 mt-0.5">
+          <div className="h-10 w-10 rounded-full bg-[color:var(--c-C2E7FF)]/60 dark:bg-[color:var(--c-004A77)]/40 border border-[color:var(--c-0B57D0)]/20 dark:border-[color:var(--c-1A73E8)]/20 flex items-center justify-center text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] shrink-0 mt-0.5">
             <FileX2 className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0 space-y-3">
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
+              <h4 className="text-sm font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                 {t("backup.excludes.title")}
               </h4>
-              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#060709] border border-transparent dark:border-white/[0.06] text-[#444746] dark:text-[#C4C7C5]">
+              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[color:var(--c-060709)] border border-transparent dark:border-white/[0.06] text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
                 {excludes.length}/{MAX_EXCLUDES}
               </span>
             </div>
-            <p className="text-xs text-[#444746] dark:text-[#C4C7C5] leading-relaxed">
+            <p className="text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] leading-relaxed">
               <Trans
                 t={t}
                 i18nKey="backup.excludes.description"
                 components={{
-                  code: <code className="text-[11px] bg-slate-100 dark:bg-[#060709] px-1.5 py-0.5 rounded border border-slate-200/60 dark:border-white/[0.06]" />,
+                  code: <code className="text-[0.6875rem] bg-slate-100 dark:bg-[color:var(--c-060709)] px-1.5 py-0.5 rounded border border-slate-200/60 dark:border-white/[0.06]" />,
                 }}
               />
             </p>
             {excludes.length === 0 ? (
-              <p className="text-xs text-[#747775] italic py-1">
+              <p className="text-xs text-[color:var(--c-747775)] italic py-1">
                 {t("backup.excludes.empty")}
               </p>
             ) : (
@@ -495,10 +495,10 @@ export default function BackupSection() {
                 {excludes.map((p) => (
                   <li
                     key={p}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#060709] border border-slate-200/70 dark:border-white/[0.06] text-xs"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[color:var(--c-060709)] border border-slate-200/70 dark:border-white/[0.06] text-xs"
                   >
                     <span
-                      className="flex-1 truncate font-mono text-[11px] text-[#1F1F1F] dark:text-[#E3E3E3]"
+                      className="flex-1 truncate font-mono text-[0.6875rem] text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]"
                       title={p}
                     >
                       {p}
@@ -506,7 +506,7 @@ export default function BackupSection() {
                     <button
                       type="button"
                       onClick={() => removeExclude(p)}
-                      className="h-7 w-7 sm:h-6 sm:w-6 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center text-[#747775] hover:text-rose-600 transition-colors cursor-pointer"
+                      className="h-7 w-7 sm:h-6 sm:w-6 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center text-[color:var(--c-747775)] hover:text-rose-600 transition-colors cursor-pointer"
                       aria-label={t("backup.remove", { item: p })}
                     >
                       <X className="h-3.5 w-3.5" />
@@ -530,7 +530,7 @@ export default function BackupSection() {
                 inputMode="text"
                 autoComplete="off"
                 enterKeyHint="done"
-                className="h-9 text-xs font-mono rounded-xl flex-1 bg-slate-50 dark:bg-[#060709] border-slate-300 dark:border-white/[0.08] focus:bg-white dark:focus:bg-[#0a0b0d]"
+                className="h-9 text-xs font-mono rounded-xl flex-1 bg-slate-50 dark:bg-[color:var(--c-060709)] border-slate-300 dark:border-white/[0.08] focus:bg-[color:var(--c-surface)] dark:focus:bg-[#0a0b0d]"
               />
               <Button
                 size="sm"
@@ -552,14 +552,14 @@ export default function BackupSection() {
 
       {/* Delete-after-backup Card (desktop only) */}
       {!isWebRuntime() && !isMobilePlatform() && (
-        <div className="p-6 bg-white dark:bg-[#0c0d0f] border border-slate-200/90 dark:border-white/[0.06] rounded-2xl space-y-4 shadow-xs">
+        <div className="p-6 bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] border border-slate-200/90 dark:border-white/[0.06] rounded-2xl space-y-4 shadow-xs">
           <div className="flex items-start gap-3.5">
             <div
               className={cn(
                 "h-10 w-10 rounded-full border flex items-center justify-center shrink-0 mt-0.5",
                 autoDelete
                   ? "bg-rose-100 dark:bg-rose-950/40 border-rose-300/60 dark:border-rose-700/40 text-rose-600 dark:text-rose-400"
-                  : "bg-[#C2E7FF]/60 dark:bg-[#004A77]/40 border-[#0B57D0]/20 dark:border-[#1a73e8]/20 text-[#0B57D0] dark:text-[#8ab4f8]",
+                  : "bg-[color:var(--c-C2E7FF)]/60 dark:bg-[color:var(--c-004A77)]/40 border-[color:var(--c-0B57D0)]/20 dark:border-[color:var(--c-1A73E8)]/20 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]",
               )}
             >
               <AutoDeleteIcon className="h-5 w-5" />
@@ -568,7 +568,7 @@ export default function BackupSection() {
               <div className="flex items-center justify-between gap-3">
                 <h4
                   id="backup-auto-delete-label"
-                  className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]"
+                  className="text-sm font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]"
                 >
                   {t("backup.autoDelete.title")}
                 </h4>
@@ -579,42 +579,42 @@ export default function BackupSection() {
                   aria-labelledby="backup-auto-delete-label"
                   onClick={() => (autoDelete ? setAutoDelete(false) : setAutoDeleteConfirmOpen(true))}
                   className={cn(
-                    "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]",
+                    "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]",
                     autoDelete ? "bg-rose-600" : "bg-slate-300 dark:bg-white/[0.15]",
                   )}
                 >
                   <span
                     className={cn(
-                      "inline-block h-5 w-5 rounded-full bg-white shadow transition-transform",
+                      "inline-block h-5 w-5 rounded-full bg-[color:var(--c-surface)] shadow transition-transform",
                       autoDelete ? "translate-x-5" : "translate-x-0.5",
                     )}
                   />
                 </button>
               </div>
-              <p className="text-xs text-[#444746] dark:text-[#C4C7C5] leading-relaxed">
+              <p className="text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] leading-relaxed">
                 {t("backup.autoDelete.description")}
               </p>
               {autoDelete && (
-                <p role="status" className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                <p role="status" className="text-[0.6875rem] font-medium text-rose-600 dark:text-rose-400">
                   {t("backup.autoDelete.activeWarning")}
                 </p>
               )}
             </div>
           </div>
           <Dialog open={autoDeleteConfirmOpen} onOpenChange={setAutoDeleteConfirmOpen}>
-            <DialogContent className="max-w-md p-6 bg-white dark:bg-[#161719] border border-slate-200/80 dark:border-white/[0.08] rounded-2xl">
+            <DialogContent className="max-w-md p-6 bg-[color:var(--c-surface)] dark:bg-[color:var(--c-161719)] border border-slate-200/80 dark:border-white/[0.08] rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="text-base font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
+                <DialogTitle className="text-base font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                   {t("backup.autoDelete.confirmTitle")}
                 </DialogTitle>
-                <DialogDescription className="text-xs leading-relaxed text-[#444746] dark:text-[#C4C7C5]">
+                <DialogDescription className="text-xs leading-relaxed text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
                   {t("backup.autoDelete.confirmBody")}
                 </DialogDescription>
               </DialogHeader>
               {paths.length > 0 && (
-                <ul className="space-y-1 text-[11px] font-mono text-[#1F1F1F] dark:text-[#E3E3E3]">
+                <ul className="space-y-1 text-[0.6875rem] font-mono text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                   {paths.map((p) => (
-                    <li key={p} className="truncate rounded-lg bg-slate-50 dark:bg-[#060709] px-2.5 py-1" title={p}>
+                    <li key={p} className="truncate rounded-lg bg-slate-50 dark:bg-[color:var(--c-060709)] px-2.5 py-1" title={p}>
                       {p}
                     </li>
                   ))}
@@ -646,23 +646,23 @@ export default function BackupSection() {
       )}
 
       {/* Cadence Card */}
-      <div className="p-6 bg-white dark:bg-[#0c0d0f] border border-slate-200/90 dark:border-white/[0.06] rounded-2xl space-y-5 shadow-xs">
+      <div className="p-6 bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] border border-slate-200/90 dark:border-white/[0.06] rounded-2xl space-y-5 shadow-xs">
         <div className="flex items-start gap-3.5">
-          <div className="h-10 w-10 rounded-full bg-[#C2E7FF]/60 dark:bg-[#004A77]/40 border border-[#0B57D0]/20 dark:border-[#1a73e8]/20 flex items-center justify-center text-[#0B57D0] dark:text-[#8ab4f8] shrink-0 mt-0.5">
+          <div className="h-10 w-10 rounded-full bg-[color:var(--c-C2E7FF)]/60 dark:bg-[color:var(--c-004A77)]/40 border border-[color:var(--c-0B57D0)]/20 dark:border-[color:var(--c-1A73E8)]/20 flex items-center justify-center text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] shrink-0 mt-0.5">
             <Clock className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0 space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
+              <h4 className="text-sm font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                 {t("backup.cadence.title")}
               </h4>
               {intervalMinutes !== null && (
-                <span className="bg-blue-50 dark:bg-[#004A77]/30 text-[#0B57D0] dark:text-[#8ab4f8] border border-blue-200/60 dark:border-[#1a73e8]/30 font-medium text-[11px] px-2.5 py-0.5 rounded-full">
+                <span className="bg-blue-50 dark:bg-[color:var(--c-004A77)]/30 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] border border-blue-200/60 dark:border-[color:var(--c-1A73E8)]/30 font-medium text-[0.6875rem] px-2.5 py-0.5 rounded-full">
                   {t("backup.cadence.active")}
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#444746] dark:text-[#C4C7C5] leading-relaxed">
+            <p className="text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] leading-relaxed">
               {t("backup.cadence.description")}
             </p>
             <div className="pt-1">
@@ -674,15 +674,15 @@ export default function BackupSection() {
                     className="w-full sm:w-56 rounded-full h-10 text-xs font-medium justify-between border-slate-300 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
-                      <Clock className="h-4 w-4 text-[#747775] dark:text-[#9aa0a6]" />
+                      <Clock className="h-4 w-4 text-[color:var(--c-747775)] dark:text-[color:var(--c-9AA0A6)]" />
                       {t(currentLabelKey)}
                     </span>
-                    <ChevronDown className="h-4 w-4 text-[#747775] dark:text-[#9aa0a6]" />
+                    <ChevronDown className="h-4 w-4 text-[color:var(--c-747775)] dark:text-[color:var(--c-9AA0A6)]" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="start"
-                  className="w-56 rounded-2xl bg-white dark:bg-[#0d0e11] border-slate-200 dark:border-white/[0.08] p-1.5 shadow-lg"
+                  className="w-56 rounded-2xl bg-[color:var(--c-surface)] dark:bg-[#0d0e11] border-slate-200 dark:border-white/[0.08] p-1.5 shadow-lg"
                 >
                   {INTERVAL_PRESETS.filter((p) => p.minutes !== BACKUP_ON_CHANGE ||
                     (!isWebRuntime() && !isMobilePlatform())).map((p) => {
@@ -695,7 +695,7 @@ export default function BackupSection() {
                       >
                         <span className="flex-1">{t(p.labelKey)}</span>
                         {isCurrent && (
-                          <Check className="h-4 w-4 text-[#0B57D0] dark:text-[#8ab4f8]" />
+                          <Check className="h-4 w-4 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
                         )}
                       </DropdownMenuItem>
                     );
@@ -708,18 +708,18 @@ export default function BackupSection() {
 
         {/* Last run + Run now / Cancel */}
         <div className="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-slate-200/80 dark:border-white/[0.06]">
-          <div className="flex flex-col gap-0.5 text-xs text-[#747775] dark:text-[#9aa0a6] min-w-0">
+          <div className="flex flex-col gap-0.5 text-xs text-[color:var(--c-747775)] dark:text-[color:var(--c-9AA0A6)] min-w-0">
             <div className="flex items-center gap-2">
               <History className="h-3.5 w-3.5 shrink-0" />
               <span>
-                <span className="font-medium text-[#1F1F1F] dark:text-[#E3E3E3]">
+                <span className="font-medium text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                   {t("backup.lastBackup")}
                 </span>{" "}
                 {lastBackupLabel}
               </span>
             </div>
             {lastAttemptLabel && runStatus && (
-              <div className="pl-5 text-[11px]">
+              <div className="pl-5 text-[0.6875rem]">
                 {t("backup.lastAttempt")} {lastAttemptLabel} ·{" "}
                 <span
                   className={
@@ -727,7 +727,7 @@ export default function BackupSection() {
                       ? "text-rose-600 dark:text-rose-400"
                       : runStatus === "cancelled"
                         ? "text-slate-500"
-                        : "text-[#444746] dark:text-[#C4C7C5]"
+                        : "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]"
                   }
                 >
                   {t(`backup.runStatus.${runStatus}`)}
@@ -735,7 +735,7 @@ export default function BackupSection() {
               </div>
             )}
             {runCounts && (
-              <div className="pl-5 text-[11px]">
+              <div className="pl-5 text-[0.6875rem]">
                 {runCounts.uploaded > 0 && (
                   <span>{t("backup.lastResult.uploaded", { count: runCounts.uploaded })}</span>
                 )}
@@ -756,14 +756,14 @@ export default function BackupSection() {
               </div>
             )}
             {!isRunning && backupError && (
-              <div role="alert" className="pl-5 text-[11px] text-rose-600 dark:text-rose-400">
+              <div role="alert" className="pl-5 text-[0.6875rem] text-rose-600 dark:text-rose-400">
                 {backupError}
               </div>
             )}
             {missingRoots.length > 0 && (
               <div
                 role="alert"
-                className="mt-1 ml-5 flex flex-wrap items-center gap-2 rounded-xl border border-amber-300/60 bg-amber-50/80 dark:border-amber-700/40 dark:bg-amber-950/30 px-2.5 py-1.5 text-[11px] text-amber-800 dark:text-amber-200"
+                className="mt-1 ml-5 flex flex-wrap items-center gap-2 rounded-xl border border-amber-300/60 bg-amber-50/80 dark:border-amber-700/40 dark:bg-amber-950/30 px-2.5 py-1.5 text-[0.6875rem] text-amber-800 dark:text-amber-200"
               >
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                 <span>{t("backup.missingRoots", { count: missingRoots.length })}</span>
@@ -783,7 +783,7 @@ export default function BackupSection() {
             {corruptChannel && (
               <div
                 role="alert"
-                className="mt-1 ml-5 flex flex-wrap items-center gap-2 rounded-xl border border-rose-300/60 bg-rose-50/80 dark:border-rose-700/40 dark:bg-rose-950/30 px-2.5 py-1.5 text-[11px] text-rose-800 dark:text-rose-200"
+                className="mt-1 ml-5 flex flex-wrap items-center gap-2 rounded-xl border border-rose-300/60 bg-rose-50/80 dark:border-rose-700/40 dark:bg-rose-950/30 px-2.5 py-1.5 text-[0.6875rem] text-rose-800 dark:text-rose-200"
               >
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                 <span>{t("backup.manifestCorrupt")}</span>
@@ -801,7 +801,7 @@ export default function BackupSection() {
               watchStatus.state !== "starting" && (
               <div
                 role="alert"
-                className="mt-1 ml-5 flex flex-wrap items-center gap-2 rounded-xl border border-amber-300/60 bg-amber-50/80 dark:border-amber-700/40 dark:bg-amber-950/30 px-2.5 py-1.5 text-[11px] text-amber-800 dark:text-amber-200"
+                className="mt-1 ml-5 flex flex-wrap items-center gap-2 rounded-xl border border-amber-300/60 bg-amber-50/80 dark:border-amber-700/40 dark:bg-amber-950/30 px-2.5 py-1.5 text-[0.6875rem] text-amber-800 dark:text-amber-200"
               >
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                 <span>
@@ -812,12 +812,12 @@ export default function BackupSection() {
               </div>
             )}
             {!isRunning && watchStatus.nextRetryAt !== null && (
-              <div className="pl-5 text-[11px] text-amber-700 dark:text-amber-300">
+              <div className="pl-5 text-[0.6875rem] text-amber-700 dark:text-amber-300">
                 {t("backup.watch.nextRetry", { time: formatClock(watchStatus.nextRetryAt) })}
               </div>
             )}
             {isRunning && waitingUntil !== null && (
-              <div role="status" className="pl-5 text-[11px] text-amber-700 dark:text-amber-300 font-medium">
+              <div role="status" className="pl-5 text-[0.6875rem] text-amber-700 dark:text-amber-300 font-medium">
                 {t("backup.waitingTelegram", {
                   time: formatClock(waitingUntil),
                   remaining: formatRemaining(waitingUntil - now),
@@ -825,7 +825,7 @@ export default function BackupSection() {
               </div>
             )}
             {isRunning && waitingUntil === null && (
-              <div className="pl-5 text-[11px] text-[#0B57D0] dark:text-[#8ab4f8] font-medium">
+              <div className="pl-5 text-[0.6875rem] text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] font-medium">
                 {t("backup.progressHint")}
               </div>
             )}
@@ -850,12 +850,12 @@ export default function BackupSection() {
             >
               {isRunning ? (
                 <>
-                  <RefreshCw className="h-3.5 w-3.5 mr-1.5 animate-spin text-[#0B57D0] dark:text-[#8ab4f8]" />
+                  <RefreshCw className="h-3.5 w-3.5 mr-1.5 animate-spin text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
                   {t("backup.running")}
                 </>
               ) : (
                 <>
-                  <RefreshCw className="h-3.5 w-3.5 mr-1.5 text-[#0B57D0] dark:text-[#8ab4f8]" />
+                  <RefreshCw className="h-3.5 w-3.5 mr-1.5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
                   {t("backup.runNow")}
                 </>
               )}
@@ -865,7 +865,7 @@ export default function BackupSection() {
       </div>
 
       {/* Footer explainer callout */}
-      <div className="flex items-start sm:items-center gap-3.5 justify-between flex-wrap p-4 rounded-2xl bg-[#F0F4F9] dark:bg-[#060709] border border-slate-200/60 dark:border-white/[0.06] text-xs text-[#444746] dark:text-[#C4C7C5] leading-relaxed">
+      <div className="flex items-start sm:items-center gap-3.5 justify-between flex-wrap p-4 rounded-2xl bg-[color:var(--c-F0F4F9)] dark:bg-[color:var(--c-060709)] border border-slate-200/60 dark:border-white/[0.06] text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] leading-relaxed">
         <div className="flex items-start gap-2.5 flex-1 min-w-[220px]">
           <span className="text-base select-none mt-0.5">💡</span>
           <span>
@@ -878,7 +878,7 @@ export default function BackupSection() {
           onClick={() => navigate("/drive/backups")}
           className="rounded-full text-xs font-medium border-slate-300 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 cursor-pointer h-9 px-4 shrink-0"
         >
-          <Shield className="h-3.5 w-3.5 mr-1.5 text-[#0B57D0] dark:text-[#8ab4f8]" />
+          <Shield className="h-3.5 w-3.5 mr-1.5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
           {t("backup.viewBackups")}
           <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
         </Button>

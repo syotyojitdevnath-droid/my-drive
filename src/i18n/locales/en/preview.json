@@ -168,5 +168,17 @@
     "slideLabel": "Slide {{number}} of {{total}}",
     "emptySlide": "Empty slide",
     "speakerNotes": "Notes:"
+  },
+  "viewer": {
+    "close": "Close",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "rotate": "Rotate",
+    "download": "Download",
+    "previous": "Previous image",
+    "next": "Next image",
+    "downloadInstead": "Download instead",
+    "loadFailed": "Could not load this image.",
+    "displayFailed": "This image could not be displayed."
   }
 }

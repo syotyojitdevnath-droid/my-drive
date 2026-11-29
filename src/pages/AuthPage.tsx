@@ -164,7 +164,7 @@ function ResendFooter({
       : "otp.resend.button";
 
   return (
-    <div className="flex items-center justify-between px-1 text-[11px] min-h-[16px]">
+    <div className="flex items-center justify-between px-1 text-[0.6875rem] min-h-[16px]">
       {floodRemaining > 0 ? (
         <div className="flex items-center gap-1 text-rose-600 dark:text-rose-400 font-medium">
           <Clock className="h-3 w-3" />
@@ -187,7 +187,7 @@ function ResendFooter({
             type="button"
             disabled={resending || loading}
             onClick={onResend}
-            className="flex items-center gap-1 font-medium text-[#0B57D0] dark:text-[#A8C7FA] hover:underline cursor-pointer transition-colors disabled:opacity-50"
+            className="flex items-center gap-1 font-medium text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] hover:underline cursor-pointer transition-colors disabled:opacity-50"
           >
             {resending ? (
               <>
@@ -222,9 +222,9 @@ function StepDots({ current }: { current: Step }) {
           className={cn(
             "transition-all duration-300 ease-out rounded-full",
             i === currentIndex
-              ? "w-4.5 h-1 bg-[#0B57D0] dark:bg-[#A8C7FA]"
+              ? "w-4.5 h-1 bg-[color:var(--c-0B57D0)] dark:bg-[color:var(--c-A8C7FA)]"
               : i < currentIndex
-              ? "w-1.5 h-1 bg-[#0B57D0]/60 dark:bg-[#A8C7FA]/60"
+              ? "w-1.5 h-1 bg-[color:var(--c-0B57D0)]/60 dark:bg-[color:var(--c-A8C7FA)]/60"
               : "w-1.5 h-1 bg-slate-200 dark:bg-white/15"
           )}
         />
@@ -258,7 +258,7 @@ function FormInput({
         className={cn(
           "block text-xs font-semibold tracking-tight transition-colors duration-150 select-none",
           focused
-            ? "text-[#0B57D0] dark:text-[#A8C7FA]"
+            ? "text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]"
             : "text-foreground/80 dark:text-foreground/70"
         )}
       >
@@ -281,14 +281,14 @@ function FormInput({
           className={cn(
             "h-11 sm:h-11.5 px-3.5 rounded-xl text-base sm:text-sm font-normal",
             "border transition-all duration-200 outline-none",
-            "bg-white dark:bg-[#18191B]",
-            "text-[#1f1f1f] dark:text-[#E3E3E3]",
+            "bg-[color:var(--c-surface)] dark:bg-[#18191B]",
+            "text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]",
             "placeholder:text-muted-foreground/45 dark:placeholder:text-muted-foreground/40",
             focused
-              ? "border-[#0B57D0] dark:border-[#A8C7FA] ring-2 ring-[#0B57D0]/12 dark:ring-[#A8C7FA]/15"
+              ? "border-[color:var(--c-0B57D0)] dark:border-[color:var(--c-A8C7FA)] ring-2 ring-[color:var(--c-0B57D0)]/12 dark:ring-[color:var(--c-A8C7FA)]/15"
               : "border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.14]",
             props.disabled ? "opacity-60 cursor-not-allowed" : "cursor-text",
-            "focus-visible:ring-0 focus-visible:border-[#0B57D0] dark:focus-visible:border-[#A8C7FA]",
+            "focus-visible:ring-0 focus-visible:border-[color:var(--c-0B57D0)] dark:focus-visible:border-[color:var(--c-A8C7FA)]",
             suffix ? "pr-10" : "pr-3.5",
             className
           )}
@@ -356,10 +356,10 @@ function OtpBox({
           ${totalDigits >= 6 ? "w-8.5 h-10.5 sm:w-10 sm:h-11.5 text-base sm:text-lg" : "w-9.5 h-11 sm:w-11 sm:h-12 text-lg sm:text-xl"}
           text-center font-bold rounded-xl
           border transition-all duration-200 outline-none
-          bg-white dark:bg-[#18191B]
-          text-[#1f1f1f] dark:text-[#E3E3E3]
+          bg-[color:var(--c-surface)] dark:bg-[#18191B]
+          text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]
           ${focused
-            ? "border-[#0B57D0] dark:border-[#A8C7FA] shadow-[0_0_0_3px_rgba(11,87,208,0.12)]"
+            ? "border-[color:var(--c-0B57D0)] dark:border-[color:var(--c-A8C7FA)] shadow-[0_0_0_3px_rgba(11,87,208,0.12)]"
             : isFilled
             ? "border-[#1e8e3e] dark:border-[#81c995] bg-[#f0fdf4] dark:bg-[#1a2f1a]"
             : "border-slate-200 dark:border-white/[0.08]"}
@@ -375,7 +375,7 @@ function ErrorBanner({ message }: { message: string }) {
   return (
     <div className="w-full flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/[0.08] dark:bg-rose-500/[0.12] text-rose-700 dark:text-rose-300 text-xs animate-in fade-in duration-200 text-left">
       <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5 text-rose-500 dark:text-rose-400" />
-      <span className="leading-tight font-medium text-[11px]">{message}</span>
+      <span className="leading-tight font-medium text-[0.6875rem]">{message}</span>
     </div>
   );
 }
@@ -402,8 +402,8 @@ function PrimaryButton({
       onClick={onClick}
       className={`
         w-full h-10 sm:h-11 rounded-full text-xs sm:text-sm font-medium
-        bg-[#0B57D0] hover:bg-[#0842A0] active:bg-[#063177]
-        dark:bg-[#A8C7FA] dark:hover:bg-[#c2d8fb] dark:active:bg-[#d3e3fd]
+        bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0842A0)] active:bg-[color:var(--c-063177)]
+        dark:bg-[color:var(--c-A8C7FA)] dark:hover:bg-[#c2d8fb] dark:active:bg-[color:var(--c-D3E3FD)]
         dark:text-[#062E6F]
         text-white shadow-xs
         transition-all duration-200
@@ -444,7 +444,7 @@ function BackButton({
       variant="ghost"
       disabled={disabled}
       onClick={onClick}
-      className="w-full h-9 rounded-full hover:bg-slate-100 dark:hover:bg-white/[0.05] flex gap-1.5 justify-center items-center text-xs font-medium text-[#0B57D0] dark:text-[#A8C7FA] transition-all duration-200 cursor-pointer"
+      className="w-full h-9 rounded-full hover:bg-slate-100 dark:hover:bg-white/[0.05] flex gap-1.5 justify-center items-center text-xs font-medium text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] transition-all duration-200 cursor-pointer"
     >
       <ArrowLeft className="h-3 w-3" />
       {label}
@@ -1514,7 +1514,7 @@ export default function AuthPage() {
         <div className="flex flex-col items-center gap-3">
           <div className="relative">
             <div className="h-8 w-8 rounded-full border-2 border-slate-200 dark:border-white/10" />
-            <Loader2 className="h-8 w-8 animate-spin text-[#0B57D0] dark:text-[#A8C7FA] absolute inset-0" />
+            <Loader2 className="h-8 w-8 animate-spin text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] absolute inset-0" />
           </div>
           <span className="text-xs font-medium text-muted-foreground">
             {t("loading")}
@@ -1535,7 +1535,7 @@ export default function AuthPage() {
               size="sm"
               className="h-8 px-2.5 rounded-full text-xs font-medium text-muted-foreground hover:text-foreground bg-secondary/50 hover:bg-secondary/80 border border-border/40 transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <Languages className="h-3.5 w-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
+              <Languages className="h-3.5 w-3.5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]" />
               <span>
                 {SUPPORTED_LANGUAGES.find(
                   (l) => l.code === (i18n.resolvedLanguage || i18n.language)
@@ -1557,13 +1557,13 @@ export default function AuthPage() {
                   className={cn(
                     "flex items-center justify-between px-2.5 py-1.5 text-xs rounded-lg cursor-pointer transition-colors",
                     isSelected
-                      ? "bg-[#C2E7FF]/40 dark:bg-[#004A77]/50 text-[#0B57D0] dark:text-[#A8C7FA] font-medium"
+                      ? "bg-[color:var(--c-C2E7FF)]/40 dark:bg-[color:var(--c-004A77)]/50 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] font-medium"
                       : "text-foreground hover:bg-muted/60"
                   )}
                 >
                   <span>{lang.label}</span>
                   {isSelected && (
-                    <Check className="h-3.5 w-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
+                    <Check className="h-3.5 w-3.5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]" />
                   )}
                 </DropdownMenuItem>
               );
@@ -1589,7 +1589,7 @@ export default function AuthPage() {
           </Link>
         </div>
 
-        <div className="w-full bg-white dark:bg-[#141517] rounded-2xl sm:rounded-3xl shadow-[0_4px_24px_rgba(0,0,0,0.05)] dark:shadow-[0_16px_44px_rgba(0,0,0,0.6)] p-4 sm:p-5 transition-all duration-300">
+        <div className="w-full bg-[color:var(--c-surface)] dark:bg-[#141517] rounded-2xl sm:rounded-3xl shadow-[0_4px_24px_rgba(0,0,0,0.05)] dark:shadow-[0_16px_44px_rgba(0,0,0,0.6)] p-4 sm:p-5 transition-all duration-300">
           {error && (
             <div className="mb-3">
               <ErrorBanner message={error} />
@@ -1598,7 +1598,7 @@ export default function AuthPage() {
 
           {(step === "phone" || step === "qr") && (
             <div className="space-y-3.5 animate-in fade-in duration-200">
-              <div className="flex bg-[#F0F4F9] dark:bg-[#1E1F22] p-1 rounded-full">
+              <div className="flex bg-[color:var(--c-F0F4F9)] dark:bg-[#1E1F22] p-1 rounded-full">
                 <button
                   type="button"
                   onClick={() => {
@@ -1608,7 +1608,7 @@ export default function AuthPage() {
                   className={cn(
                     "flex-1 py-1.5 text-xs font-medium rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer",
                     step === "phone"
-                      ? "bg-white dark:bg-[#2C2D30] text-foreground shadow-xs font-semibold"
+                      ? "bg-[color:var(--c-surface)] dark:bg-[#2C2D30] text-foreground shadow-xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -1621,7 +1621,7 @@ export default function AuthPage() {
                   className={cn(
                     "flex-1 py-1.5 text-xs font-medium rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer",
                     step === "qr"
-                      ? "bg-white dark:bg-[#2C2D30] text-foreground shadow-xs font-semibold"
+                      ? "bg-[color:var(--c-surface)] dark:bg-[#2C2D30] text-foreground shadow-xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -1662,15 +1662,15 @@ export default function AuthPage() {
                       }}
                     />
                     {phone.trim().length >= 5 && (
-                      <div className="flex items-center gap-1.5 px-1 text-xs text-[#0B57D0] dark:text-[#A8C7FA] font-medium animate-in fade-in duration-150">
+                      <div className="flex items-center gap-1.5 px-1 text-xs text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] font-medium animate-in fade-in duration-150">
                         <span>{t("phone.willSendCode")}</span>
                         <span className="font-mono font-semibold">
                           {sanitizePhone(phone)}
                         </span>
                       </div>
                     )}
-                    <div className="flex items-start gap-1.5 px-1 text-[11px] text-muted-foreground leading-tight">
-                      <Info className="h-3.5 w-3.5 text-[#0B57D0] dark:text-[#A8C7FA] shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-1.5 px-1 text-[0.6875rem] text-muted-foreground leading-tight">
+                      <Info className="h-3.5 w-3.5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] shrink-0 mt-0.5" />
                       <span>{t("phone.deliveryTip")}</span>
                     </div>
                   </div>
@@ -1682,13 +1682,13 @@ export default function AuthPage() {
                     disabled={loading || !phone.trim()}
                   />
 
-                  <p className="text-center text-[10px] text-muted-foreground/80 leading-relaxed pt-0.5">
+                  <p className="text-center text-[0.625rem] text-muted-foreground/80 leading-relaxed pt-0.5">
                     <Trans
                       t={t}
                       i18nKey="phone.terms"
                       components={{
                         terms: (
-                          <span className="text-[#0B57D0] dark:text-[#A8C7FA] cursor-pointer hover:underline" />
+                          <span className="text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] cursor-pointer hover:underline" />
                         ),
                       }}
                     />
@@ -1708,11 +1708,11 @@ export default function AuthPage() {
                   </div>
 
                   <div className="flex flex-col items-center py-0.5">
-                    <div className="p-2.5 bg-white rounded-2xl shadow-xs border border-black/5 dark:border-white/10">
+                    <div className="p-2.5 bg-[color:var(--c-surface)] rounded-2xl shadow-xs border border-black/5 dark:border-white/10">
                       {qrLoading || !qrDataUrl ? (
                         <div className="w-[140px] h-[140px] sm:w-[150px] sm:h-[150px] flex flex-col items-center justify-center gap-2">
-                          <Loader2 className="h-6 w-6 animate-spin text-[#0B57D0] dark:text-[#A8C7FA]" />
-                          <span className="text-[11px] font-medium text-muted-foreground">
+                          <Loader2 className="h-6 w-6 animate-spin text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]" />
+                          <span className="text-[0.6875rem] font-medium text-muted-foreground">
                             {t("qr.refreshing")}
                           </span>
                         </div>
@@ -1726,8 +1726,8 @@ export default function AuthPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
-                    <Smartphone className="h-3.5 w-3.5 text-[#0B57D0] dark:text-[#A8C7FA] shrink-0" />
+                  <div className="flex items-center justify-center gap-1.5 text-[0.6875rem] text-muted-foreground">
+                    <Smartphone className="h-3.5 w-3.5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] shrink-0" />
                     <span>{t("qr.scanInstruction")}</span>
                   </div>
 
@@ -1737,7 +1737,7 @@ export default function AuthPage() {
                         type="button"
                         disabled={openingTelegram}
                         onClick={() => handleOpenTelegram(qrTgUrl, true)}
-                        className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-[#0B57D0] hover:bg-[#0842A0] active:bg-[#063177] dark:bg-[#A8C7FA] dark:hover:bg-[#c2d8fb] dark:text-[#062E6F] text-white font-medium text-xs sm:text-sm shadow-xs transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0842A0)] active:bg-[color:var(--c-063177)] dark:bg-[color:var(--c-A8C7FA)] dark:hover:bg-[#c2d8fb] dark:text-[#062E6F] text-white font-medium text-xs sm:text-sm shadow-xs transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {openingTelegram ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1762,7 +1762,7 @@ export default function AuthPage() {
                             toast.info(qrTgUrl);
                           }
                         }}
-                        className="inline-flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors py-0.5 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 text-[0.6875rem] text-muted-foreground hover:text-foreground transition-colors py-0.5 cursor-pointer"
                       >
                         <Copy className="h-3 w-3" />
                         <span>{t("qr.copyLink")}</span>
@@ -1781,8 +1781,8 @@ export default function AuthPage() {
               noValidate
             >
               <div className="text-center space-y-0.5">
-                <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#EDF2FC] dark:bg-[#1a2744] mb-1">
-                  <MessageSquare className="h-4 w-4 text-[#0B57D0] dark:text-[#A8C7FA]" />
+                <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[color:var(--c-EDF2FC)] dark:bg-[#1a2744] mb-1">
+                  <MessageSquare className="h-4 w-4 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]" />
                 </div>
                 <h1 className="text-base sm:text-lg font-semibold text-foreground leading-tight">
                   {t("otp.title")}
@@ -1799,7 +1799,7 @@ export default function AuthPage() {
                           onClick={() => {
                             if (!loading) setStep("phone");
                           }}
-                          className="font-semibold text-foreground hover:text-[#0B57D0] dark:hover:text-[#A8C7FA] transition-colors underline-offset-2 hover:underline cursor-pointer"
+                          className="font-semibold text-foreground hover:text-[color:var(--c-0B57D0)] dark:hover:text-[color:var(--c-A8C7FA)] transition-colors underline-offset-2 hover:underline cursor-pointer"
                         />
                       ),
                     }}
@@ -1818,11 +1818,11 @@ export default function AuthPage() {
                         <span className="text-xs font-bold text-sky-950 dark:text-sky-100">
                           {t("otp.delivery.appTitle")}
                         </span>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-300">
+                        <span className="text-[0.625rem] font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-300">
                           {t("otp.delivery.appBadge")}
                         </span>
                       </div>
-                      <p className="text-[11px] text-sky-800/90 dark:text-sky-200/80 leading-relaxed mt-0.5">
+                      <p className="text-[0.6875rem] text-sky-800/90 dark:text-sky-200/80 leading-relaxed mt-0.5">
                         {t("otp.delivery.appDesc")}
                       </p>
                     </div>
@@ -1831,7 +1831,7 @@ export default function AuthPage() {
                     type="button"
                     disabled={openingTelegram}
                     onClick={() => handleOpenTelegram("tg://resolve?domain=telegram")}
-                    className="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl bg-[#0B57D0] hover:bg-[#0842A0] active:bg-[#063177] dark:bg-[#A8C7FA] dark:hover:bg-[#c2d8fb] dark:text-[#062E6F] text-white text-xs font-medium shadow-xs transition-all cursor-pointer disabled:opacity-60"
+                    className="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0842A0)] active:bg-[color:var(--c-063177)] dark:bg-[color:var(--c-A8C7FA)] dark:hover:bg-[#c2d8fb] dark:text-[#062E6F] text-white text-xs font-medium shadow-xs transition-all cursor-pointer disabled:opacity-60"
                   >
                     {openingTelegram ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1851,10 +1851,10 @@ export default function AuthPage() {
                   <div className="flex items-center gap-2.5">
                     <Smartphone className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <span className="text-[11px] font-semibold text-foreground">
+                      <span className="text-[0.6875rem] font-semibold text-foreground">
                         {t("otp.delivery.smsTitle")}
                       </span>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-[0.625rem] text-muted-foreground leading-tight">
                         {t("otp.delivery.smsDesc", {
                           phone: maskPhone(pending?.phone || sanitizePhone(phone)),
                         })}
@@ -1867,10 +1867,10 @@ export default function AuthPage() {
                   <div className="flex items-center gap-2.5">
                     <Mail className="h-4 w-4 text-purple-600 dark:text-purple-400 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <span className="text-[11px] font-semibold text-foreground">
+                      <span className="text-[0.6875rem] font-semibold text-foreground">
                         {t("otp.delivery.emailTitle")}
                       </span>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-[0.625rem] text-muted-foreground leading-tight">
                         {t("otp.delivery.emailDesc", {
                           email: maskEmail(emailPattern),
                         })}
@@ -1881,7 +1881,7 @@ export default function AuthPage() {
                     type="button"
                     disabled={emailBusy || loading}
                     onClick={handleResetLoginEmail}
-                    className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-purple-700 dark:text-purple-300 hover:underline disabled:opacity-50 cursor-pointer"
+                    className="mt-2 inline-flex items-center gap-1 text-[0.625rem] font-medium text-purple-700 dark:text-purple-300 hover:underline disabled:opacity-50 cursor-pointer"
                   >
                     <RefreshCw className="h-3 w-3" />
                     <span>{t("otp.delivery.emailReset")}</span>
@@ -1892,10 +1892,10 @@ export default function AuthPage() {
                   <div className="flex items-center gap-2.5">
                     <PhoneCall className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <span className="text-[11px] font-semibold text-foreground">
+                      <span className="text-[0.6875rem] font-semibold text-foreground">
                         {t("otp.delivery.callTitle")}
                       </span>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-[0.625rem] text-muted-foreground leading-tight">
                         {t("otp.delivery.callDesc", {
                           phone: maskPhone(pending?.phone || sanitizePhone(phone)),
                         })}
@@ -1908,10 +1908,10 @@ export default function AuthPage() {
                   <div className="flex items-center gap-2.5">
                     <ExternalLink className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <span className="text-[11px] font-semibold text-foreground">
+                      <span className="text-[0.6875rem] font-semibold text-foreground">
                         {t("otp.delivery.fragmentTitle")}
                       </span>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-[0.625rem] text-muted-foreground leading-tight">
                         {t("otp.delivery.fragmentDesc")}
                       </p>
                     </div>
@@ -1920,7 +1920,7 @@ export default function AuthPage() {
                     <button
                       type="button"
                       onClick={() => void runtimeOpenUrl(pending.fragmentUrl!)}
-                      className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-sky-700 dark:text-sky-300 hover:underline cursor-pointer"
+                      className="mt-2 inline-flex items-center gap-1 text-[0.625rem] font-medium text-sky-700 dark:text-sky-300 hover:underline cursor-pointer"
                     >
                       <ExternalLink className="h-3 w-3" />
                       <span>{t("otp.delivery.fragmentOpen")}</span>
@@ -1984,7 +1984,7 @@ export default function AuthPage() {
                 <button
                   type="button"
                   onClick={openQrStep}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0B57D0] dark:text-[#A8C7FA] hover:bg-[#0B57D0]/10 dark:hover:bg-[#A8C7FA]/10 py-1 px-3 rounded-full transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-[0.6875rem] font-medium text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] hover:bg-[color:var(--c-0B57D0)]/10 dark:hover:bg-[color:var(--c-A8C7FA)]/10 py-1 px-3 rounded-full transition-colors cursor-pointer"
                 >
                   <QrCode className="h-3.5 w-3.5" />
                   <span>{t("otp.tryQr")}</span>
@@ -2082,7 +2082,7 @@ export default function AuthPage() {
                         setEmailCode("");
                         setError(null);
                       }}
-                      className="text-[11px] font-medium text-[#0B57D0] dark:text-[#A8C7FA] hover:underline cursor-pointer"
+                      className="text-[0.6875rem] font-medium text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] hover:underline cursor-pointer"
                     >
                       {t("emailSetup.changeEmail")}
                     </button>
@@ -2090,7 +2090,7 @@ export default function AuthPage() {
                       type="button"
                       disabled={emailBusy}
                       onClick={handleSendVerifyEmail}
-                      className="text-[11px] font-medium text-muted-foreground hover:text-foreground hover:underline cursor-pointer disabled:opacity-50"
+                      className="text-[0.6875rem] font-medium text-muted-foreground hover:text-foreground hover:underline cursor-pointer disabled:opacity-50"
                     >
                       {t("emailSetup.resend")}
                     </button>
@@ -2202,7 +2202,7 @@ export default function AuthPage() {
                             <h3 className="text-xs font-semibold text-foreground">
                               {t("bootstrap.restriction.title")}
                             </h3>
-                            <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
+                            <p className="text-[0.6875rem] text-muted-foreground mt-0.5 leading-relaxed">
                               {bootstrapError.includes("CHANNELS_TOO_MUCH") ||
                               bootstrapError.includes("CHANNELS_ADMIN_LOCATED_TOO_MUCH")
                                 ? t("bootstrap.restriction.channelsLimitDescription")
@@ -2211,7 +2211,7 @@ export default function AuthPage() {
                           </div>
                         </div>
 
-                        <div className="bg-background/80 rounded-lg p-2.5 border border-border/50 text-[11px] space-y-1.5">
+                        <div className="bg-background/80 rounded-lg p-2.5 border border-border/50 text-[0.6875rem] space-y-1.5">
                           <span className="font-semibold text-foreground block">
                             {t("bootstrap.restriction.quickFixTitle")}
                           </span>
@@ -2254,7 +2254,7 @@ export default function AuthPage() {
                                 void handleLoadChannels();
                               }
                             }}
-                            className="text-[11px] font-medium text-primary hover:underline text-center py-1 cursor-pointer"
+                            className="text-[0.6875rem] font-medium text-primary hover:underline text-center py-1 cursor-pointer"
                           >
                             {t("bootstrap.restriction.orChooseExisting")}
                           </button>
@@ -2267,13 +2267,13 @@ export default function AuthPage() {
                                   value={customChannelInput}
                                   onChange={(e) => setCustomChannelInput(e.target.value)}
                                   placeholder={t("bootstrap.restriction.enterChannelPlaceholder")}
-                                  className="flex-1 text-[11px] px-2.5 py-1.5 rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                                  className="flex-1 text-[0.6875rem] px-2.5 py-1.5 rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                                 />
                                 <button
                                   type="button"
                                   disabled={linkingChannel || !customChannelInput.trim()}
                                   onClick={() => void handleLinkCustomChannel(customChannelInput)}
-                                  className="text-[11px] font-medium px-3 py-1.5 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50 transition-colors cursor-pointer"
+                                  className="text-[0.6875rem] font-medium px-3 py-1.5 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50 transition-colors cursor-pointer"
                                 >
                                   {linkingChannel
                                     ? t("bootstrap.restriction.linking")
@@ -2282,12 +2282,12 @@ export default function AuthPage() {
                               </div>
 
                               {loadingChannels ? (
-                                <p className="text-[10px] text-muted-foreground text-center py-1">
+                                <p className="text-[0.625rem] text-muted-foreground text-center py-1">
                                   {t("bootstrap.connecting")}
                                 </p>
                               ) : eligibleChannels.length > 0 ? (
                                 <div className="max-h-32 overflow-y-auto space-y-1 pr-1">
-                                  <span className="text-[10px] text-muted-foreground font-medium block">
+                                  <span className="text-[0.625rem] text-muted-foreground font-medium block">
                                     {t("bootstrap.restriction.selectChannel")}
                                   </span>
                                   {eligibleChannels.map((c) => (
@@ -2295,10 +2295,10 @@ export default function AuthPage() {
                                       key={c.id}
                                       type="button"
                                       onClick={() => void handleLinkCustomChannel(c.id)}
-                                      className="w-full text-left text-[11px] px-2.5 py-1.5 rounded-md hover:bg-muted/80 border border-transparent hover:border-border/60 transition-colors flex items-center justify-between cursor-pointer"
+                                      className="w-full text-left text-[0.6875rem] px-2.5 py-1.5 rounded-md hover:bg-muted/80 border border-transparent hover:border-border/60 transition-colors flex items-center justify-between cursor-pointer"
                                     >
                                       <span className="truncate font-medium text-foreground">{c.title}</span>
-                                      <span className="text-[10px] text-muted-foreground shrink-0 ml-2">
+                                      <span className="text-[0.625rem] text-muted-foreground shrink-0 ml-2">
                                         {c.isCreator ? "Owner" : "Admin"}
                                       </span>
                                     </button>
@@ -2311,7 +2311,7 @@ export default function AuthPage() {
                           <button
                             type="button"
                             onClick={() => void handleOpenTelegram("https://t.me/spambot")}
-                            className="text-[10px] text-muted-foreground hover:text-foreground text-center py-0.5 transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                            className="text-[0.625rem] text-muted-foreground hover:text-foreground text-center py-0.5 transition-colors flex items-center justify-center gap-1 cursor-pointer"
                           >
                             <ExternalLink className="w-3 h-3" />
                             {t("bootstrap.restriction.checkSpamBot")}
@@ -2366,7 +2366,7 @@ export default function AuthPage() {
                       />
                     </div>
                   </div>
-                  <span className="text-[11px] font-medium text-muted-foreground bg-muted/60 px-3.5 py-1 rounded-full transition-all duration-300">
+                  <span className="text-[0.6875rem] font-medium text-muted-foreground bg-muted/60 px-3.5 py-1 rounded-full transition-all duration-300">
                     {bootstrapStatus}
                   </span>
                 </div>
@@ -2379,7 +2379,7 @@ export default function AuthPage() {
               <button
                 type="button"
                 onClick={handleCopyDiagnostics}
-                className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground/70 hover:text-foreground transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 text-[0.625rem] font-medium text-muted-foreground/70 hover:text-foreground transition-colors cursor-pointer"
               >
                 <Copy className="h-3 w-3" />
                 <span>{t("diagnostics.copy")}</span>
@@ -2396,7 +2396,7 @@ export default function AuthPage() {
       </div>
 
       <footer className="w-full text-center z-10 shrink-0">
-        <p className="text-[10px] text-muted-foreground/60">
+        <p className="text-[0.625rem] text-muted-foreground/60">
           {t("footer", { version: APP_VERSION })}
         </p>
       </footer>

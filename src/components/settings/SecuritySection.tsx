@@ -83,17 +83,17 @@ export default function SecuritySection() {
     <div className="space-y-6 select-none max-w-2xl">
       {/* Title Header */}
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight text-[#1F1F1F] dark:text-[#E3E3E3] flex items-center gap-2">
-          <Shield className="h-5 w-5 text-[#0B57D0] dark:text-[#8ab4f8]" />
+        <h2 className="text-xl font-semibold tracking-tight text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] flex items-center gap-2">
+          <Shield className="h-5 w-5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
           <span>{t("security.title", "Security & App Lock")}</span>
         </h2>
-        <p className="text-sm text-[#444746] dark:text-[#C4C7C5]">
+        <p className="text-sm text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
           {t("security.description", "Protect TeleDrive on this device when you step away.")}
         </p>
       </div>
 
       {/* Master Toggle Card */}
-      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0c0d0f] shadow-xs flex items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] shadow-xs flex items-center justify-between gap-4">
         <div className="space-y-0.5">
           <div className="text-sm font-semibold text-slate-900 dark:text-white">
             {t("security.enableLock", "Enable App Lock")}
@@ -115,12 +115,12 @@ export default function SecuritySection() {
           onClick={handleToggleEnable}
           className={cn(
             "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
-            enabled ? "bg-[#0B57D0]" : "bg-slate-300 dark:bg-white/20"
+            enabled ? "bg-[color:var(--c-0B57D0)]" : "bg-slate-300 dark:bg-white/20"
           )}
         >
           <span
             className={cn(
-              "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out",
+              "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[color:var(--c-surface)] shadow-sm ring-0 transition duration-200 ease-in-out",
               enabled ? "translate-x-5" : "translate-x-0"
             )}
           />
@@ -130,7 +130,7 @@ export default function SecuritySection() {
       {/* Configuration Options (Visible only when App Lock is enabled) */}
       {enabled && (
         <div className="space-y-4 animate-in fade-in duration-200">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#747775] dark:text-[#8e918f] px-1">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] px-1">
             {t("security.methodHeader", "Unlock Method")}
           </h3>
 
@@ -150,28 +150,28 @@ export default function SecuritySection() {
               className={cn(
                 "p-4 rounded-xl border text-left cursor-pointer transition-all duration-150 flex flex-col justify-between relative",
                 mode === "device_biometric"
-                  ? "border-[#0B57D0] bg-[#E8F0FE]/30 dark:bg-[#0B57D0]/10 dark:border-[#8ab4f8]"
-                  : "border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d0f] hover:border-slate-300 dark:hover:border-white/[0.15]"
+                  ? "border-[color:var(--c-0B57D0)] bg-[color:var(--c-E8F0FE)]/30 dark:bg-[color:var(--c-0B57D0)]/10 dark:border-[color:var(--c-8AB4F8)]"
+                  : "border-slate-200/80 dark:border-white/[0.08] bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] hover:border-slate-300 dark:hover:border-white/[0.15]"
               )}
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <div className="h-8 w-8 rounded-lg bg-[#0B57D0]/10 text-[#0B57D0] dark:text-[#8ab4f8] flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-lg bg-[color:var(--c-0B57D0)]/10 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] flex items-center justify-center">
                     <Fingerprint className="h-5 w-5" />
                   </div>
                   {mode === "device_biometric" && (
-                    <div className="h-5 w-5 rounded-full bg-[#0B57D0] text-white flex items-center justify-center">
+                    <div className="h-5 w-5 rounded-full bg-[color:var(--c-0B57D0)] text-white flex items-center justify-center">
                       <Check className="h-3.5 w-3.5" />
                     </div>
                   )}
                 </div>
                 <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                   <span>{t("security.methods.biometricTitle", "Device Password & Biometrics")}</span>
-                  <span className="text-[10px] font-semibold text-[#0B57D0] dark:text-[#8ab4f8] bg-[#0B57D0]/10 dark:bg-[#8ab4f8]/10 px-1.5 py-0.5 rounded-full">
+                  <span className="text-[0.625rem] font-semibold text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] bg-[color:var(--c-0B57D0)]/10 dark:bg-[color:var(--c-8AB4F8)]/10 px-1.5 py-0.5 rounded-full">
                     {t("security.methods.biometricRecommended", "Recommended")}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                   {t(
                     "security.methods.biometricDesc",
                     "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize."
@@ -195,8 +195,8 @@ export default function SecuritySection() {
               className={cn(
                 "p-4 rounded-xl border text-left cursor-pointer transition-all duration-150 flex flex-col justify-between relative",
                 mode === "custom_passcode"
-                  ? "border-[#0B57D0] bg-[#E8F0FE]/30 dark:bg-[#0B57D0]/10 dark:border-[#8ab4f8]"
-                  : "border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d0f] hover:border-slate-300 dark:hover:border-white/[0.15]"
+                  ? "border-[color:var(--c-0B57D0)] bg-[color:var(--c-E8F0FE)]/30 dark:bg-[color:var(--c-0B57D0)]/10 dark:border-[color:var(--c-8AB4F8)]"
+                  : "border-slate-200/80 dark:border-white/[0.08] bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] hover:border-slate-300 dark:hover:border-white/[0.15]"
               )}
             >
               <div>
@@ -205,7 +205,7 @@ export default function SecuritySection() {
                     <KeyRound className="h-4.5 w-4.5" />
                   </div>
                   {mode === "custom_passcode" && (
-                    <div className="h-5 w-5 rounded-full bg-[#0B57D0] text-white flex items-center justify-center">
+                    <div className="h-5 w-5 rounded-full bg-[color:var(--c-0B57D0)] text-white flex items-center justify-center">
                       <Check className="h-3.5 w-3.5" />
                     </div>
                   )}
@@ -213,7 +213,7 @@ export default function SecuritySection() {
                 <div className="text-xs font-bold text-slate-900 dark:text-white">
                   {t("security.methods.customTitle", "Custom TeleDrive Passcode")}
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                   {t(
                     "security.methods.customDesc",
                     "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive."
@@ -231,7 +231,7 @@ export default function SecuritySection() {
                       e.stopPropagation();
                       setDialogOpen(true);
                     }}
-                    className="h-7 text-[11px] rounded-lg cursor-pointer"
+                    className="h-7 text-[0.6875rem] rounded-lg cursor-pointer"
                   >
                     {t("security.methods.changePasscode", "Change Passcode")}
                   </Button>
@@ -241,8 +241,8 @@ export default function SecuritySection() {
           </div>
 
           {/* Auto-Lock Cadence Settings */}
-          <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0c0d0f] shadow-xs space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#747775] dark:text-[#8e918f]">
+          <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] shadow-xs space-y-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)]">
               {t("security.cadenceHeader", "Locking Cadence")}
             </h3>
 
@@ -307,12 +307,12 @@ export default function SecuritySection() {
                 onClick={() => void updateSettings({ lockOnMinimize: !lockOnMinimize })}
                 className={cn(
                   "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
-                  lockOnMinimize ? "bg-[#0B57D0]" : "bg-slate-300 dark:bg-white/20"
+                  lockOnMinimize ? "bg-[color:var(--c-0B57D0)]" : "bg-slate-300 dark:bg-white/20"
                 )}
               >
                 <span
                   className={cn(
-                    "pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out",
+                    "pointer-events-none inline-block h-4 w-4 transform rounded-full bg-[color:var(--c-surface)] shadow-sm ring-0 transition duration-200 ease-in-out",
                     lockOnMinimize ? "translate-x-4" : "translate-x-0"
                   )}
                 />
@@ -339,12 +339,12 @@ export default function SecuritySection() {
                 onClick={() => void updateSettings({ privacyShield: !privacyShield })}
                 className={cn(
                   "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
-                  privacyShield ? "bg-[#0B57D0]" : "bg-slate-300 dark:bg-white/20"
+                  privacyShield ? "bg-[color:var(--c-0B57D0)]" : "bg-slate-300 dark:bg-white/20"
                 )}
               >
                 <span
                   className={cn(
-                    "pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out",
+                    "pointer-events-none inline-block h-4 w-4 transform rounded-full bg-[color:var(--c-surface)] shadow-sm ring-0 transition duration-200 ease-in-out",
                     privacyShield ? "translate-x-4" : "translate-x-0"
                   )}
                 />
@@ -354,7 +354,7 @@ export default function SecuritySection() {
 
           {/* Quick Lock shortcut banner */}
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-400">
-            <Info className="h-4 w-4 shrink-0 text-[#0B57D0] dark:text-[#8ab4f8]" />
+            <Info className="h-4 w-4 shrink-0 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
             <span>
               {t(
                 "security.shortcutHint",

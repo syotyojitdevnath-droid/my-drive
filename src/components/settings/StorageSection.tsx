@@ -138,36 +138,36 @@ export default function StorageSection() {
   return (
     <div className="space-y-6 select-none">
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight text-[#1F1F1F] dark:text-[#E3E3E3]">
+        <h2 className="text-xl font-semibold tracking-tight text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
           {t("storage.title")}
         </h2>
-        <p className="text-sm text-[#444746] dark:text-[#C4C7C5]">
+        <p className="text-sm text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
           {t("storage.description")}
         </p>
       </div>
 
       {/* Main Storage Meter Card */}
-      <div className="p-6 border border-slate-200/90 dark:border-white/[0.06] rounded-2xl bg-white dark:bg-[#0c0d0f] shadow-xs space-y-6 animate-fade-in">
+      <div className="p-6 border border-slate-200/90 dark:border-white/[0.06] rounded-2xl bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] shadow-xs space-y-6 animate-fade-in">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-full bg-[#C2E7FF]/60 dark:bg-[#004A77]/40 border border-[#0B57D0]/20 dark:border-[#1a73e8]/20 flex items-center justify-center text-[#0B57D0] dark:text-[#8ab4f8] shrink-0">
+            <div className="h-11 w-11 rounded-full bg-[color:var(--c-C2E7FF)]/60 dark:bg-[color:var(--c-004A77)]/40 border border-[color:var(--c-0B57D0)]/20 dark:border-[color:var(--c-1A73E8)]/20 flex items-center justify-center text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] shrink-0">
               <HardDrive className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-[#747775] dark:text-[#8E918F] uppercase tracking-wider block">
+              <span className="text-[0.6875rem] font-semibold text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] uppercase tracking-wider block">
                 {t("storage.totalUsed")}
               </span>
               {isRefreshing ? (
                 <span className="text-xl font-bold flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                  <Loader2 className="h-4 w-4 animate-spin text-[#0B57D0] dark:text-[#8ab4f8]" />
+                  <Loader2 className="h-4 w-4 animate-spin text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
                   {t("storage.calculating")}
                 </span>
               ) : (
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-bold text-[#1F1F1F] dark:text-[#E3E3E3] tracking-tight">
+                  <span className="text-2xl font-bold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] tracking-tight">
                     {formattedSize}
                   </span>
-                  <span className="text-xs font-medium text-[#747775] dark:text-[#8E918F]">
+                  <span className="text-xs font-medium text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)]">
                     {t("storage.ofUnlimited")}
                   </span>
                 </div>
@@ -183,10 +183,10 @@ export default function StorageSection() {
 
         {/* Google Drive style linear progress meter */}
         <div className="space-y-1.5">
-          <div className="h-2 rounded-full bg-slate-100 dark:bg-[#060709] overflow-hidden">
-            <div className="h-full bg-[#0B57D0] dark:bg-[#1a73e8] w-3 rounded-full" />
+          <div className="h-2 rounded-full bg-slate-100 dark:bg-[color:var(--c-060709)] overflow-hidden">
+            <div className="h-full bg-[color:var(--c-0B57D0)] dark:bg-[color:var(--c-1A73E8)] w-3 rounded-full" />
           </div>
-          <div className="flex justify-between text-[11px] text-[#747775] dark:text-[#8E918F] font-medium">
+          <div className="flex justify-between text-[0.6875rem] text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] font-medium">
             <span>0 Bytes</span>
             <span>{t("storage.meterLabel")}</span>
           </div>
@@ -194,43 +194,43 @@ export default function StorageSection() {
 
         {/* 3-Column Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
-          <div className="p-3.5 rounded-xl bg-[#F0F4F9] dark:bg-[#060709] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-blue-500/10 dark:bg-blue-500/20 text-[#0B57D0] dark:text-[#8ab4f8] flex items-center justify-center shrink-0">
+          <div className="p-3.5 rounded-xl bg-[color:var(--c-F0F4F9)] dark:bg-[color:var(--c-060709)] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-3">
+            <div className="h-9 w-9 rounded-lg bg-blue-500/10 dark:bg-blue-500/20 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] flex items-center justify-center shrink-0">
               <Files className="h-4 w-4" />
             </div>
             <div>
-              <span className="text-[11px] font-medium text-[#747775] dark:text-[#8E918F] block">
+              <span className="text-[0.6875rem] font-medium text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] block">
                 {t("storage.stats.files")}
               </span>
-              <span className="font-bold text-base text-[#1F1F1F] dark:text-[#E3E3E3]">
+              <span className="font-bold text-base text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                 {isRefreshing ? "…" : activeFiles.length}
               </span>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#F0F4F9] dark:bg-[#060709] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-3">
+          <div className="p-3.5 rounded-xl bg-[color:var(--c-F0F4F9)] dark:bg-[color:var(--c-060709)] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-3">
             <div className="h-9 w-9 rounded-lg bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
               <Folder className="h-4 w-4" />
             </div>
             <div>
-              <span className="text-[11px] font-medium text-[#747775] dark:text-[#8E918F] block">
+              <span className="text-[0.6875rem] font-medium text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] block">
                 {t("storage.stats.folders")}
               </span>
-              <span className="font-bold text-base text-[#1F1F1F] dark:text-[#E3E3E3]">
+              <span className="font-bold text-base text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                 {isRefreshing ? "…" : activeFolders.length}
               </span>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#F0F4F9] dark:bg-[#060709] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-3">
+          <div className="p-3.5 rounded-xl bg-[color:var(--c-F0F4F9)] dark:bg-[color:var(--c-060709)] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-3">
             <div className="h-9 w-9 rounded-lg bg-rose-500/10 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
               <Trash2 className="h-4 w-4" />
             </div>
             <div>
-              <span className="text-[11px] font-medium text-[#747775] dark:text-[#8E918F] block">
+              <span className="text-[0.6875rem] font-medium text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] block">
                 {t("storage.stats.trash")}
               </span>
-              <span className="font-bold text-base text-[#1F1F1F] dark:text-[#E3E3E3]">
+              <span className="font-bold text-base text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                 {isRefreshing ? "…" : trashedItems.length}
               </span>
             </div>
@@ -243,12 +243,12 @@ export default function StorageSection() {
             size="sm"
             disabled={isRefreshing}
             onClick={handleRecalculate}
-            className="rounded-full text-xs font-medium gap-2 h-9 px-4 border border-slate-300 dark:border-white/[0.08] hover:bg-[#F0F4F9] dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 cursor-pointer"
+            className="rounded-full text-xs font-medium gap-2 h-9 px-4 border border-slate-300 dark:border-white/[0.08] hover:bg-[color:var(--c-F0F4F9)] dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 cursor-pointer"
           >
             {isRefreshing ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0B57D0] dark:text-[#8ab4f8]" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
             ) : (
-              <RefreshCw className="h-3.5 w-3.5 text-[#444746] dark:text-[#C4C7C5]" />
+              <RefreshCw className="h-3.5 w-3.5 text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]" />
             )}
             {isRefreshing ? t("storage.recalculating") : t("storage.recalculate")}
           </Button>
@@ -280,17 +280,17 @@ export default function StorageSection() {
       </div>
 
       {/* Multi-Device Sync Interval Card */}
-      <div className="p-5 border border-slate-200/90 dark:border-white/[0.06] rounded-2xl bg-white dark:bg-[#0c0d0f] shadow-xs space-y-4">
+      <div className="p-5 border border-slate-200/90 dark:border-white/[0.06] rounded-2xl bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-blue-500/10 dark:bg-blue-500/20 text-[#0B57D0] dark:text-[#8ab4f8] flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-full bg-blue-500/10 dark:bg-blue-500/20 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] flex items-center justify-center shrink-0">
               <Radio className="h-4.5 w-4.5" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
+              <h3 className="text-sm font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
                 {t("storage.sync.title", "Multi-Device Sync Frequency")}
               </h3>
-              <p className="text-xs text-[#747775] dark:text-[#8E918F]">
+              <p className="text-xs text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)]">
                 {t(
                   "storage.sync.description",
                   "How often TeleDrive checks your Telegram channel for updates from other devices.",
@@ -304,10 +304,10 @@ export default function StorageSection() {
             size="sm"
             disabled={isSyncingNow}
             onClick={handleSyncNow}
-            className="rounded-full text-xs font-medium gap-1.5 h-8 px-3.5 border border-slate-300 dark:border-white/[0.08] hover:bg-[#F0F4F9] dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 cursor-pointer self-start sm:self-auto shrink-0"
+            className="rounded-full text-xs font-medium gap-1.5 h-8 px-3.5 border border-slate-300 dark:border-white/[0.08] hover:bg-[color:var(--c-F0F4F9)] dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 cursor-pointer self-start sm:self-auto shrink-0"
           >
             {isSyncingNow ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0B57D0] dark:text-[#8ab4f8]" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
             ) : (
               <RefreshCw className="h-3.5 w-3.5" />
             )}
@@ -339,8 +339,8 @@ export default function StorageSection() {
                 onClick={() => setSyncIntervalMs(option.value)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                   selected
-                    ? "bg-[#C2E7FF] dark:bg-[#004A77] text-[#001D35] dark:text-[#C2E7FF] border-transparent font-semibold"
-                    : "bg-[#F0F4F9] dark:bg-[#060709] text-[#444746] dark:text-[#C4C7C5] border-slate-200/70 dark:border-white/[0.06] hover:bg-slate-200/70 dark:hover:bg-white/[0.08]"
+                    ? "bg-[color:var(--c-C2E7FF)] dark:bg-[color:var(--c-004A77)] text-[color:var(--c-001D35)] dark:text-[color:var(--c-C2E7FF)] border-transparent font-semibold"
+                    : "bg-[color:var(--c-F0F4F9)] dark:bg-[color:var(--c-060709)] text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] border-slate-200/70 dark:border-white/[0.06] hover:bg-slate-200/70 dark:hover:bg-white/[0.08]"
                 }`}
               >
                 {option.label}
@@ -351,8 +351,8 @@ export default function StorageSection() {
       </div>
 
       {/* Storage Guidelines Info Box */}
-      <div className="p-4 rounded-2xl border border-slate-200/60 dark:border-white/[0.06] bg-[#F0F4F9] dark:bg-[#060709] text-xs text-[#444746] dark:text-[#C4C7C5] leading-relaxed flex items-start gap-3">
-        <Info className="h-4.5 w-4.5 text-[#0B57D0] dark:text-[#8ab4f8] shrink-0 mt-0.5" />
+      <div className="p-4 rounded-2xl border border-slate-200/60 dark:border-white/[0.06] bg-[color:var(--c-F0F4F9)] dark:bg-[color:var(--c-060709)] text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] leading-relaxed flex items-start gap-3">
+        <Info className="h-4.5 w-4.5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p>
             {t("storage.info.noLimit")}

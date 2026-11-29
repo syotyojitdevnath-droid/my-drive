@@ -48,8 +48,8 @@ export const FileIcon = React.memo(function FileIcon({
       case "folder":
         return {
           Icon: FolderIcon,
-          textColor: "text-[#444746] dark:text-[#c4c7c5]",
-          bgColor: "bg-slate-100 dark:bg-[#161719]",
+          textColor: "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]",
+          bgColor: "bg-slate-100 dark:bg-[color:var(--c-161719)]",
         };
 
       case "image":
@@ -97,7 +97,7 @@ export const FileIcon = React.memo(function FileIcon({
       case "code":
         return {
           Icon: FileCode,
-          textColor: "text-[#1a73e8] dark:text-[#8ab4f8]",
+          textColor: "text-[color:var(--c-1A73E8)] dark:text-[color:var(--c-8AB4F8)]",
           bgColor: "bg-blue-50 dark:bg-blue-950/25",
         };
 
@@ -111,7 +111,7 @@ export const FileIcon = React.memo(function FileIcon({
       case "document":
         return {
           Icon: FileText,
-          textColor: "text-[#1a73e8] dark:text-[#8ab4f8]",
+          textColor: "text-[color:var(--c-1A73E8)] dark:text-[color:var(--c-8AB4F8)]",
           bgColor: "bg-blue-50 dark:bg-blue-950/25",
         };
 
@@ -119,8 +119,8 @@ export const FileIcon = React.memo(function FileIcon({
       default:
         return {
           Icon: File,
-          textColor: "text-[#5f6368] dark:text-[#9aa0a6]",
-          bgColor: "bg-slate-100 dark:bg-[#161719]",
+          textColor: "text-[color:var(--c-5F6368)] dark:text-[color:var(--c-9AA0A6)]",
+          bgColor: "bg-slate-100 dark:bg-[color:var(--c-161719)]",
         };
     }
   };

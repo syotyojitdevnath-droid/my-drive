@@ -253,7 +253,7 @@ export default function RecoveryDialog() {
                       >
                         <input
                           type="checkbox"
-                          className="h-3.5 w-3.5 accent-[#0B57D0]"
+                          className="h-3.5 w-3.5 accent-[color:var(--c-0B57D0)]"
                           checked={selected.has(entry.file.id)}
                           onChange={() => toggleFile(entry.file.id)}
                         />

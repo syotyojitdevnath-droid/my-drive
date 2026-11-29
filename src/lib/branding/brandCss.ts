@@ -1,12 +1,12 @@
-import { BRAND_DEFAULTS, type BrandFields } from "@/stores/brandStore";
-import { BRAND_TOKENS } from "./brandTokens";
+import { BRAND_DEFAULTS, FOLDER_MIN_PX, FILE_MIN_PX, GRID_COLS_MOBILE, type BrandFields } from "@/stores/brandStore";
 
 type Role = "primary" | "bgLight" | "bgDark" | "textLight" | "textDark";
 
 /**
- * The UI uses many hard-coded Tailwind colors (e.g. `bg-[#0B57D0]`).
- * Each of those colors is mapped to a role; the CSS expression is derived
- * from the user's chosen color so one picker re-themes every shade.
+ * The UI classes reference CSS variables (e.g. `bg-[color:var(--c-0B57D0)]`, see
+ * scripts/apply-brand-vars.py). Each original color is mapped to a role; when the user picks
+ * a new color for a role, the variables of that role are redefined here, so one picker
+ * re-themes every shade. Defaults live in src/styles/brand-defaults.css.
  */
 const COLOR_MAP: Record<string, { role: Role; css: string }> = {
   // primary / accent
@@ -48,20 +48,9 @@ const COLOR_MAP: Record<string, { role: Role; css: string }> = {
   "9AA0A6": { role: "textDark", css: "color-mix(in srgb, var(--td-text-dark) 68%, black)" },
 };
 
-const UTIL_PROP: Record<string, string> = {
-  bg: "background-color",
-  text: "color",
-  border: "border-color",
-  ring: "--tw-ring-color",
-  from: "--tw-gradient-from",
-  via: "--tw-gradient-via",
-  to: "--tw-gradient-to",
-  accent: "accent-color",
-};
+type RoleKey = Role;
 
-const STATES = new Set(["hover", "focus", "focus-visible", "active"]);
-
-const ROLE_FIELD: Record<Role, keyof BrandFields> = {
+const ROLE_FIELD: Record<RoleKey, keyof BrandFields> = {
   primary: "primaryColor",
   bgLight: "bgLight",
   bgDark: "bgDark",
@@ -69,7 +58,7 @@ const ROLE_FIELD: Record<Role, keyof BrandFields> = {
   textDark: "textDark",
 };
 
-function isChanged(role: Role, s: BrandFields): boolean {
+function isChanged(role: RoleKey, s: BrandFields): boolean {
   const key = ROLE_FIELD[role];
   return String(s[key]).toLowerCase() !== String(BRAND_DEFAULTS[key]).toLowerCase();
 }
@@ -77,73 +66,72 @@ function isChanged(role: Role, s: BrandFields): boolean {
 /** Black or white, whichever reads better on top of the given hex color. */
 function readableOn(hex: string): string {
   const n = parseInt(hex.slice(1), 16);
-  const r = (n >> 16) & 255;
-  const g = (n >> 8) & 255;
-  const b = n & 255;
-  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
   return lum > 0.6 ? "#111111" : "#ffffff";
 }
 
+/** Tailwind palette steps for the primary color (replaces the default `blue-*` palette). */
+const PRIMARY_STEPS: Array<[string, string]> = [
+  ["50", "color-mix(in srgb, var(--td-primary) 8%, white)"],
+  ["100", "color-mix(in srgb, var(--td-primary) 16%, white)"],
+  ["200", "color-mix(in srgb, var(--td-primary) 30%, white)"],
+  ["300", "color-mix(in srgb, var(--td-primary) 50%, white)"],
+  ["400", "color-mix(in srgb, var(--td-primary) 72%, white)"],
+  ["500", "color-mix(in srgb, var(--td-primary) 90%, white)"],
+  ["600", "var(--td-primary)"],
+  ["700", "color-mix(in srgb, var(--td-primary) 82%, black)"],
+  ["800", "color-mix(in srgb, var(--td-primary) 66%, black)"],
+  ["900", "color-mix(in srgb, var(--td-primary) 50%, black)"],
+  ["950", "color-mix(in srgb, var(--td-primary) 34%, black)"],
+];
+
 export function buildBrandingCss(s: BrandFields): string {
-  const changed = (Object.keys(ROLE_FIELD) as Role[]).filter((r) => isChanged(r, s));
-  if (changed.length === 0) return "";
-
-  const out: string[] = [];
-  out.push(
-    `:root{--td-primary:${s.primaryColor};--td-bg-light:${s.bgLight};--td-bg-dark:${s.bgDark};` +
-      `--td-text-light:${s.textLight};--td-text-dark:${s.textDark};}`
-  );
-
-  // Design tokens used by the shadcn-style components.
-  if (changed.includes("primary")) {
-    const fg = readableOn(s.primaryColor);
-    const v = `--primary:${s.primaryColor};--primary-foreground:${fg};--ring:${s.primaryColor};` +
-      `--sidebar-primary:${s.primaryColor};--sidebar-primary-foreground:${fg};--sidebar-ring:${s.primaryColor};`;
-    out.push(`:root{${v}}html.dark{${v}}`);
-  }
-  if (changed.includes("bgLight")) out.push(`:root{--background:${s.bgLight};}`);
-  if (changed.includes("bgDark")) out.push(`html.dark{--background:${s.bgDark};}`);
-  if (changed.includes("textLight")) out.push(`:root{--foreground:${s.textLight};}`);
-  if (changed.includes("textDark")) out.push(`html.dark{--foreground:${s.textDark};}`);
-
-  const base: string[] = [];
-  const stateful: string[] = [];
+  const changed = (Object.keys(ROLE_FIELD) as RoleKey[]).filter((r) => isChanged(r, s));
+  const root: string[] = [];
   const dark: string[] = [];
-  const darkStateful: string[] = [];
-  const primaryFallbackDark: string[] = [];
+  const extra: string[] = [];
 
-  for (const [raw, variants, util, hex, opacity] of BRAND_TOKENS) {
-    const mapped = COLOR_MAP[hex];
-    const prop = UTIL_PROP[util];
-    if (!mapped || !prop || !changed.includes(mapped.role)) continue;
-
-    const parts = variants ? variants.split(":") : [];
-    if (!parts.every((p) => p === "dark" || STATES.has(p))) continue;
-    const isDark = parts.includes("dark");
-    // Dark-mode palette roles only apply to dark: variants (plain black elements stay black in light mode).
-    if (!isDark && (mapped.role === "bgDark" || mapped.role === "textDark")) continue;
-    const pseudo = parts
-      .filter((p) => STATES.has(p))
-      .map((p) => `:${p}`)
-      .join("");
-
-    const value = opacity
-      ? `color-mix(in srgb, ${mapped.css} ${opacity}%, transparent)`
-      : mapped.css;
-    const decl = `{${prop}:${value}}`;
-    const attr = `[class~="${raw}"]`;
-
-    if (isDark) {
-      (pseudo ? darkStateful : dark).push(`html.dark ${attr}${pseudo}${decl}`);
-    } else {
-      (pseudo ? stateful : base).push(`html:not(.dark) ${attr}${pseudo}${decl}`);
-      // Primary accents without a dark variant should still follow the new color in dark mode.
-      if (!pseudo && mapped.role === "primary") {
-        primaryFallbackDark.push(`html.dark ${attr}:not([class*="dark:"])${decl}`);
-      }
+  if (changed.length > 0) {
+    root.push(
+      `--td-primary:${s.primaryColor}`,
+      `--td-bg-light:${s.bgLight}`,
+      `--td-bg-dark:${s.bgDark}`,
+      `--td-text-light:${s.textLight}`,
+      `--td-text-dark:${s.textDark}`
+    );
+    for (const [hex, { role, css }] of Object.entries(COLOR_MAP)) {
+      if (changed.includes(role)) root.push(`--c-${hex.toUpperCase()}:${css}`);
+    }
+    if (changed.includes("bgLight")) {
+      root.push("--c-surface:color-mix(in srgb, var(--td-bg-light) 35%, white)", `--background:${s.bgLight}`);
+    }
+    if (changed.includes("bgDark")) dark.push(`--background:${s.bgDark}`);
+    if (changed.includes("textLight")) root.push(`--foreground:${s.textLight}`);
+    if (changed.includes("textDark")) dark.push(`--foreground:${s.textDark}`);
+    if (changed.includes("primary")) {
+      const fg = readableOn(s.primaryColor);
+      const v =
+        `--primary:${s.primaryColor};--primary-foreground:${fg};--ring:${s.primaryColor};` +
+        `--sidebar-primary:${s.primaryColor};--sidebar-primary-foreground:${fg};--sidebar-ring:${s.primaryColor}`;
+      root.push(v);
+      dark.push(v);
+      for (const [step, css] of PRIMARY_STEPS) root.push(`--color-blue-${step}:${css}`);
     }
   }
 
-  // Order matters: equal specificity is resolved by source order.
-  return [...out, ...base, ...stateful, ...primaryFallbackDark, ...dark, ...darkStateful].join("\n");
+  if (s.folderSize !== BRAND_DEFAULTS.folderSize) {
+    root.push(`--td-folder-min:${FOLDER_MIN_PX[s.folderSize]}px`, `--td-folder-cols:${GRID_COLS_MOBILE[s.folderSize]}`);
+  }
+  if (s.fileSize !== BRAND_DEFAULTS.fileSize) {
+    root.push(`--td-file-min:${FILE_MIN_PX[s.fileSize]}px`, `--td-file-cols:${GRID_COLS_MOBILE[s.fileSize]}`);
+  }
+
+  if (s.textScale !== BRAND_DEFAULTS.textScale) {
+    extra.push(`html{font-size:${s.textScale}%}`);
+  }
+
+  const out: string[] = [];
+  if (root.length) out.push(`:root{${root.join(";")}}`);
+  if (dark.length) out.push(`html.dark{${dark.join(";")}}`);
+  return [...out, ...extra].join("\n");
 }

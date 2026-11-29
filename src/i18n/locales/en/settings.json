@@ -12,7 +12,9 @@
     "about": "About",
     "encryption": "Encryption",
     "security": "Security & App Lock",
-    "general": "General"
+    "general": "General",
+    "customize": "Customize",
+    "updates": "Updates"
   },
   "language": {
     "title": "Language",
@@ -259,38 +261,13 @@
   "about": {
     "title": "About TeleDrive",
     "description": "Learn more about the application, updates, and open-source project.",
-    "logoAlt": "TeleDrive Logo",
     "tagline": "Virtual cloud storage client backed by Telegram",
     "summary": "TeleDrive is an open-source, cross-platform cloud drive client powered by Telegram. It maps your file storage to a private Telegram channel and organizes your files into a virtual hierarchical drive with fast search, preview, and real-time synchronization.",
-    "starOnGithub": "Star on GitHub",
-    "githubRepository": "GitHub Repository",
-    "reportIssue": "Report an Issue",
-    "watchDemo": "Watch the Demo",
-    "joinBeta": "Join Beta Testing",
-    "website": "Official Website",
-    "architecture": "Channel-based cloud storage architecture",
-    "checkingUpdates": "Checking for updates...",
-    "checkUpdates": "Check for Updates",
     "disclaimer": {
       "title": "Disclaimer",
       "body": "TeleDrive is an independent open-source client application and is not affiliated with, authorized, maintained, sponsored or endorsed by Telegram FZ-LLC or any of its affiliates."
     },
-    "updateDialog": {
-      "readyBadge": "Update Available",
-      "releaseNotesTitle": "What's in this version",
-      "description": "A newer version of TeleDrive is ready to download.",
-      "later": "Remind me later",
-      "downloadPlatform": "Download {{platform}}"
-    },
-    "toasts": {
-      "openLinkFailed": "Failed to open link.",
-      "upToDate": "You're up to date!",
-      "latestVersion": "TeleDrive v{{version}} is the latest version.",
-      "updateAvailable": "Update Available!",
-      "updateAvailableDesc": "TeleDrive v{{version}} is available for download.",
-      "checkFailed": "Unable to check for updates.",
-      "checkFailedDesc": "Please check your connection or visit GitHub releases."
-    }
+    "developedBy": "Developed by {{name}}"
   },
   "encryption": {
     "title": "Zero-Knowledge Encryption (E2EE)",
@@ -347,7 +324,7 @@
     "methodHeader": "Unlock Method",
     "methods": {
       "biometricTitle": "Device Password & Biometrics",
-      "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
+      "biometricDesc": "Unlock using your fingerprint, face, Touch ID, Windows Hello, or your device password. No new password to memorize.",
       "biometricRecommended": "Recommended",
       "customTitle": "Custom TeleDrive Passcode",
       "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
@@ -412,7 +389,8 @@
       "forgotTitle": "Forgot Your Passcode?",
       "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
       "cancel": "Cancel",
-      "resetAndLogout": "Sign Out & Reset Lock"
+      "resetAndLogout": "Sign Out & Reset Lock",
+      "biometric": "Unlock with Biometrics"
     }
   },
   "general": {
@@ -439,5 +417,68 @@
       "startMinimizedDisabled": "TeleDrive will open the main window on startup.",
       "startMinimizedFailed": "Could not update startup window setting."
     }
+  },
+  "customize": {
+    "title": "Customize",
+    "description": "Change text size, folder size and colors. Changes apply instantly and are saved on this device.",
+    "reset": "Reset",
+    "resetAll": "Reset everything to default",
+    "text": {
+      "title": "Text size",
+      "aria": "Text size",
+      "small": "Small",
+      "default": "Default",
+      "large": "Large",
+      "xlarge": "Extra large",
+      "preview": "Preview: The quick brown fox jumps over the lazy dog."
+    },
+    "sizes": {
+      "title": "Folders & files",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "folderLabel": "Folder size",
+      "folderHint": "Size of folder cards in grid view",
+      "fileLabel": "File preview size",
+      "fileHint": "Size of file thumbnails in grid view"
+    },
+    "colors": {
+      "title": "Colors",
+      "primary": "Primary color",
+      "primaryHint": "Buttons, links, highlights",
+      "bgLight": "Background (light mode)",
+      "bgLightHint": "App & card background",
+      "bgDark": "Background (dark mode)",
+      "bgDarkHint": "App background",
+      "textLight": "Text (light mode)",
+      "textDark": "Text (dark mode)",
+      "textHint": "Titles and body text"
+    }
+  },
+  "updates": {
+    "title": "Updates",
+    "description": "The app looks for new releases and tells you when one is published.",
+    "sourceLabel": "Update source (GitHub repository)",
+    "sourceFormat": "Use the format owner/repo, e.g. yourname/my-drive",
+    "auto": "Check automatically and notify me",
+    "check": "Check for updates",
+    "latest": "You have the latest version",
+    "available": "v{{version}} is available - view",
+    "lastChecked": "Last checked: {{time}}",
+    "needRepo": "Enter the GitHub repository as owner/repo first.",
+    "toast": "Update available: v{{version}}",
+    "toastView": "View",
+    "dialog": {
+      "title": "New update available",
+      "later": "Later",
+      "install": "Update now"
+    },
+    "errors": {
+      "notFound": "No release found in this repository yet.",
+      "server": "Update server error ({{status}}).",
+      "noTag": "The latest release has no version tag.",
+      "generic": "Could not check for updates."
+    },
+    "currentVersion": "Current version"
   }
 }

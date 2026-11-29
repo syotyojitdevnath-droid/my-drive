@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { invoke } from "@tauri-apps/api/core";
+import { checkBiometrics, authenticateOwner } from "@/lib/biometrics";
 import { isTauriRuntime } from "@/lib/runtime/bridge";
 import { logger } from "@/lib/logger";
 import {
@@ -80,7 +80,7 @@ export const useAppLockStore = create<AppLockStoreState>((set, get) => ({
 
     if (isTauriRuntime()) {
       try {
-        bioInfo = await invoke<BiometricInfo>("check_biometrics_available");
+        bioInfo = await checkBiometrics();
       } catch (err) {
         logger.warn("[AppLock] check_biometrics_available failed:", err);
       }
@@ -132,9 +132,7 @@ export const useAppLockStore = create<AppLockStoreState>((set, get) => ({
     // If running in Tauri, attempt a test prompt to ensure device credentials work
     if (isTauriRuntime()) {
       try {
-        const ok = await invoke<boolean>("authenticate_device_owner", {
-          reason: "Enable TeleDrive App Lock",
-        });
+        const ok = await authenticateOwner("Enable TeleDrive App Lock");
         if (!ok) return false;
       } catch (err) {
         logger.error("[AppLock] Device biometric verification failed on enable:", err);
@@ -235,9 +233,7 @@ export const useAppLockStore = create<AppLockStoreState>((set, get) => ({
 
     if (isTauriRuntime()) {
       try {
-        const ok = await invoke<boolean>("authenticate_device_owner", {
-          reason: "Unlock TeleDrive",
-        });
+        const ok = await authenticateOwner("Unlock TeleDrive");
         if (ok) {
           if (state.storedConfig && state.storedConfig.failedAttempts > 0) {
             const updated = { ...state.storedConfig, failedAttempts: 0, lockoutUntilMs: 0 };

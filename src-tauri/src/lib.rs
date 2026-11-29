@@ -1562,6 +1562,10 @@ pub fn run() {
         show_main_window(app);
     }));
 
+    // Fingerprint / face unlock for the app lock (Android + iOS only).
+    #[cfg(mobile)]
+    let builder = builder.plugin(tauri_plugin_biometric::init());
+
     let builder = builder
         .plugin(
             tauri_plugin_stronghold::Builder::new(|password| {

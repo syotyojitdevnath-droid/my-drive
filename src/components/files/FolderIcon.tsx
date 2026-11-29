@@ -16,7 +16,7 @@ export function FolderIcon({ className, size = "md", ...props }: FolderIconProps
   return (
     <svg
       className={cn(
-        "text-[#444746] dark:text-[#c4c7c5] fill-current shrink-0 transition-transform duration-200 group-hover:scale-105",
+        "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] fill-current shrink-0 transition-transform duration-200 group-hover:scale-105",
         sizeClasses[size],
         className
       )}

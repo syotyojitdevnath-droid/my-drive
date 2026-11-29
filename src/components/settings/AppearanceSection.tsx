@@ -15,10 +15,10 @@ export default function AppearanceSection() {
       icon: Sun,
       description: t("appearance.themes.light.description"),
       preview: {
-        bg: "bg-[#F8FAFD]",
-        surface: "bg-white border-slate-200",
-        sidebar: "bg-[#F8FAFD] border-slate-200/70",
-        accent: "bg-[#0B57D0]",
+        bg: "bg-[color:var(--c-F8FAFD)]",
+        surface: "bg-[color:var(--c-surface)] border-slate-200",
+        sidebar: "bg-[color:var(--c-F8FAFD)] border-slate-200/70",
+        accent: "bg-[color:var(--c-0B57D0)]",
       },
     },
     {
@@ -30,7 +30,7 @@ export default function AppearanceSection() {
         bg: "bg-[#000000]",
         surface: "bg-[#0c0d0f] border-white/[0.06]",
         sidebar: "bg-[#0a0a0a] border-white/[0.06]",
-        accent: "bg-[#1a73e8]",
+        accent: "bg-[color:var(--c-1A73E8)]",
       },
     },
     {
@@ -39,10 +39,10 @@ export default function AppearanceSection() {
       icon: Laptop,
       description: t("appearance.themes.system.description"),
       preview: {
-        bg: "bg-gradient-to-r from-[#F8FAFD] to-[#000000]",
+        bg: "bg-gradient-to-r from-[color:var(--c-F8FAFD)] to-[#000000]",
         surface: "bg-gradient-to-r from-white to-[#0c0d0f] border-slate-300 dark:border-white/[0.06]",
-        sidebar: "bg-gradient-to-r from-[#F8FAFD] to-[#0a0a0a]",
-        accent: "bg-[#0B57D0]",
+        sidebar: "bg-gradient-to-r from-[color:var(--c-F8FAFD)] to-[#0a0a0a]",
+        accent: "bg-[color:var(--c-0B57D0)]",
       },
     },
   ];
@@ -50,20 +50,20 @@ export default function AppearanceSection() {
   return (
     <div className="space-y-6 select-none">
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight text-[#1F1F1F] dark:text-[#E3E3E3]">
+        <h2 className="text-xl font-semibold tracking-tight text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
           {t("appearance.title")}
         </h2>
-        <p className="text-sm text-[#444746] dark:text-[#C4C7C5]">
+        <p className="text-sm text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
           {t("appearance.description")}
         </p>
       </div>
 
-      <div className="p-6 border border-slate-200/90 dark:border-white/[0.06] rounded-2xl bg-white dark:bg-[#0c0d0f] shadow-xs space-y-5">
+      <div className="p-6 border border-slate-200/90 dark:border-white/[0.06] rounded-2xl bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] shadow-xs space-y-5">
         <div>
-          <h3 className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
+          <h3 className="text-sm font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
             {t("appearance.themeMode.title")}
           </h3>
-          <p className="text-xs text-[#747775] dark:text-[#8E918F] mt-0.5">
+          <p className="text-xs text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] mt-0.5">
             {t("appearance.themeMode.description")}
           </p>
         </div>
@@ -79,8 +79,8 @@ export default function AppearanceSection() {
                 className={cn(
                   "p-4 rounded-xl flex flex-col items-start gap-3 border text-left transition-all duration-200 cursor-pointer relative group",
                   isSelected
-                    ? "bg-[#C2E7FF]/25 dark:bg-[#004A77]/40 border-[#0B57D0] dark:border-[#1a73e8] shadow-xs"
-                    : "bg-[#F0F4F9]/60 dark:bg-[#060709] border-slate-200/80 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.1] hover:bg-[#F0F4F9] dark:hover:bg-white/[0.04]"
+                    ? "bg-[color:var(--c-C2E7FF)]/25 dark:bg-[color:var(--c-004A77)]/40 border-[color:var(--c-0B57D0)] dark:border-[color:var(--c-1A73E8)] shadow-xs"
+                    : "bg-[color:var(--c-F0F4F9)]/60 dark:bg-[color:var(--c-060709)] border-slate-200/80 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.1] hover:bg-[color:var(--c-F0F4F9)] dark:hover:bg-white/[0.04]"
                 )}
                 onClick={() => setTheme(opt.value)}
               >
@@ -106,21 +106,21 @@ export default function AppearanceSection() {
                 {/* Title & selection indicator */}
                 <div className="flex items-center justify-between w-full pt-0.5">
                   <div className="flex items-center gap-2">
-                    <Icon className={cn("h-4 w-4", isSelected ? "text-[#0B57D0] dark:text-[#8ab4f8]" : "text-[#444746] dark:text-[#C4C7C5]")} />
-                    <span className={cn("text-xs font-semibold", isSelected ? "text-[#001D35] dark:text-[#C2E7FF]" : "text-[#1F1F1F] dark:text-[#E3E3E3]")}>
+                    <Icon className={cn("h-4 w-4", isSelected ? "text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" : "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]")} />
+                    <span className={cn("text-xs font-semibold", isSelected ? "text-[color:var(--c-001D35)] dark:text-[color:var(--c-C2E7FF)]" : "text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]")}>
                       {opt.label}
                     </span>
                   </div>
 
                   <div className={cn(
                     "h-4 w-4 rounded-full flex items-center justify-center transition-all",
-                    isSelected ? "bg-[#0B57D0] text-white dark:bg-[#1a73e8] dark:text-white" : "border border-slate-300 dark:border-white/[0.1]"
+                    isSelected ? "bg-[color:var(--c-0B57D0)] text-white dark:bg-[color:var(--c-1A73E8)] dark:text-white" : "border border-slate-300 dark:border-white/[0.1]"
                   )}>
                     {isSelected && <Check className="h-2.5 w-2.5 stroke-[3]" />}
                   </div>
                 </div>
 
-                <p className="text-[11px] text-[#747775] dark:text-[#8E918F] leading-tight line-clamp-2">
+                <p className="text-[0.6875rem] text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] leading-tight line-clamp-2">
                   {opt.description}
                 </p>
               </button>
@@ -130,7 +130,7 @@ export default function AppearanceSection() {
       </div>
 
       {/* Info Callout */}
-      <div className="p-4 rounded-2xl bg-[#F0F4F9] dark:bg-[#060709] border border-slate-200/60 dark:border-white/[0.06] text-xs text-[#444746] dark:text-[#C4C7C5] leading-relaxed">
+      <div className="p-4 rounded-2xl bg-[color:var(--c-F0F4F9)] dark:bg-[color:var(--c-060709)] border border-slate-200/60 dark:border-white/[0.06] text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] leading-relaxed">
         💡 <Trans t={t} i18nKey="appearance.callout" components={{ strong: <strong /> }} />
       </div>
     </div>

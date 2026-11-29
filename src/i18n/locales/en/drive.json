@@ -13,7 +13,8 @@
     "archived": "Archived",
     "trash": "Trash",
     "backups": "Backups",
-    "settings": "Settings"
+    "settings": "Settings",
+    "autoBackup": "Auto backup"
   },
   "header": {
     "searchPlaceholder": "Search in Drive",
@@ -88,7 +89,12 @@
   },
   "backup": {
     "scanning": "Scanning folders…",
-    "phase": { "connecting": "Connecting to Telegram…", "scanning": "Scanning folders…", "comparing": "Checking for changes…", "saving": "Saving the backup catalog…" },
+    "phase": {
+      "connecting": "Connecting to Telegram…",
+      "scanning": "Scanning folders…",
+      "comparing": "Checking for changes…",
+      "saving": "Saving the backup catalog…"
+    },
     "comparingProgress": "{{processed}} of {{total}} files checked",
     "catalogRetry": "Telegram asked to wait · {{remaining}} until the next catalog attempt",
     "fileTransfer": "Current file: {{percent}}% sent",
@@ -146,5 +152,9 @@
     "cancelled": "Cancelled",
     "failedStatus": "Failed",
     "retry": "Retry download"
+  },
+  "autoBackup": {
+    "subtitle": "Choose folders and keep them backed up to Telegram automatically.",
+    "viewBackups": "Backed up files"
   }
 }

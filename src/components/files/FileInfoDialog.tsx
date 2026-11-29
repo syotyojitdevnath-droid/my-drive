@@ -67,10 +67,10 @@ export function FileInfoDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-2xl p-6 bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/[0.08]">
+      <DialogContent className="sm:max-w-md rounded-2xl p-6 bg-[color:var(--c-surface)] dark:bg-[color:var(--c-141518)] border border-slate-200/80 dark:border-white/[0.08]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-3 text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] pr-6">
-            <div className="h-10 w-10 rounded-xl bg-[#f0f4f9] dark:bg-[#1e2024] flex items-center justify-center shrink-0">
+          <DialogTitle className="flex items-center gap-3 text-base font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] pr-6">
+            <div className="h-10 w-10 rounded-xl bg-[color:var(--c-F0F4F9)] dark:bg-[#1e2024] flex items-center justify-center shrink-0">
               {stats.isDirectory ? (
                 <FolderIcon className="h-6 w-6" />
               ) : (
@@ -87,19 +87,19 @@ export function FileInfoDialog({
           {/* Status Badges */}
           <div className="flex flex-wrap gap-1.5">
             {file.enc && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.6875rem] font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                 <Lock className="h-3 w-3" />
                 {t("info.encrypted", "End-to-end encrypted")}
               </span>
             )}
             {file.offline && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-500/20">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.6875rem] font-medium bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-500/20">
                 <CheckCircle className="h-3 w-3" />
                 {t("info.offline", "Available offline")}
               </span>
             )}
             {file.starred && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.6875rem] font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-500/20">
                 <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                 {t("info.starred", "Starred")}
               </span>
@@ -107,24 +107,24 @@ export function FileInfoDialog({
           </div>
 
           {/* Core Metadata Grid */}
-          <dl className="divide-y divide-slate-100 dark:divide-white/[0.06] rounded-xl border border-slate-200/70 dark:border-white/[0.06] bg-[#f8fafc] dark:bg-[#0c0d0f] px-3.5 text-xs">
+          <dl className="divide-y divide-slate-100 dark:divide-white/[0.06] rounded-xl border border-slate-200/70 dark:border-white/[0.06] bg-[#f8fafc] dark:bg-[color:var(--c-0C0D0F)] px-3.5 text-xs">
             <div className="py-2.5 flex items-center justify-between gap-3">
-              <dt className="flex items-center gap-2 text-[#747775] dark:text-[#8e918f] shrink-0">
+              <dt className="flex items-center gap-2 text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] shrink-0">
                 <HardDrive className="h-3.5 w-3.5" />
                 <span>{stats.isDirectory ? t("info.totalSize", "Total size") : t("info.size", "Size")}</span>
               </dt>
-              <dd className="font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] text-right">
+              <dd className="font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] text-right">
                 {formatBytes(stats.totalBytes)}
               </dd>
             </div>
 
             {stats.isDirectory && (
               <div className="py-2.5 flex items-center justify-between gap-3">
-                <dt className="flex items-center gap-2 text-[#747775] dark:text-[#8e918f] shrink-0">
+                <dt className="flex items-center gap-2 text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] shrink-0">
                   <Folder className="h-3.5 w-3.5" />
                   <span>{t("info.contents", "Contents")}</span>
                 </dt>
-                <dd className="font-medium text-[#1f1f1f] dark:text-[#e3e3e3] text-right">
+                <dd className="font-medium text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] text-right">
                   {t("info.contentsSummary", {
                     files: stats.fileCount,
                     folders: stats.folderCount,
@@ -135,31 +135,31 @@ export function FileInfoDialog({
             )}
 
             <div className="py-2.5 flex items-center justify-between gap-3">
-              <dt className="flex items-center gap-2 text-[#747775] dark:text-[#8e918f] shrink-0">
+              <dt className="flex items-center gap-2 text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] shrink-0">
                 <FileText className="h-3.5 w-3.5" />
                 <span>{t("info.type", "Type")}</span>
               </dt>
-              <dd className="font-mono text-[11px] text-[#444746] dark:text-[#c4c7c5] truncate max-w-[220px]" title={file.mime}>
+              <dd className="font-mono text-[0.6875rem] text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] truncate max-w-[220px]" title={file.mime}>
                 {stats.isDirectory ? t("info.folder", "Folder") : file.mime || "application/octet-stream"}
               </dd>
             </div>
 
             <div className="py-2.5 flex items-center justify-between gap-3">
-              <dt className="flex items-center gap-2 text-[#747775] dark:text-[#8e918f] shrink-0">
+              <dt className="flex items-center gap-2 text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] shrink-0">
                 <MapPin className="h-3.5 w-3.5" />
                 <span>{t("info.location", "Location")}</span>
               </dt>
-              <dd className="font-mono text-[11px] text-[#444746] dark:text-[#c4c7c5] truncate max-w-[220px]" title={stats.fullPath}>
+              <dd className="font-mono text-[0.6875rem] text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] truncate max-w-[220px]" title={stats.fullPath}>
                 {file.folderPath || "/"}
               </dd>
             </div>
 
             <div className="py-2.5 flex items-center justify-between gap-3">
-              <dt className="flex items-center gap-2 text-[#747775] dark:text-[#8e918f] shrink-0">
+              <dt className="flex items-center gap-2 text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] shrink-0">
                 <Clock className="h-3.5 w-3.5" />
                 <span>{t("info.modified", "Last modified")}</span>
               </dt>
-              <dd className="font-medium text-[#444746] dark:text-[#c4c7c5] text-right">
+              <dd className="font-medium text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] text-right">
                 {formatDateTime(stats.lastModifiedAt)}
               </dd>
             </div>
@@ -168,7 +168,7 @@ export function FileInfoDialog({
           {/* Storage Breakdown Bar for Folders */}
           {stats.isDirectory && stats.breakdown.length > 0 && (
             <div className="space-y-2.5 pt-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#747775] dark:text-[#8e918f] block">
+              <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] block">
                 {t("info.breakdown", "Storage Breakdown")}
               </span>
               <div
@@ -187,14 +187,14 @@ export function FileInfoDialog({
               <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
                 {stats.breakdown.map((seg) => (
                   <div key={seg.category} className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 text-[#444746] dark:text-[#c4c7c5] truncate">
+                    <span className="flex items-center gap-1.5 text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] truncate">
                       <span
                         className={`h-2 w-2 rounded-full shrink-0 ${CATEGORY_COLORS[seg.category] ?? "bg-slate-400"}`}
                       />
                       <span className="truncate">{seg.category}</span>
-                      <span className="text-[10px] text-[#747775] dark:text-[#8e918f]">({seg.count})</span>
+                      <span className="text-[0.625rem] text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)]">({seg.count})</span>
                     </span>
-                    <span className="font-medium text-[#1f1f1f] dark:text-[#e3e3e3] shrink-0">
+                    <span className="font-medium text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] shrink-0">
                       {formatBytes(seg.bytes)}
                     </span>
                   </div>

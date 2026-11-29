@@ -17,6 +17,7 @@ import TrashPage from "./pages/TrashPage";
 import ArchivedPage from "./pages/ArchivedPage";
 import SearchPage from "./pages/SearchPage";
 import BackupsPage from "./pages/BackupsPage";
+import AutoBackupPage from "./pages/AutoBackupPage";
 import BackupsFolderPage from "./pages/BackupsFolderPage";
 
 // Lazy pages
@@ -39,7 +40,7 @@ import {
 function LoadingFallback() {
   return (
     <div className="flex h-[100dvh] min-h-[100dvh] w-screen items-center justify-center bg-background select-none">
-      <Loader2 className="h-8 w-8 animate-spin text-[#0B57D0] dark:text-[#A8C7FA]" />
+      <Loader2 className="h-8 w-8 animate-spin text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]" />
     </div>
   );
 }
@@ -63,8 +64,8 @@ function SplashLoader({
           alt={t("logoAlt")}
           className="h-16 w-16 object-contain shrink-0 drop-shadow-sm"
         />
-        <div className="flex items-center gap-2.5 text-[#444746] dark:text-[#C4C7C5] font-medium bg-surface dark:bg-[#111214] border border-slate-200/80 dark:border-white/[0.04] px-5 py-2 rounded-full shadow-xs">
-          <Loader2 className="h-4 w-4 animate-spin text-[#0B57D0] dark:text-[#A8C7FA]" />
+        <div className="flex items-center gap-2.5 text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] font-medium bg-surface dark:bg-[color:var(--c-111214)] border border-slate-200/80 dark:border-white/[0.04] px-5 py-2 rounded-full shadow-xs">
+          <Loader2 className="h-4 w-4 animate-spin text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]" />
           <span className="text-xs">{status}</span>
         </div>
 
@@ -72,15 +73,15 @@ function SplashLoader({
         <div className="w-56 sm:w-64 h-1.5 rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden relative shadow-inner">
           {hasDeterminate ? (
             <div
-              className="h-full rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] transition-all duration-300 ease-out"
+              className="h-full rounded-full bg-[color:var(--c-0B57D0)] dark:bg-[color:var(--c-A8C7FA)] transition-all duration-300 ease-out"
               style={{ width: `${Math.min(100, Math.max(progress, 8))}%` }}
             />
           ) : (
-            <div className="h-full w-2/5 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] animate-indeterminate" />
+            <div className="h-full w-2/5 rounded-full bg-[color:var(--c-0B57D0)] dark:bg-[color:var(--c-A8C7FA)] animate-indeterminate" />
           )}
         </div>
         {hasDeterminate && (
-          <span className="text-[10px] font-mono font-medium text-slate-500 dark:text-slate-400">
+          <span className="text-[0.625rem] font-mono font-medium text-slate-500 dark:text-slate-400">
             {Math.round(progress)}%
           </span>
         )}
@@ -100,15 +101,20 @@ function GuestRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   return !isAuthenticated ? <>{children}</> : <Navigate to="/drive/my-drive" replace />;
 }
+
 import { useTheme } from "./hooks/useTheme";
 import { useBranding } from "./hooks/useBranding";
+import { useUpdateChecker } from "./hooks/useUpdateChecker";
+import UpdateDialog from "./components/update/UpdateDialog";
 
 function App() {
   useTheme(); // Initialize theme logic
-  useBranding(); // Custom app name & colors
+  useBranding(); // Custom colors, text size, grid sizes
   useAppLockWatcher(); // Inactivity, blur, and Cmd+L hotkey watcher
   const [isRestoring, setIsRestoring] = useState(true);
   const [splashProgress, setSplashProgress] = useState(20);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  useUpdateChecker(isAuthenticated);
   const { t } = useTranslation("drive");
   const [status, setStatus] = useState(() => t("splash.connecting"));
 
@@ -240,6 +246,7 @@ function App() {
             <Route path="search" element={<SearchPage />} />
             <Route path="folder/*" element={<DriveBrowserPage />} />
             {/* Device-backup entry points — available to all users. */}
+            <Route path="auto-backup" element={<AutoBackupPage />} />
             <Route path="backups" element={<BackupsPage />} />
             <Route path="backups/folder/*" element={<BackupsFolderPage />} />
           </Route>
@@ -266,6 +273,7 @@ function App() {
       <UnlockEncryptionDialog />
       <LockScreen />
       <Toaster />
+      <UpdateDialog />
     </BrowserRouter>
   );
 }

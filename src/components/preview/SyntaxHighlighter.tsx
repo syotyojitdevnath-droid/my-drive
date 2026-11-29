@@ -151,7 +151,7 @@ export const SyntaxHighlighter = memo(function SyntaxHighlighter({
       >
         {isTooLarge && (
           <div
-            className="mb-3 text-[11px] font-bold rounded-md px-3 py-1.5 inline-block"
+            className="mb-3 text-[0.6875rem] font-bold rounded-md px-3 py-1.5 inline-block"
             style={{
               background: isDark ? "rgba(245,158,11,0.12)" : "#fef9c3",
               color: isDark ? "#fbbf24" : "#92400e",

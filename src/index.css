@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./styles/brand-defaults.css";
 
 /* TeleDrive Privacy Shield for OS Task Switchers / Alt-Tab */
 html.teledrive-privacy-shield #root {

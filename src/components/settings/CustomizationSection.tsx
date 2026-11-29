@@ -1,62 +1,20 @@
 import { RotateCcw } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { BRAND_DEFAULTS, useBrandStore, type BrandKey } from "@/stores/brandStore";
+import {
+  BRAND_DEFAULTS,
+  useBrandStore,
+  type BrandKey,
+  type SizeOption,
+} from "@/stores/brandStore";
 
 const card =
-  "p-6 border border-slate-200/90 dark:border-white/[0.06] rounded-2xl bg-white dark:bg-[#0c0d0f] shadow-xs space-y-5";
-const inputCls =
-  "w-full rounded-lg border border-slate-300 dark:border-white/[0.1] bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B57D0]/40";
+  "p-6 border border-slate-200/90 dark:border-white/[0.06] rounded-2xl bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] shadow-xs space-y-5";
 
-function TextField(props: {
-  label: string;
-  field: "appName" | "tagline" | "summary";
-  maxLength: number;
-  multiline?: boolean;
-  placeholder?: string;
-}) {
-  const value = useBrandStore((s) => s[props.field]);
-  const setField = useBrandStore((s) => s.setField);
-  const resetField = useBrandStore((s) => s.resetField);
-  const changed = value !== BRAND_DEFAULTS[props.field];
+type ColorKey = Extract<BrandKey, "primaryColor" | "bgLight" | "bgDark" | "textLight" | "textDark">;
 
-  return (
-    <div className="space-y-1.5">
-      <div className="flex items-center justify-between">
-        <label className="text-xs font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">{props.label}</label>
-        {changed && (
-          <button
-            type="button"
-            onClick={() => resetField(props.field)}
-            className="text-[11px] text-[#747775] hover:underline cursor-pointer"
-          >
-            Reset
-          </button>
-        )}
-      </div>
-      {props.multiline ? (
-        <textarea
-          rows={3}
-          maxLength={props.maxLength}
-          value={value}
-          placeholder={props.placeholder}
-          onChange={(e) => setField(props.field, e.target.value)}
-          className={inputCls}
-        />
-      ) : (
-        <input
-          type="text"
-          maxLength={props.maxLength}
-          value={value}
-          placeholder={props.placeholder}
-          onChange={(e) => setField(props.field, e.target.value)}
-          className={inputCls}
-        />
-      )}
-    </div>
-  );
-}
-
-function ColorField(props: { label: string; hint: string; field: Extract<BrandKey, "primaryColor" | "bgLight" | "bgDark" | "textLight" | "textDark"> }) {
+function ColorField(props: { label: string; hint: string; field: ColorKey }) {
+  const { t } = useTranslation("settings");
   const value = useBrandStore((s) => s[props.field]);
   const setField = useBrandStore((s) => s.setField);
   const resetField = useBrandStore((s) => s.resetField);
@@ -72,16 +30,16 @@ function ColorField(props: { label: string; hint: string; field: Extract<BrandKe
         aria-label={props.label}
       />
       <div className="min-w-0 flex-1">
-        <div className="text-xs font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">{props.label}</div>
-        <div className="text-[11px] text-[#747775] dark:text-[#8E918F] truncate">{props.hint}</div>
+        <div className="text-xs font-semibold">{props.label}</div>
+        <div className="text-[0.6875rem] opacity-60 truncate">{props.hint}</div>
       </div>
-      <code className="text-[11px] font-mono text-[#444746] dark:text-[#C4C7C5]">{value.toUpperCase()}</code>
+      <code className="text-[0.6875rem] font-mono opacity-70">{value.toUpperCase()}</code>
       {changed && (
         <button
           type="button"
           onClick={() => resetField(props.field)}
-          title="Reset"
-          className="text-[#747775] hover:text-[#1F1F1F] dark:hover:text-white cursor-pointer"
+          title={t("customize.reset")}
+          className="opacity-60 hover:opacity-100 cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
         </button>
@@ -90,45 +48,118 @@ function ColorField(props: { label: string; hint: string; field: Extract<BrandKe
   );
 }
 
+const SIZE_IDS: SizeOption[] = ["small", "medium", "large"];
+
+function SizePicker(props: { label: string; hint: string; field: "folderSize" | "fileSize" }) {
+  const { t } = useTranslation("settings");
+  const value = useBrandStore((s) => s[props.field]);
+  const setField = useBrandStore((s) => s.setField);
+  return (
+    <div className="space-y-2">
+      <div>
+        <div className="text-xs font-semibold">{props.label}</div>
+        <div className="text-[0.6875rem] opacity-60">{props.hint}</div>
+      </div>
+      <div className="inline-flex rounded-full border border-slate-200 dark:border-white/[0.1] p-0.5">
+        {SIZE_IDS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setField(props.field, id)}
+            className={`px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
+              value === id
+                ? "bg-[color:var(--c-0B57D0)] text-white"
+                : "hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+            }`}
+          >
+            {t(`customize.sizes.${id}`)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function CustomizationSection() {
+  const { t } = useTranslation("settings");
+  const textScale = useBrandStore((s) => s.textScale);
+  const setField = useBrandStore((s) => s.setField);
   const resetAll = useBrandStore((s) => s.resetAll);
 
   return (
     <div className="space-y-6 select-none">
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight text-[#1F1F1F] dark:text-[#E3E3E3]">Customize</h2>
-        <p className="text-sm text-[#444746] dark:text-[#C4C7C5]">
-          Change the app name, text and colors. Changes apply instantly and are saved on this device.
+        <h2 className="text-xl font-semibold tracking-tight">{t("customize.title")}</h2>
+        <p className="text-sm opacity-70">
+          {t("customize.description")}
         </p>
       </div>
 
       <div className={card}>
-        <h3 className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">Text</h3>
-        <TextField label="App name" field="appName" maxLength={40} />
-        <TextField label="Tagline" field="tagline" maxLength={120} />
-        <TextField
-          label="About text"
-          field="summary"
-          maxLength={400}
-          multiline
-          placeholder="Leave empty to use the default description"
-        />
+        <h3 className="text-sm font-semibold">{t("customize.text.title")}</h3>
+        <div className="space-y-3">
+          <div className="flex items-center gap-4">
+            <span className="text-xs opacity-60">A</span>
+            <input
+              type="range"
+              min={80}
+              max={150}
+              step={5}
+              value={textScale}
+              onChange={(e) => setField("textScale", Number(e.target.value))}
+              className="flex-1 accent-[color:var(--c-0B57D0)] cursor-pointer"
+              aria-label={t("customize.text.aria")}
+            />
+            <span className="text-xl opacity-60 leading-none">A</span>
+            <span className="w-12 text-right text-xs font-mono">{textScale}%</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {[
+              ["small", 90],
+              ["default", 100],
+              ["large", 115],
+              ["xlarge", 130],
+            ].map(([label, v]) => (
+              <button
+                key={label as string}
+                type="button"
+                onClick={() => setField("textScale", v as number)}
+                className={`px-3 py-1.5 rounded-full border text-xs cursor-pointer ${
+                  textScale === v
+                    ? "border-[color:var(--c-0B57D0)] text-[color:var(--c-0B57D0)] font-semibold"
+                    : "border-slate-200 dark:border-white/[0.1]"
+                }`}
+              >
+                {t(`customize.text.${label}`)}
+              </button>
+            ))}
+          </div>
+          <p className="text-sm opacity-80">
+            {t("customize.text.preview")}
+          </p>
+        </div>
       </div>
 
       <div className={card}>
-        <h3 className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">Colors</h3>
+        <h3 className="text-sm font-semibold">{t("customize.sizes.title")}</h3>
+        <SizePicker label={t("customize.sizes.folderLabel")} hint={t("customize.sizes.folderHint")} field="folderSize" />
+        <SizePicker label={t("customize.sizes.fileLabel")} hint={t("customize.sizes.fileHint")} field="fileSize" />
+      </div>
+
+      <div className={card}>
+        <h3 className="text-sm font-semibold">{t("customize.colors.title")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <ColorField label="Primary color" hint="Buttons, links, highlights" field="primaryColor" />
-          <ColorField label="Background (light mode)" hint="Main app background" field="bgLight" />
-          <ColorField label="Background (dark mode)" hint="Main app background" field="bgDark" />
-          <ColorField label="Text (light mode)" hint="Titles and body text" field="textLight" />
-          <ColorField label="Text (dark mode)" hint="Titles and body text" field="textDark" />
+          <ColorField label={t("customize.colors.primary")} hint={t("customize.colors.primaryHint")} field="primaryColor" />
+          <ColorField label={t("customize.colors.bgLight")} hint={t("customize.colors.bgLightHint")} field="bgLight" />
+          <ColorField label={t("customize.colors.bgDark")} hint={t("customize.colors.bgDarkHint")} field="bgDark" />
+          <ColorField label={t("customize.colors.textLight")} hint={t("customize.colors.textHint")} field="textLight" />
+          <ColorField label={t("customize.colors.textDark")} hint={t("customize.colors.textHint")} field="textDark" />
         </div>
       </div>
 
       <Button variant="outline" size="sm" onClick={resetAll} className="rounded-full text-xs gap-2 cursor-pointer">
         <RotateCcw className="h-3.5 w-3.5" />
-        Reset everything to default
+        {t("customize.resetAll")}
       </Button>
     </div>
   );

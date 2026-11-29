@@ -257,7 +257,7 @@ export function CodeEditor({ value, onChange, fileName, onCursorChange, classNam
         >
           <Loader2 className="h-6 w-6 animate-spin text-blue-500" />
           <span
-            className="text-[10px] font-mono font-bold uppercase tracking-widest"
+            className="text-[0.625rem] font-mono font-bold uppercase tracking-widest"
             style={{ color: isDark ? "#475569" : "#94a3b8" }}
           >
             {t("codeEditor.loading")}

@@ -218,7 +218,7 @@ export function ArchiveExplorer({
       style={{ background: isDark ? "#0a0b0d" : "#f4f6fa" }}
     >
       {/* Archive summary header */}
-      <div className="shrink-0 px-4 py-3 border-b border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#111214] flex flex-wrap items-center justify-between gap-3">
+      <div className="shrink-0 px-4 py-3 border-b border-slate-200 dark:border-white/[0.06] bg-[color:var(--c-surface)] dark:bg-[color:var(--c-111214)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           {innerPreview ? (
             <button
@@ -237,7 +237,7 @@ export function ArchiveExplorer({
             <div className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">
               {innerPreview ? innerPreview.name : fileName}
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
               {t("archive.summary", {
                 count: fileCount,
                 unpacked: formatBytes(totalExtractedBytes),
@@ -257,7 +257,7 @@ export function ArchiveExplorer({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("archive.searchPlaceholder", "Filter archive files…")}
-                className="pl-8 pr-7 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#161719] text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 w-44 sm:w-56"
+                className="pl-8 pr-7 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[color:var(--c-161719)] text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 w-44 sm:w-56"
               />
               {query && (
                 <button
@@ -271,7 +271,7 @@ export function ArchiveExplorer({
           )}
           <button
             onClick={onOpenSystemApp}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0b57d0] hover:bg-[#0842a0] text-white cursor-pointer"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0842A0)] text-white cursor-pointer"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>{t("archive.openInSystem", "Open in System App")}</span>
@@ -342,7 +342,7 @@ export function ArchiveExplorer({
           )
         ) : (
           <div className="h-full overflow-y-auto px-3 sm:px-6 py-4">
-            <div className="max-w-4xl mx-auto rounded-2xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#111214] overflow-hidden shadow-xs">
+            <div className="max-w-4xl mx-auto rounded-2xl border border-slate-200 dark:border-white/[0.06] bg-[color:var(--c-surface)] dark:bg-[color:var(--c-111214)] overflow-hidden shadow-xs">
               {sortedEntries.length === 0 ? (
                 <div className="py-12 text-center text-xs text-slate-500 dark:text-slate-400">
                   {t("archive.noMatchingEntries", "No files match your filter.")}
@@ -365,14 +365,14 @@ export function ArchiveExplorer({
                         ) : (
                           <FileIcon name={entry.path} mime="" size="sm" bare />
                         )}
-                        <span className="truncate font-mono text-[12px] text-slate-800 dark:text-slate-200">
+                        <span className="truncate font-mono text-[0.75rem] text-slate-800 dark:text-slate-200">
                           {entry.path}
                         </span>
                       </div>
                       <div className="flex items-center gap-3 shrink-0">
                         {!entry.isDir && (
                           <>
-                            <span className="font-mono text-[11px] text-slate-400 w-16 text-right">
+                            <span className="font-mono text-[0.6875rem] text-slate-400 w-16 text-right">
                               {formatBytes(entry.size)}
                             </span>
                             <button

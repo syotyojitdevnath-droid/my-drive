@@ -83,23 +83,23 @@ export const DriveSidebar = React.memo(function DriveSidebar({
               className={cn(
                 "flex items-center gap-3.5 px-4 h-11 sm:h-10 rounded-full text-sm font-medium transition-colors select-none cursor-pointer",
                 isActive
-                  ? "bg-[#c2e7ff] text-[#001d35] font-semibold dark:bg-[#004a77] dark:text-[#c2e7ff]"
+                  ? "bg-[color:var(--c-C2E7FF)] text-[color:var(--c-001D35)] font-semibold dark:bg-[color:var(--c-004A77)] dark:text-[color:var(--c-C2E7FF)]"
                   : sidebarDragOverPath === item.path
-                  ? "bg-[#c2e7ff]/70 text-[#001d35] dark:bg-[#004a77]/70 dark:text-[#c2e7ff]"
-                  : "text-[#444746] dark:text-[#c4c7c5] hover:bg-[#e9eef6] dark:hover:bg-[#161719] hover:text-[#1f1f1f] dark:hover:text-[#e3e3e3]"
+                  ? "bg-[color:var(--c-C2E7FF)]/70 text-[color:var(--c-001D35)] dark:bg-[color:var(--c-004A77)]/70 dark:text-[color:var(--c-C2E7FF)]"
+                  : "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] hover:bg-[#e9eef6] dark:hover:bg-[color:var(--c-161719)] hover:text-[color:var(--c-1F1F1F)] dark:hover:text-[color:var(--c-E3E3E3)]"
               )}
             >
               <Icon
                 className={cn(
                   "h-5 w-5 sm:h-4.5 sm:w-4.5 shrink-0",
                   isActive
-                    ? "text-[#001d35] dark:text-[#c2e7ff]"
-                    : "text-[#444746] dark:text-[#c4c7c5]"
+                    ? "text-[color:var(--c-001D35)] dark:text-[color:var(--c-C2E7FF)]"
+                    : "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]"
                 )}
               />
               <span className="flex-1 truncate">{item.label}</span>
               {typeof item.badge === "number" && item.badge > 0 && (
-                <span className="text-[11px] font-semibold opacity-70 px-1.5 py-0.5 rounded-full">
+                <span className="text-[0.6875rem] font-semibold opacity-70 px-1.5 py-0.5 rounded-full">
                   {item.badge}
                 </span>
               )}
@@ -116,11 +116,11 @@ export const DriveSidebar = React.memo(function DriveSidebar({
               className={cn(
                 "flex items-center gap-3.5 px-4 h-11 rounded-full text-sm font-medium transition-colors select-none cursor-pointer",
                 location.pathname === "/settings"
-                  ? "bg-[#c2e7ff] text-[#001d35] font-semibold dark:bg-[#004a77] dark:text-[#c2e7ff]"
-                  : "text-[#444746] dark:text-[#c4c7c5] hover:bg-[#e9eef6] dark:hover:bg-[#161719]"
+                  ? "bg-[color:var(--c-C2E7FF)] text-[color:var(--c-001D35)] font-semibold dark:bg-[color:var(--c-004A77)] dark:text-[color:var(--c-C2E7FF)]"
+                  : "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] hover:bg-[#e9eef6] dark:hover:bg-[color:var(--c-161719)]"
               )}
             >
-              <Settings className="h-5 w-5 shrink-0 text-[#444746] dark:text-[#c4c7c5]" />
+              <Settings className="h-5 w-5 shrink-0 text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]" />
               <span className="flex-1 truncate">{t("nav.settings") ?? "Settings"}</span>
             </Link>
           </div>
@@ -129,26 +129,26 @@ export const DriveSidebar = React.memo(function DriveSidebar({
 
       {/* Storage panel: Google Drive Cloud Storage meter */}
       <div className="px-5 pb-[max(var(--safe-area-bottom,0px),24px)] pt-3.5 space-y-2.5 select-none border-t border-slate-200/50 dark:border-white/[0.04]">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#444746] dark:text-[#c4c7c5]">
-          <Cloud className="h-4.5 w-4.5 text-[#0b57d0] dark:text-[#a8c7fa]" />
+        <div className="flex items-center gap-2 text-xs font-semibold text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
+          <Cloud className="h-4.5 w-4.5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]" />
           <span>{t("sidebar.storage")}</span>
         </div>
 
         {/* Google style linear progress bar */}
-        <div className="w-full h-1 bg-[#e0e2ec] dark:bg-[#161719] rounded-full overflow-hidden">
-          <div className="h-full bg-[#0b57d0] dark:bg-[#a8c7fa] rounded-full w-2" />
+        <div className="w-full h-1 bg-[#e0e2ec] dark:bg-[color:var(--c-161719)] rounded-full overflow-hidden">
+          <div className="h-full bg-[color:var(--c-0B57D0)] dark:bg-[color:var(--c-A8C7FA)] rounded-full w-2" />
         </div>
 
         <div className="flex flex-col gap-0.5">
-          <span className="text-xs text-[#444746] dark:text-[#c4c7c5]">
+          <span className="text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
             <Trans
               t={t}
               i18nKey="sidebar.usedOfUnlimited"
               values={{ size: formattedUsedSize }}
-              components={{ strong: <strong className="font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]" /> }}
+              components={{ strong: <strong className="font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]" /> }}
             />
           </span>
-          <span className="text-[11px] text-[#0b57d0] dark:text-[#a8c7fa] font-medium">
+          <span className="text-[0.6875rem] text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] font-medium">
             {t("sidebar.telegramCloudStorage")}
           </span>
         </div>

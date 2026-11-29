@@ -173,7 +173,7 @@ const PageCanvas = memo(function PageCanvas({
     >
       <canvas
         ref={canvasRef}
-        className="shadow-[0_2px_12px_rgba(0,0,0,0.35)] rounded-[2px] bg-white block"
+        className="shadow-[0_2px_12px_rgba(0,0,0,0.35)] rounded-[2px] bg-[color:var(--c-surface)] block"
       />
     </div>
   );
@@ -633,7 +633,7 @@ export function PdfViewer({ data, url, fileName, onOpenSystemApp }: Props) {
                   }
                 }}
                 autoFocus
-                className="w-12 text-center bg-black/40 border border-blue-500/60 rounded text-[12px] py-0.5 outline-none text-white [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                className="w-12 text-center bg-black/40 border border-blue-500/60 rounded text-[0.75rem] py-0.5 outline-none text-white [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
             ) : (
               <button
@@ -642,13 +642,13 @@ export function PdfViewer({ data, url, fileName, onOpenSystemApp }: Props) {
                   setIsEditingPage(true);
                 }}
                 title={t("pdf.toolbar.jumpToPage")}
-                className="px-1.5 py-0.5 rounded text-[12px] bg-[#161719] border border-white/[0.06] hover:border-white/[0.1] hover:bg-[#1f2124] transition-colors cursor-pointer tabular-nums"
+                className="px-1.5 py-0.5 rounded text-[0.75rem] bg-[#161719] border border-white/[0.06] hover:border-white/[0.1] hover:bg-[#1f2124] transition-colors cursor-pointer tabular-nums"
               >
                 {currentPage}
               </button>
             )}
-            <span className="text-slate-500 text-[11px]">/</span>
-            <span className="text-slate-400 text-[12px] tabular-nums">{totalPages}</span>
+            <span className="text-slate-500 text-[0.6875rem]">/</span>
+            <span className="text-slate-400 text-[0.75rem] tabular-nums">{totalPages}</span>
           </div>
 
           <button
@@ -661,13 +661,13 @@ export function PdfViewer({ data, url, fileName, onOpenSystemApp }: Props) {
           </button>
 
           {/* Separator */}
-          <div className="w-px h-4 bg-white/[0.06] mx-1" />
+          <div className="w-px h-4 bg-[color:var(--c-surface)]/[0.06] mx-1" />
 
           {/* Filename badge */}
           {fileName && (
             <div className="hidden lg:flex items-center gap-1.5 text-slate-500 truncate max-w-[180px]">
               <FileText className="h-3 w-3 text-red-400 flex-shrink-0" />
-              <span className="truncate text-[11px]">{fileName}</span>
+              <span className="truncate text-[0.6875rem]">{fileName}</span>
             </div>
           )}
         </div>
@@ -686,7 +686,7 @@ export function PdfViewer({ data, url, fileName, onOpenSystemApp }: Props) {
           <button
             onClick={() => setScale(1.0)}
             title={t("pdf.toolbar.resetZoom")}
-            className="px-2 py-0.5 font-mono text-[11px] rounded hover:bg-[#1f2124] transition-colors cursor-pointer min-w-[46px] text-center tabular-nums"
+            className="px-2 py-0.5 font-mono text-[0.6875rem] rounded hover:bg-[#1f2124] transition-colors cursor-pointer min-w-[46px] text-center tabular-nums"
           >
             {Math.round(scale * 100)}%
           </button>
@@ -700,7 +700,7 @@ export function PdfViewer({ data, url, fileName, onOpenSystemApp }: Props) {
             <Plus className="h-3 w-3" />
           </button>
 
-          <div className="w-px h-4 bg-white/[0.06] mx-0.5" />
+          <div className="w-px h-4 bg-[color:var(--c-surface)]/[0.06] mx-0.5" />
 
           <button
             onClick={fitWidth}
@@ -713,7 +713,7 @@ export function PdfViewer({ data, url, fileName, onOpenSystemApp }: Props) {
           <button
             onClick={fitPage}
             title={t("pdf.toolbar.fitPage")}
-            className="px-2 py-0.5 rounded text-[10px] font-semibold hover:bg-[#1f2124] transition-colors cursor-pointer text-slate-400 hover:text-slate-200"
+            className="px-2 py-0.5 rounded text-[0.625rem] font-semibold hover:bg-[#1f2124] transition-colors cursor-pointer text-slate-400 hover:text-slate-200"
           >
             {t("pdf.toolbar.fit")}
           </button>
@@ -741,7 +741,7 @@ export function PdfViewer({ data, url, fileName, onOpenSystemApp }: Props) {
             <button
               onClick={onOpenSystemApp}
               title={t("pdf.toolbar.openInSystemAppTitle")}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600/80 hover:bg-blue-600 active:bg-blue-700 text-white font-semibold text-[11px] transition-colors cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600/80 hover:bg-blue-600 active:bg-blue-700 text-white font-semibold text-[0.6875rem] transition-colors cursor-pointer shadow-sm"
             >
               <ExternalLink className="h-3 w-3" />
               <span className="hidden sm:inline">{t("pdf.toolbar.systemViewer")}</span>

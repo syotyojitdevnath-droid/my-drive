@@ -120,11 +120,11 @@ export default function GeneralSection() {
   return (
     <div className="space-y-6 select-none max-w-2xl">
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight text-[#1F1F1F] dark:text-[#E3E3E3] flex items-center gap-2">
-          <SlidersHorizontal className="h-5 w-5 text-[#0B57D0] dark:text-[#8ab4f8]" />
+        <h2 className="text-xl font-semibold tracking-tight text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] flex items-center gap-2">
+          <SlidersHorizontal className="h-5 w-5 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
           <span>{t("general.title", "General")}</span>
         </h2>
-        <p className="text-sm text-[#444746] dark:text-[#C4C7C5]">
+        <p className="text-sm text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">
           {t(
             "general.description",
             "Configure how TeleDrive starts with your computer and runs in the system tray."
@@ -132,12 +132,12 @@ export default function GeneralSection() {
         </p>
       </div>
 
-      <div className="p-6 border border-slate-200/90 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#0c0d0f] shadow-xs space-y-5">
+      <div className="p-6 border border-slate-200/90 dark:border-white/[0.08] rounded-2xl bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0C0D0F)] shadow-xs space-y-5">
         <div>
-          <h3 className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
+          <h3 className="text-sm font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
             {t("general.startup.title", "Startup & System Tray")}
           </h3>
-          <p className="text-xs text-[#747775] dark:text-[#8E918F] mt-0.5">
+          <p className="text-xs text-[color:var(--c-747775)] dark:text-[color:var(--c-8E918F)] mt-0.5">
             {t(
               "general.startup.description",
               "Control login autostart and background tray behavior independently."
@@ -149,7 +149,7 @@ export default function GeneralSection() {
           {/* Launch at login */}
           <div className="pb-4 flex items-center justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="h-9 w-9 rounded-xl bg-[#0B57D0]/10 dark:bg-[#8ab4f8]/10 text-[#0B57D0] dark:text-[#8ab4f8] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="h-9 w-9 rounded-xl bg-[color:var(--c-0B57D0)]/10 dark:bg-[color:var(--c-8AB4F8)]/10 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] flex items-center justify-center shrink-0 mt-0.5">
                 <Power className="h-4.5 w-4.5" />
               </div>
               <div className="space-y-0.5">
@@ -177,12 +177,12 @@ export default function GeneralSection() {
                 onClick={() => void handleToggleLaunchAtLogin()}
                 className={cn(
                   "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden disabled:opacity-60 disabled:cursor-not-allowed",
-                  state.launchAtLogin ? "bg-[#0B57D0]" : "bg-slate-300 dark:bg-white/20"
+                  state.launchAtLogin ? "bg-[color:var(--c-0B57D0)]" : "bg-slate-300 dark:bg-white/20"
                 )}
               >
                 <span
                   className={cn(
-                    "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out",
+                    "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[color:var(--c-surface)] shadow-sm ring-0 transition duration-200 ease-in-out",
                     state.launchAtLogin ? "translate-x-5" : "translate-x-0"
                   )}
                 />
@@ -221,12 +221,12 @@ export default function GeneralSection() {
                 onClick={() => void handleToggleStartMinimized()}
                 className={cn(
                   "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden disabled:opacity-60 disabled:cursor-not-allowed",
-                  state.startMinimizedToTray ? "bg-[#0B57D0]" : "bg-slate-300 dark:bg-white/20"
+                  state.startMinimizedToTray ? "bg-[color:var(--c-0B57D0)]" : "bg-slate-300 dark:bg-white/20"
                 )}
               >
                 <span
                   className={cn(
-                    "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out",
+                    "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[color:var(--c-surface)] shadow-sm ring-0 transition duration-200 ease-in-out",
                     state.startMinimizedToTray ? "translate-x-5" : "translate-x-0"
                   )}
                 />
@@ -237,7 +237,7 @@ export default function GeneralSection() {
       </div>
 
       {/* Info Callout */}
-      <div className="p-4 rounded-2xl bg-[#F0F4F9] dark:bg-[#060709] border border-slate-200/60 dark:border-white/[0.06] text-xs text-[#444746] dark:text-[#C4C7C5] leading-relaxed">
+      <div className="p-4 rounded-2xl bg-[color:var(--c-F0F4F9)] dark:bg-[color:var(--c-060709)] border border-slate-200/60 dark:border-white/[0.06] text-xs text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] leading-relaxed">
         💡{" "}
         <Trans
           t={t}

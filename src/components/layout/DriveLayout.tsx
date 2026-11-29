@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState, useRef, useCallback } from "react"
 import { useTranslation } from "react-i18next";
 import {
   HardDrive,
+  CloudUpload,
   Clock,
   Star,
   Trash2,
@@ -25,7 +26,8 @@ import { DriveSidebar } from "./DriveSidebar";
 import { NewActionButton } from "./NewActionButton";
 import { useAuthStore } from "@/stores/authStore";
 import { useUIStore } from "@/stores/uiStore";
-import { useBrandStore } from "@/stores/brandStore";
+import ImageViewer from "@/components/preview/ImageViewer";
+import { isBrowserImage } from "@/lib/preview/imageCache";
 import { useFileStore } from "@/stores/fileStore";
 import { useFileActions } from "@/hooks/useFileActions";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -109,7 +111,7 @@ const IndexLoadBanner = React.memo(function IndexLoadBanner() {
           retryIndexNow();
           setTimeout(() => setRetrying(false), 2000);
         }}
-        className="shrink-0 border-amber-300 dark:border-amber-700 bg-white/70 dark:bg-transparent text-amber-900 dark:text-amber-100 hover:bg-white dark:hover:bg-amber-900/30"
+        className="shrink-0 border-amber-300 dark:border-amber-700 bg-[color:var(--c-surface)]/70 dark:bg-transparent text-amber-900 dark:text-amber-100 hover:bg-[color:var(--c-surface)] dark:hover:bg-amber-900/30"
       >
         <RefreshCw className={cn("h-3.5 w-3.5 mr-1.5", retrying && "animate-spin")} />
         {retrying ? t("indexLoad.retrying") : t("indexLoad.retry")}
@@ -156,7 +158,7 @@ const IndexQueuePill = React.memo(function IndexQueuePill() {
           ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700/50 text-amber-800 dark:text-amber-200"
           : indexQueueState === "syncing-remote" || indexQueueState === "backup-running"
           ? "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-200"
-          : "bg-[#edf2fc] dark:bg-[#161719] border-transparent text-[#444746] dark:text-[#c4c7c5]"
+          : "bg-[color:var(--c-EDF2FC)] dark:bg-[color:var(--c-161719)] border-transparent text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]"
       )}
     >
       {indexQueueState === "failed" ? (
@@ -166,9 +168,9 @@ const IndexQueuePill = React.memo(function IndexQueuePill() {
       ) : indexQueueState === "backup-running" ? (
         <Shield className="h-3.5 w-3.5 shrink-0" />
       ) : (
-        <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0b57d0] shrink-0" />
+        <Loader2 className="h-3.5 w-3.5 animate-spin text-[color:var(--c-0B57D0)] shrink-0" />
       )}
-      <span className="text-[11px] font-semibold hidden sm:inline">
+      <span className="text-[0.6875rem] font-semibold hidden sm:inline">
         {indexQueueState === "failed"
           ? t("indexQueue.saveFailed")
           : indexQueueState === "retrying" && indexQueueRetryInSec > 0
@@ -194,7 +196,7 @@ const IndexQueuePill = React.memo(function IndexQueuePill() {
               );
             }
           }}
-          className="ml-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900/40 text-amber-900 dark:text-amber-100 text-[10px] font-semibold uppercase tracking-wide cursor-pointer"
+          className="ml-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900/40 text-amber-900 dark:text-amber-100 text-[0.625rem] font-semibold uppercase tracking-wide cursor-pointer"
         >
           <RefreshCw className="h-3 w-3" />
           {t("indexQueue.retry")}
@@ -223,6 +225,15 @@ export default function DriveLayout() {
 
   const [previewFile, setPreviewFile] = useState<TeleFile | null>(null);
   const [previewInitialEditMode, setPreviewInitialEditMode] = useState(false);
+  // Plain images open in the fast lightbox; everything else (and editing) uses the full preview modal.
+  const showImageViewer = !!previewFile && !previewInitialEditMode && isBrowserImage(previewFile);
+  const closePreview = useCallback(() => {
+    setPreviewFile(null);
+    setPreviewInitialEditMode(false);
+    if (window.history.state?.modal === "preview") {
+      window.history.back();
+    }
+  }, []);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [mobileActionsOpen, setMobileActionsOpen] = useState(false);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
@@ -527,7 +538,6 @@ export default function DriveLayout() {
     }
   };
 
-  const brandName = useBrandStore((state) => state.appName) || "TeleDrive";
   const sidebarOpen = useUIStore((state) => state.sidebarOpen);
   const setSidebarOpen = useUIStore((state) => state.setSidebarOpen);
 
@@ -647,6 +657,7 @@ export default function DriveLayout() {
     // sibling section rather than primary navigation. No dropTarget —
     // backups are read-only, so internal drag-to-sidebar moves don't
     // apply. The mobile bottom nav (lines below) reuses this array.
+    items.push({ label: t("nav.autoBackup", "Auto backup"), icon: CloudUpload, path: "/drive/auto-backup", badge: null, dropTarget: null });
     if (isPro) {
       items.push({ label: t("nav.backups"), icon: Shield, path: "/drive/backups", badge: backupCount, dropTarget: null });
     }
@@ -657,6 +668,7 @@ export default function DriveLayout() {
     { label: t("nav.myDrive"), icon: HardDrive, path: "/drive/my-drive" },
     { label: t("nav.starred"), icon: Star, path: "/drive/starred" },
     { label: t("nav.recent"), icon: Clock, path: "/drive/recent" },
+    { label: t("nav.autoBackup", "Auto backup"), icon: CloudUpload, path: "/drive/auto-backup" },
     { label: t("nav.settings"), icon: Settings, path: "/settings" },
   ], [t]);
 
@@ -672,10 +684,11 @@ export default function DriveLayout() {
     if (path === "/drive/recent") return t("nav.recent");
     if (path === "/drive/archived") return t("nav.archived");
     if (path === "/drive/trash") return t("nav.trash");
+    if (path.startsWith("/drive/auto-backup")) return t("nav.autoBackup", "Auto backup");
     if (path.startsWith("/drive/backups")) return t("nav.backups");
     if (path.startsWith("/settings")) return t("nav.settings");
-    return brandName;
-  }, [location.pathname, t, brandName]);
+    return "TeleDrive";
+  }, [location.pathname, t]);
 
   const theme = useUIStore((state) => state.theme);
   const setTheme = useUIStore((state) => state.setTheme);
@@ -690,13 +703,13 @@ export default function DriveLayout() {
     >
       {/* Drag & Drop full screen overlay: Google Drive styled */}
       {isDragging && (
-      <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#edf2fc]/90 dark:bg-surface/90 backdrop-blur-sm border-2 border-dashed border-[#0b57d0] m-4 rounded-3xl animate-in fade-in zoom-in-95 duration-200 select-none pointer-events-none">
-          <div className="flex flex-col items-center gap-4 text-[#0b57d0] dark:text-[#a8c7fa]">
-            <div className="p-5 rounded-full bg-white dark:bg-card shadow-lg border border-slate-200/80 dark:border-white/[0.04] transition-transform duration-300 scale-105">
-              <Upload className="h-10 w-10 text-[#0b57d0] dark:text-[#a8c7fa]" />
+      <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[color:var(--c-EDF2FC)]/90 dark:bg-surface/90 backdrop-blur-sm border-2 border-dashed border-[color:var(--c-0B57D0)] m-4 rounded-3xl animate-in fade-in zoom-in-95 duration-200 select-none pointer-events-none">
+          <div className="flex flex-col items-center gap-4 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]">
+            <div className="p-5 rounded-full bg-[color:var(--c-surface)] dark:bg-card shadow-lg border border-slate-200/80 dark:border-white/[0.04] transition-transform duration-300 scale-105">
+              <Upload className="h-10 w-10 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]" />
             </div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1f1f1f] dark:text-[#e3e3e3]">{t("dropOverlay.title")}</h2>
-            <p className="text-sm font-medium text-[#444746] dark:text-[#c4c7c5]">{t("dropOverlay.description")}</p>
+            <h2 className="text-2xl font-bold tracking-tight text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">{t("dropOverlay.title")}</h2>
+            <p className="text-sm font-medium text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]">{t("dropOverlay.description")}</p>
           </div>
         </div>
       )}
@@ -721,13 +734,13 @@ export default function DriveLayout() {
           ) : (
             <div className="w-full flex items-center gap-1.5 sm:gap-2">
               {/* Google Drive Mobile Floating Search Bar */}
-              <div className="flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2 h-11 sm:h-12 px-2 sm:px-2.5 rounded-full bg-[#f0f4f9] dark:bg-[#1a1b1e] border border-slate-200/80 dark:border-white/[0.04] shadow-xs">
+              <div className="flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2 h-11 sm:h-12 px-2 sm:px-2.5 rounded-full bg-[color:var(--c-F0F4F9)] dark:bg-[#1a1b1e] border border-slate-200/80 dark:border-white/[0.04] shadow-xs">
                 <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
                   <SheetTrigger asChild>
                     <button
                       type="button"
                       aria-label={t("nav.myDrive") ?? "Menu"}
-                      className="h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-full flex items-center justify-center text-[#444746] dark:text-[#c4c7c5] hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-all cursor-pointer shrink-0"
+                      className="h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-full flex items-center justify-center text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-all cursor-pointer shrink-0"
                     >
                       <Menu className="h-5 w-5" />
                     </button>
@@ -770,7 +783,7 @@ export default function DriveLayout() {
                 <button
                   type="button"
                   onClick={() => setMobileSearchOpen(true)}
-                  className="flex-1 min-w-0 flex items-center text-left text-xs sm:text-sm text-[#444746] dark:text-[#8e918f] font-normal truncate cursor-pointer select-none"
+                  className="flex-1 min-w-0 flex items-center text-left text-xs sm:text-sm text-[color:var(--c-444746)] dark:text-[color:var(--c-8E918F)] font-normal truncate cursor-pointer select-none"
                 >
                   <span className="truncate">
                     {location.pathname.startsWith("/drive/folder/")
@@ -786,7 +799,7 @@ export default function DriveLayout() {
                 <button
                   type="button"
                   onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  className="h-7.5 w-7.5 sm:h-8 sm:w-8 rounded-full flex items-center justify-center text-[#444746] dark:text-[#c4c7c5] hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-all cursor-pointer shrink-0"
+                  className="h-7.5 w-7.5 sm:h-8 sm:w-8 rounded-full flex items-center justify-center text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-all cursor-pointer shrink-0"
                   title={theme === "dark" ? t("header.switchToLight") : t("header.switchToDark")}
                 >
                   {theme === "dark" ? <Sun className="h-4 w-4 sm:h-4.5 sm:w-4.5" /> : <Moon className="h-4 w-4 sm:h-4.5 sm:w-4.5" />}
@@ -797,7 +810,7 @@ export default function DriveLayout() {
                   className="h-7 w-7 sm:h-7.5 sm:w-7.5 border border-border cursor-pointer active:scale-95 transition-all shrink-0"
                   onClick={() => navigate("/settings")}
                 >
-                  <AvatarFallback className="bg-gradient-to-tr from-[#0b57d0] to-[#1a73e8] text-white font-semibold text-[10px] sm:text-[11px] select-none">
+                  <AvatarFallback className="bg-gradient-to-tr from-[color:var(--c-0B57D0)] to-[color:var(--c-1A73E8)] text-white font-semibold text-[0.625rem] sm:text-[0.6875rem] select-none">
                     {getInitials(phoneNumber)}
                   </AvatarFallback>
                 </Avatar>
@@ -832,7 +845,7 @@ export default function DriveLayout() {
               variant="ghost"
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="h-10 w-10 rounded-full hover:bg-muted text-muted-foreground cursor-pointer outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/50 dark:focus-visible:ring-[#8ab4f8]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+              className="h-10 w-10 rounded-full hover:bg-muted text-muted-foreground cursor-pointer outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/50 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
               title={theme === "dark" ? t("header.switchToLight") : t("header.switchToDark")}
             >
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
@@ -843,7 +856,7 @@ export default function DriveLayout() {
                 variant="ghost"
                 size="icon"
                 onClick={lockNow}
-                className="h-10 w-10 rounded-full hover:bg-muted text-muted-foreground flex cursor-pointer outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/50 dark:focus-visible:ring-[#8ab4f8]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+                className="h-10 w-10 rounded-full hover:bg-muted text-muted-foreground flex cursor-pointer outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/50 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
                 title={`${t("header.lock", "Lock TeleDrive")} (${modKey}+L)`}
                 aria-label={`${t("header.lock", "Lock TeleDrive")} (${modKey}+L)`}
               >
@@ -855,17 +868,17 @@ export default function DriveLayout() {
               variant="ghost"
               size="icon"
               onClick={() => navigate("/settings")}
-              className="h-10 w-10 rounded-full hover:bg-muted text-muted-foreground flex cursor-pointer outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/50 dark:focus-visible:ring-[#8ab4f8]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+              className="h-10 w-10 rounded-full hover:bg-muted text-muted-foreground flex cursor-pointer outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/50 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
               title={t("header.settings")}
             >
               <Settings className="h-5 w-5" />
             </Button>
 
             <Avatar
-              className="h-9 w-9 border border-border cursor-pointer hover:opacity-90 transition-opacity outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/50 dark:focus-visible:ring-[#8ab4f8]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+              className="h-9 w-9 border border-border cursor-pointer hover:opacity-90 transition-opacity outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/50 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
               onClick={() => navigate("/settings")}
             >
-              <AvatarFallback className="bg-gradient-to-tr from-[#0b57d0] to-[#1a73e8] text-white font-semibold text-xs select-none">
+              <AvatarFallback className="bg-gradient-to-tr from-[color:var(--c-0B57D0)] to-[color:var(--c-1A73E8)] text-white font-semibold text-xs select-none">
                 {getInitials(phoneNumber)}
               </AvatarFallback>
             </Avatar>
@@ -918,7 +931,7 @@ export default function DriveLayout() {
           {/* Pull to refresh spinner */}
           {(pullProgress > 0 || isRefreshing) && (
             <div
-              className="absolute left-1/2 -translate-x-1/2 z-50 flex items-center justify-center bg-white dark:bg-[#141518] border border-slate-200 dark:border-white/[0.06] shadow-md rounded-full transition-all"
+              className="absolute left-1/2 -translate-x-1/2 z-50 flex items-center justify-center bg-[color:var(--c-surface)] dark:bg-[color:var(--c-141518)] border border-slate-200 dark:border-white/[0.06] shadow-md rounded-full transition-all"
               style={{
                 top: `${12 + (pullProgress / 100) * 32}px`,
                 width: "36px",
@@ -951,19 +964,19 @@ export default function DriveLayout() {
                 className={cn(
                   "flex flex-col items-center justify-center flex-1 max-w-[80px] h-full transition-colors cursor-pointer",
                   isActive
-                    ? "text-[#0b57d0] dark:text-[#a8c7fa] font-semibold"
-                    : "text-[#444746] dark:text-[#c4c7c5]"
+                    ? "text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)] font-semibold"
+                    : "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]"
                 )}
               >
                 <div
                   className={cn(
                     "px-3.5 sm:px-4.5 py-0.5 sm:py-1 rounded-full mb-0.5 transition-all duration-200 relative flex items-center justify-center",
-                    isActive && "bg-[#c2e7ff] dark:bg-[#004a77]"
+                    isActive && "bg-[color:var(--c-C2E7FF)] dark:bg-[color:var(--c-004A77)]"
                   )}
                 >
                   <Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
                 </div>
-                <span className="text-[10px] sm:text-[11px] font-medium tracking-tight truncate max-w-[72px] text-center">
+                <span className="text-[0.625rem] sm:text-[0.6875rem] font-medium tracking-tight truncate max-w-[72px] text-center">
                   {item.label}
                 </span>
               </Link>
@@ -971,17 +984,14 @@ export default function DriveLayout() {
           })}
         </nav>
       )}
+      {showImageViewer && previewFile && (
+        <ImageViewer file={previewFile} onFileUpdate={(updated) => setPreviewFile(updated)} onClose={closePreview} />
+      )}
       <FilePreviewModal
-        file={previewFile}
+        file={showImageViewer ? null : previewFile}
         initialEditMode={previewInitialEditMode}
         onFileUpdate={(updated) => setPreviewFile(updated)}
-        onClose={() => {
-          setPreviewFile(null);
-          setPreviewInitialEditMode(false);
-          if (window.history.state?.modal === "preview") {
-            window.history.back();
-          }
-        }}
+        onClose={closePreview}
       />
       <UploadProgressPanel />
       <BackupProgressOverlay />
@@ -993,7 +1003,7 @@ export default function DriveLayout() {
           window.history.back();
         }
       }}>
-        <DialogContent className="w-[calc(100%-2rem)] sm:w-full max-w-lg p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0e1015] border border-slate-200/90 dark:border-white/[0.08] shadow-2xl shadow-black/20 dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.7)]">
+        <DialogContent className="w-[calc(100%-2rem)] sm:w-full max-w-lg p-6 rounded-2xl sm:rounded-3xl bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0E1015)] border border-slate-200/90 dark:border-white/[0.08] shadow-2xl shadow-black/20 dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.7)]">
           <DialogHeader>
             <DialogTitle className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
               {t("shortcuts.title")}
@@ -1005,23 +1015,23 @@ export default function DriveLayout() {
               <div className="space-y-3">
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-700 dark:text-slate-300">{t("shortcuts.focusSearch")}</span>
-                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[10px] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">{t("shortcuts.focusSearchKeys", { modKey })}</kbd>
+                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[0.625rem] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">{t("shortcuts.focusSearchKeys", { modKey })}</kbd>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-700 dark:text-slate-300">{t("shortcuts.clearSelection")}</span>
-                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[10px] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">Esc</kbd>
+                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[0.625rem] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">Esc</kbd>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-700 dark:text-slate-300">{t("shortcuts.scrollToTop")}</span>
-                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[10px] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">g g</kbd>
+                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[0.625rem] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">g g</kbd>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-700 dark:text-slate-300">{t("shortcuts.scrollToBottom")}</span>
-                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[10px] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">g l</kbd>
+                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[0.625rem] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">g l</kbd>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-700 dark:text-slate-300">{t("shortcuts.showHelp")}</span>
-                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[10px] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">?</kbd>
+                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[0.625rem] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">?</kbd>
                 </div>
               </div>
             </div>
@@ -1031,19 +1041,19 @@ export default function DriveLayout() {
               <div className="space-y-3">
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-700 dark:text-slate-300">{t("shortcuts.selectAll")}</span>
-                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[10px] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">{modKey}A</kbd>
+                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[0.625rem] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">{modKey}A</kbd>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-700 dark:text-slate-300">{t("shortcuts.moveToTrash")}</span>
-                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[10px] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">Del / Backspace</kbd>
+                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[0.625rem] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">Del / Backspace</kbd>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-700 dark:text-slate-300">{t("shortcuts.rename")}</span>
-                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[10px] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">F2</kbd>
+                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[0.625rem] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">F2</kbd>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-700 dark:text-slate-300">{t("shortcuts.download")}</span>
-                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[10px] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">{modKey}D</kbd>
+                  <kbd className="px-2 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-md text-[0.625rem] font-mono font-semibold text-slate-800 dark:text-slate-200 shadow-xs">{modKey}D</kbd>
                 </div>
               </div>
             </div>

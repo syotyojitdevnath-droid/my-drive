@@ -99,10 +99,10 @@ export function ChangePasscodeDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="rounded-2xl max-w-sm sm:max-w-md p-6 bg-white dark:bg-[#0E1015] border border-slate-200 dark:border-white/10 shadow-2xl">
+      <DialogContent className="rounded-2xl max-w-sm sm:max-w-md p-6 bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0E1015)] border border-slate-200 dark:border-white/10 shadow-2xl">
         <DialogHeader>
           <div className="flex items-center gap-2.5 mb-1">
-            <div className="h-9 w-9 rounded-full bg-[#E8F0FE] dark:bg-[#0B57D0]/20 text-[#0B57D0] dark:text-[#8ab4f8] flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-full bg-[color:var(--c-E8F0FE)] dark:bg-[color:var(--c-0B57D0)]/20 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] flex items-center justify-center shrink-0">
               <KeyRound className="h-5 w-5" />
             </div>
             <DialogTitle className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
@@ -196,7 +196,7 @@ export function ChangePasscodeDialog({
             <Button
               type="submit"
               disabled={isSubmitting || !newPass || !confirmPass}
-              className="rounded-xl bg-[#0B57D0] hover:bg-[#0B57D0]/90 text-white cursor-pointer"
+              className="rounded-xl bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0B57D0)]/90 text-white cursor-pointer"
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

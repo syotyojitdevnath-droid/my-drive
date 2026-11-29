@@ -1742,7 +1742,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1 pr-2 sm:pr-4">
           <FileTypeIcon mime={currentFile.mime} name={currentFile.name} />
           <span
-            className="text-[12px] sm:text-[13px] font-semibold truncate tracking-tight min-w-0"
+            className="text-[0.75rem] sm:text-[0.8125rem] font-semibold truncate tracking-tight min-w-0"
             style={{ color: colors.text }}
             title={currentFile.name}
           >
@@ -1751,7 +1751,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
 
           {langInfo.displayName && !isImage && !isVideo && !isAudio && !isPdf && (
             <span
-              className="shrink-0 text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-md uppercase tracking-wider"
+              className="shrink-0 text-[0.5625rem] sm:text-[0.625rem] font-bold px-1.5 py-0.5 rounded-md uppercase tracking-wider"
               style={{
                 background: colors.badgeBg,
                 color: colors.badgeText,
@@ -1764,7 +1764,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
 
           {isEditMode && (
             <span
-              className="shrink-0 text-[9px] sm:text-[10px] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-md uppercase tracking-widest"
+              className="shrink-0 text-[0.5625rem] sm:text-[0.625rem] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-md uppercase tracking-widest"
               style={{
                 background: colors.editBadgeBg,
                 color: colors.editBadgeText,
@@ -1777,7 +1777,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
 
           {saveStatus === "saved" && !isEditMode && (
             <span
-              className="shrink-0 flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-emerald-500"
+              className="shrink-0 flex items-center gap-1 text-[0.625rem] sm:text-[0.6875rem] font-bold text-emerald-500"
             >
               <CheckCircle2 className="h-3 w-3" />
               <span className="hidden xs:inline">{t("topbar.saved")}</span>
@@ -1792,7 +1792,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
               <button
                 onClick={handleCancelEdit}
                 disabled={isSaving}
-                className="flex items-center gap-1 h-7 px-2.5 sm:px-3 text-[11px] sm:text-[12px] font-semibold rounded-lg cursor-pointer transition-colors duration-150 disabled:opacity-50"
+                className="flex items-center gap-1 h-7 px-2.5 sm:px-3 text-[0.6875rem] sm:text-[0.75rem] font-semibold rounded-lg cursor-pointer transition-colors duration-150 disabled:opacity-50"
                 style={{ color: colors.muted }}
                 onMouseEnter={e => (e.currentTarget.style.background = colors.hover)}
                 onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
@@ -1804,7 +1804,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                 size="sm"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="h-7 px-2.5 sm:px-3 text-[11px] sm:text-[12px] font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-lg cursor-pointer disabled:opacity-50 transition-colors duration-150"
+                className="h-7 px-2.5 sm:px-3 text-[0.6875rem] sm:text-[0.75rem] font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-lg cursor-pointer disabled:opacity-50 transition-colors duration-150"
               >
                 {isSaving
                   ? <><Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />{t("topbar.saving")}</>
@@ -1824,10 +1824,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   >
                     <button
                       onClick={() => setMdViewMode("preview")}
-                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[0.6875rem] font-semibold transition-all cursor-pointer ${
                         mdViewMode === "preview"
-                          ? "bg-white dark:bg-[#1f2124] text-blue-600 dark:text-blue-400 shadow-xs"
-                          : "text-[#444746] dark:text-[#8e918f] hover:text-black dark:hover:text-white"
+                          ? "bg-[color:var(--c-surface)] dark:bg-[color:var(--c-1F2124)] text-blue-600 dark:text-blue-400 shadow-xs"
+                          : "text-[color:var(--c-444746)] dark:text-[color:var(--c-8E918F)] hover:text-black dark:hover:text-white"
                       }`}
                     >
                       <Eye className="h-3 w-3" />
@@ -1835,10 +1835,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     </button>
                     <button
                       onClick={() => setMdViewMode("source")}
-                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[0.6875rem] font-semibold transition-all cursor-pointer ${
                         mdViewMode === "source"
-                          ? "bg-white dark:bg-[#1f2124] text-blue-600 dark:text-blue-400 shadow-xs"
-                          : "text-[#444746] dark:text-[#8e918f] hover:text-black dark:hover:text-white"
+                          ? "bg-[color:var(--c-surface)] dark:bg-[color:var(--c-1F2124)] text-blue-600 dark:text-blue-400 shadow-xs"
+                          : "text-[color:var(--c-444746)] dark:text-[color:var(--c-8E918F)] hover:text-black dark:hover:text-white"
                       }`}
                     >
                       <Code className="h-3 w-3" />
@@ -1854,10 +1854,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   >
                     <button
                       onClick={() => setHtmlViewMode("preview")}
-                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[0.6875rem] font-semibold transition-all cursor-pointer ${
                         htmlViewMode === "preview"
-                          ? "bg-white dark:bg-[#1f2124] text-blue-600 dark:text-blue-400 shadow-xs"
-                          : "text-[#444746] dark:text-[#8e918f] hover:text-black dark:hover:text-white"
+                          ? "bg-[color:var(--c-surface)] dark:bg-[color:var(--c-1F2124)] text-blue-600 dark:text-blue-400 shadow-xs"
+                          : "text-[color:var(--c-444746)] dark:text-[color:var(--c-8E918F)] hover:text-black dark:hover:text-white"
                       }`}
                     >
                       <Eye className="h-3 w-3" />
@@ -1865,10 +1865,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     </button>
                     <button
                       onClick={() => setHtmlViewMode("source")}
-                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[0.6875rem] font-semibold transition-all cursor-pointer ${
                         htmlViewMode === "source"
-                          ? "bg-white dark:bg-[#1f2124] text-blue-600 dark:text-blue-400 shadow-xs"
-                          : "text-[#444746] dark:text-[#8e918f] hover:text-black dark:hover:text-white"
+                          ? "bg-[color:var(--c-surface)] dark:bg-[color:var(--c-1F2124)] text-blue-600 dark:text-blue-400 shadow-xs"
+                          : "text-[color:var(--c-444746)] dark:text-[color:var(--c-8E918F)] hover:text-black dark:hover:text-white"
                       }`}
                     >
                       <Code className="h-3 w-3" />
@@ -1884,10 +1884,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   >
                     <button
                       onClick={() => setCsvViewMode("table")}
-                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[0.6875rem] font-semibold transition-all cursor-pointer ${
                         csvViewMode === "table"
-                          ? "bg-white dark:bg-[#1f2124] text-emerald-600 dark:text-emerald-400 shadow-xs"
-                          : "text-[#444746] dark:text-[#8e918f] hover:text-black dark:hover:text-white"
+                          ? "bg-[color:var(--c-surface)] dark:bg-[color:var(--c-1F2124)] text-emerald-600 dark:text-emerald-400 shadow-xs"
+                          : "text-[color:var(--c-444746)] dark:text-[color:var(--c-8E918F)] hover:text-black dark:hover:text-white"
                       }`}
                     >
                       <FileSpreadsheet className="h-3 w-3" />
@@ -1895,10 +1895,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     </button>
                     <button
                       onClick={() => setCsvViewMode("source")}
-                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[0.6875rem] font-semibold transition-all cursor-pointer ${
                         csvViewMode === "source"
-                          ? "bg-white dark:bg-[#1f2124] text-emerald-600 dark:text-emerald-400 shadow-xs"
-                          : "text-[#444746] dark:text-[#8e918f] hover:text-black dark:hover:text-white"
+                          ? "bg-[color:var(--c-surface)] dark:bg-[color:var(--c-1F2124)] text-emerald-600 dark:text-emerald-400 shadow-xs"
+                          : "text-[color:var(--c-444746)] dark:text-[color:var(--c-8E918F)] hover:text-black dark:hover:text-white"
                       }`}
                     >
                       <Code className="h-3 w-3" />
@@ -1914,10 +1914,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   >
                     <button
                       onClick={() => setSvgViewMode("image")}
-                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[0.6875rem] font-semibold transition-all cursor-pointer ${
                         svgViewMode === "image"
-                          ? "bg-white dark:bg-[#1f2124] text-purple-600 dark:text-purple-400 shadow-xs"
-                          : "text-[#444746] dark:text-[#8e918f]"
+                          ? "bg-[color:var(--c-surface)] dark:bg-[color:var(--c-1F2124)] text-purple-600 dark:text-purple-400 shadow-xs"
+                          : "text-[color:var(--c-444746)] dark:text-[color:var(--c-8E918F)]"
                       }`}
                     >
                       <ImageIcon className="h-3 w-3" />
@@ -1925,10 +1925,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     </button>
                     <button
                       onClick={() => setSvgViewMode("code")}
-                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[0.6875rem] font-semibold transition-all cursor-pointer ${
                         svgViewMode === "code"
-                          ? "bg-white dark:bg-[#1f2124] text-purple-600 dark:text-purple-400 shadow-xs"
-                          : "text-[#444746] dark:text-[#8e918f]"
+                          ? "bg-[color:var(--c-surface)] dark:bg-[color:var(--c-1F2124)] text-purple-600 dark:text-purple-400 shadow-xs"
+                          : "text-[color:var(--c-444746)] dark:text-[color:var(--c-8E918F)]"
                       }`}
                     >
                       <Code className="h-3 w-3" />
@@ -1941,7 +1941,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   <button
                     onClick={handleFormatJson}
                     title={t("topbar.formatJsonTitle")}
-                    className="flex items-center gap-1 h-7 px-2 text-[12px] font-semibold rounded-lg cursor-pointer transition-colors"
+                    className="flex items-center gap-1 h-7 px-2 text-[0.75rem] font-semibold rounded-lg cursor-pointer transition-colors"
                     style={{ color: colors.muted }}
                     onMouseEnter={e => (e.currentTarget.style.background = colors.hover)}
                     onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
@@ -1968,7 +1968,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     <button
                       onClick={cycleFontSize}
                       title={t("topbar.fontSizeTitle", { size: codeFontSize })}
-                      className="flex items-center gap-0.5 h-7 px-2 rounded-lg cursor-pointer transition-colors text-[11px] font-mono font-medium"
+                      className="flex items-center gap-0.5 h-7 px-2 rounded-lg cursor-pointer transition-colors text-[0.6875rem] font-mono font-medium"
                       style={{ color: colors.muted }}
                       onMouseEnter={e => (e.currentTarget.style.background = colors.hover)}
                       onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
@@ -1996,7 +1996,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   <button
                     onClick={handleOpenInO2}
                     title={t("topbar.runTitle")}
-                    className="flex items-center gap-1.5 h-7 px-2.5 text-[12px] font-semibold rounded-lg cursor-pointer transition-all duration-150"
+                    className="flex items-center gap-1.5 h-7 px-2.5 text-[0.75rem] font-semibold rounded-lg cursor-pointer transition-all duration-150"
                     style={{ color: isDark ? "#34d399" : "#059669" }}
                     onMouseEnter={e => {
                       e.currentTarget.style.background = isDark ? "rgba(52,211,153,0.12)" : "rgba(5,150,105,0.08)";
@@ -2012,7 +2012,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   <button
                     onClick={handleEnterEdit}
                     title={t("topbar.editTitle")}
-                    className="flex items-center gap-1.5 h-7 px-2.5 text-[12px] font-semibold rounded-lg cursor-pointer transition-colors duration-150"
+                    className="flex items-center gap-1.5 h-7 px-2.5 text-[0.75rem] font-semibold rounded-lg cursor-pointer transition-colors duration-150"
                     style={{ color: colors.muted }}
                     onMouseEnter={e => (e.currentTarget.style.background = colors.hover)}
                     onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
@@ -2039,7 +2039,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   <button
                     onClick={handleOpenInSystemApp}
                     title={t("topbar.openInSystemViewerTitle", "Open in System App")}
-                    className="flex items-center gap-1.5 h-7 px-2.5 text-[12px] font-semibold rounded-lg cursor-pointer transition-colors duration-150 mr-1"
+                    className="flex items-center gap-1.5 h-7 px-2.5 text-[0.75rem] font-semibold rounded-lg cursor-pointer transition-colors duration-150 mr-1"
                     style={{
                       color: colors.text,
                       background: colors.badgeBg,
@@ -2108,7 +2108,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
                     align="end"
-                    className="w-52 p-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#141518] text-slate-800 dark:text-slate-200 shadow-xl shadow-black/20 dark:shadow-black/80 z-[60]"
+                    className="w-52 p-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-[color:var(--c-surface)] dark:bg-[color:var(--c-141518)] text-slate-800 dark:text-slate-200 shadow-xl shadow-black/20 dark:shadow-black/80 z-[60]"
                   >
                     {isMarkdownFile && textContent !== null && (
                       <DropdownMenuItem
@@ -2168,7 +2168,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                             <WrapText className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
                             {wrapLines ? t("topbar.disableWrap") : t("topbar.enableWrap")}
                           </span>
-                          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                          <span className="text-[0.625rem] font-mono text-slate-500 dark:text-slate-400">
                             {wrapLines ? t("status.wrapOn") : t("status.wrapOff")}
                           </span>
                         </DropdownMenuItem>
@@ -2181,7 +2181,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                             <Type className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
                             {t("topbar.fontSizeTitle", { size: codeFontSize })}
                           </span>
-                          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">{codeFontSize}px</span>
+                          <span className="text-[0.625rem] font-mono text-slate-500 dark:text-slate-400">{codeFontSize}px</span>
                         </DropdownMenuItem>
                       </>
                     )}
@@ -2274,7 +2274,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
             <Loader2 className="h-7 w-7 animate-spin text-blue-500" />
             <div className="flex flex-col items-center gap-2">
               <span
-                className="text-[10px] font-bold font-mono uppercase tracking-widest"
+                className="text-[0.625rem] font-bold font-mono uppercase tracking-widest"
                 style={{ color: colors.muted }}
               >
                 {progress > 0 ? t("loading") : (t("connecting", "Connecting...") || "Connecting...")}
@@ -2295,7 +2295,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                 )}
               </div>
               <span
-                className="text-[11px] font-mono font-medium"
+                className="text-[0.6875rem] font-mono font-medium"
                 style={{ color: colors.muted }}
               >
                 {progress > 0 ? `${Math.round(progress)}%` : "···"}
@@ -2308,7 +2308,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
         {!loading && error && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
             <div
-              className="rounded-2xl px-6 py-4 text-[13px] font-semibold max-w-sm text-center"
+              className="rounded-2xl px-6 py-4 text-[0.8125rem] font-semibold max-w-sm text-center"
               style={{
                 background: colors.errorBg,
                 border: `1px solid ${colors.errorBdr}`,
@@ -2319,7 +2319,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
             </div>
             <button
               onClick={handleDownload}
-              className="px-5 py-2 rounded-xl text-[12px] font-bold bg-blue-600 hover:bg-blue-500 text-white transition-colors duration-150 cursor-pointer"
+              className="px-5 py-2 rounded-xl text-[0.75rem] font-bold bg-blue-600 hover:bg-blue-500 text-white transition-colors duration-150 cursor-pointer"
             >
               {t("downloadInstead")}
             </button>
@@ -2348,10 +2348,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                       {file.name}
                     </h3>
                     <div className="flex items-center gap-2 mb-4">
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-md font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                      <span className="text-[0.6875rem] font-mono px-2 py-0.5 rounded-md font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400">
                         {(ext || "image").toUpperCase()}
                       </span>
-                      <span className="text-[11px] font-mono" style={{ color: colors.muted }}>
+                      <span className="text-[0.6875rem] font-mono" style={{ color: colors.muted }}>
                         {formatSize(file.size)}
                       </span>
                     </div>
@@ -2361,7 +2361,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     <div className="flex items-center gap-3">
                       <button
                         onClick={handleOpenInSystemApp}
-                        className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-[#0b57d0] hover:bg-[#0842a0] text-white shadow-xs transition-colors cursor-pointer"
+                        className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0842A0)] text-white shadow-xs transition-colors cursor-pointer"
                       >
                         <ExternalLink className="h-4 w-4" />
                         {t("unsupported.openInSystem", "Open in System App")}
@@ -2489,7 +2489,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                         onMouseDown={(e) => e.stopPropagation()}
                         onTouchStart={(e) => e.stopPropagation()}
                         onClick={(e) => { e.stopPropagation(); goRelative(-1); }}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full flex items-center justify-center border shadow-xl backdrop-blur-md bg-white/75 dark:bg-[#141518]/90 border-slate-200/50 dark:border-white/[0.06] text-slate-700 dark:text-slate-200 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full flex items-center justify-center border shadow-xl backdrop-blur-md bg-[color:var(--c-surface)]/75 dark:bg-[color:var(--c-141518)]/90 border-slate-200/50 dark:border-white/[0.06] text-slate-700 dark:text-slate-200 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
                       >
                         <ChevronLeft className="h-5 w-5" />
                       </button>
@@ -2499,32 +2499,32 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                         onMouseDown={(e) => e.stopPropagation()}
                         onTouchStart={(e) => e.stopPropagation()}
                         onClick={(e) => { e.stopPropagation(); goRelative(1); }}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full flex items-center justify-center border shadow-xl backdrop-blur-md bg-white/75 dark:bg-[#141518]/90 border-slate-200/50 dark:border-white/[0.06] text-slate-700 dark:text-slate-200 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full flex items-center justify-center border shadow-xl backdrop-blur-md bg-[color:var(--c-surface)]/75 dark:bg-[color:var(--c-141518)]/90 border-slate-200/50 dark:border-white/[0.06] text-slate-700 dark:text-slate-200 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
                       >
                         <ChevronRight className="h-5 w-5" />
                       </button>
-                      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full text-[11px] font-mono font-semibold border shadow-xl backdrop-blur-md bg-white/75 dark:bg-[#141518]/90 border-slate-200/50 dark:border-white/[0.06] text-slate-700 dark:text-slate-200">
+                      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full text-[0.6875rem] font-mono font-semibold border shadow-xl backdrop-blur-md bg-[color:var(--c-surface)]/75 dark:bg-[color:var(--c-141518)]/90 border-slate-200/50 dark:border-white/[0.06] text-slate-700 dark:text-slate-200">
                         {currentIndex + 1} / {imageSiblings.length}
                       </div>
                     </>
                   )}
 
                   {/* Floating bottom controls bar (glassmorphic pill) */}
-                  <div className="absolute bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 flex items-center gap-2.5 px-4 py-2 rounded-full border shadow-xl backdrop-blur-md bg-white/75 dark:bg-[#141518]/90 border-slate-200/50 dark:border-white/[0.06] text-slate-700 dark:text-slate-200 z-20">
+                  <div className="absolute bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 flex items-center gap-2.5 px-4 py-2 rounded-full border shadow-xl backdrop-blur-md bg-[color:var(--c-surface)]/75 dark:bg-[color:var(--c-141518)]/90 border-slate-200/50 dark:border-white/[0.06] text-slate-700 dark:text-slate-200 z-20">
                     <button
                       onClick={zoomOut}
                       title={t("image.zoomOut")}
-                      className="p-1 hover:bg-slate-100 dark:hover:bg-[#1f2124] rounded-lg transition-colors cursor-pointer"
+                      className="p-1 hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] rounded-lg transition-colors cursor-pointer"
                     >
                       <ZoomOut className="h-4 w-4" />
                     </button>
-                    <span className="text-[11px] font-mono font-bold min-w-[40px] text-center">
+                    <span className="text-[0.6875rem] font-mono font-bold min-w-[40px] text-center">
                       {Math.round(zoom * 100)}%
                     </span>
                     <button
                       onClick={zoomIn}
                       title={t("image.zoomIn")}
-                      className="p-1 hover:bg-slate-100 dark:hover:bg-[#1f2124] rounded-lg transition-colors cursor-pointer"
+                      className="p-1 hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] rounded-lg transition-colors cursor-pointer"
                     >
                       <ZoomIn className="h-4 w-4" />
                     </button>
@@ -2532,7 +2532,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     <button
                       onClick={resetZoom}
                       title={t("image.resetZoom")}
-                      className="p-1 hover:bg-slate-100 dark:hover:bg-[#1f2124] rounded-lg transition-colors cursor-pointer"
+                      className="p-1 hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] rounded-lg transition-colors cursor-pointer"
                     >
                       <RotateCcw className="h-4 w-4" />
                     </button>
@@ -2540,14 +2540,14 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     <button
                       onClick={rotateCounterClockwise}
                       title={t("image.rotateCounterClockwise")}
-                      className="p-1 hover:bg-slate-100 dark:hover:bg-[#1f2124] rounded-lg transition-colors cursor-pointer"
+                      className="p-1 hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] rounded-lg transition-colors cursor-pointer"
                     >
                       <RotateCw className="h-4 w-4 -scale-x-100" />
                     </button>
                     <button
                       onClick={rotateClockwise}
                       title={t("image.rotateClockwise")}
-                      className="p-1 hover:bg-slate-100 dark:hover:bg-[#1f2124] rounded-lg transition-colors cursor-pointer"
+                      className="p-1 hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] rounded-lg transition-colors cursor-pointer"
                     >
                       <RotateCw className="h-4 w-4" />
                     </button>
@@ -2572,39 +2572,39 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     }}
                   >
                     <div className="p-4 border-b flex items-center justify-between" style={{ borderColor: colors.border }}>
-                      <span className="text-[12px] font-bold uppercase tracking-wider text-slate-400">{t("details.title")}</span>
+                      <span className="text-[0.75rem] font-bold uppercase tracking-wider text-slate-400">{t("details.title")}</span>
                       <button
                         onClick={() => setShowDetails(false)}
-                        className="p-1 hover:bg-slate-100 dark:hover:bg-[#1f2124] rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                        className="p-1 hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </div>
-                    <div className="p-4 flex flex-col gap-4 overflow-y-auto text-[12px]">
+                    <div className="p-4 flex flex-col gap-4 overflow-y-auto text-[0.75rem]">
                       <div>
-                        <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">{t("details.name")}</div>
+                        <div className="text-slate-400 text-[0.625rem] font-bold uppercase tracking-wider mb-1">{t("details.name")}</div>
                         <div className="font-semibold break-all text-slate-700 dark:text-slate-300">{currentFile.name}</div>
                       </div>
                       <div>
-                        <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">{t("details.dimensions")}</div>
+                        <div className="text-slate-400 text-[0.625rem] font-bold uppercase tracking-wider mb-1">{t("details.dimensions")}</div>
                         <div className="font-semibold text-slate-700 dark:text-slate-300">
                           {dimensions ? `${dimensions.width} × ${dimensions.height} px` : t("details.loadingDimensions")}
                         </div>
                       </div>
                       <div>
-                        <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">{t("details.fileSize")}</div>
+                        <div className="text-slate-400 text-[0.625rem] font-bold uppercase tracking-wider mb-1">{t("details.fileSize")}</div>
                         <div className="font-semibold text-slate-700 dark:text-slate-300">{formatSize(currentFile.size)}</div>
                       </div>
                       <div>
-                        <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">{t("details.mimeType")}</div>
+                        <div className="text-slate-400 text-[0.625rem] font-bold uppercase tracking-wider mb-1">{t("details.mimeType")}</div>
                         <div className="font-mono text-slate-750 dark:text-slate-400">{currentFile.mime}</div>
                       </div>
                       <div>
-                        <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">{t("details.path")}</div>
-                        <div className="font-semibold text-slate-700 dark:text-slate-300 font-mono text-[11px] bg-slate-100 dark:bg-[#161719] px-1.5 py-0.5 rounded border border-slate-200/50 dark:border-white/[0.04] inline-block">{currentFile.folderPath}</div>
+                        <div className="text-slate-400 text-[0.625rem] font-bold uppercase tracking-wider mb-1">{t("details.path")}</div>
+                        <div className="font-semibold text-slate-700 dark:text-slate-300 font-mono text-[0.6875rem] bg-slate-100 dark:bg-[color:var(--c-161719)] px-1.5 py-0.5 rounded border border-slate-200/50 dark:border-white/[0.04] inline-block">{currentFile.folderPath}</div>
                       </div>
                       <div>
-                        <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">{t("details.uploadedAt")}</div>
+                        <div className="text-slate-400 text-[0.625rem] font-bold uppercase tracking-wider mb-1">{t("details.uploadedAt")}</div>
                         <div className="font-semibold text-slate-700 dark:text-slate-300">
                           {new Date(currentFile.uploadedAt).toLocaleString(i18n.language)}
                         </div>
@@ -2636,10 +2636,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     {currentFile.name}
                   </h3>
                   <div className="flex items-center gap-2 mb-4">
-                    <code className="text-[11px] font-mono px-2 py-0.5 rounded-md font-semibold" style={{ background: colors.badgeBg, color: colors.badgeText }}>
+                    <code className="text-[0.6875rem] font-mono px-2 py-0.5 rounded-md font-semibold" style={{ background: colors.badgeBg, color: colors.badgeText }}>
                       {ext.toUpperCase() || currentFile.mime}
                     </code>
-                    <span className="text-[11px] font-mono" style={{ color: colors.muted }}>
+                    <span className="text-[0.6875rem] font-mono" style={{ color: colors.muted }}>
                       {formatSize(currentFile.size)}
                     </span>
                   </div>
@@ -2649,7 +2649,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <button
                       onClick={handleOpenInSystemApp}
-                      className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-[#0b57d0] hover:bg-[#0842a0] text-white shadow-xs transition-colors cursor-pointer"
+                      className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0842A0)] text-white shadow-xs transition-colors cursor-pointer"
                     >
                       <ExternalLink className="h-4 w-4" />
                       {t("media.openInSystemPlayer")}
@@ -2713,7 +2713,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                 >
                   {/* Progress Timeline Slider */}
                   <div className="flex items-center gap-3 w-full">
-                    <span className="text-[10px] font-mono text-white/70 min-w-[35px] text-right">
+                    <span className="text-[0.625rem] font-mono text-white/70 min-w-[35px] text-right">
                       {formatTime(videoCurrentTime)}
                     </span>
                     <input
@@ -2723,9 +2723,9 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                       step={0.1}
                       value={videoCurrentTime}
                       onChange={handleVideoSeek}
-                      className="flex-1 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-blue-500 focus:outline-none"
+                      className="flex-1 h-1 bg-[color:var(--c-surface)]/20 rounded-lg appearance-none cursor-pointer accent-blue-500 focus:outline-none"
                     />
-                    <span className="text-[10px] font-mono text-white/70 min-w-[35px]">
+                    <span className="text-[0.625rem] font-mono text-white/70 min-w-[35px]">
                       {formatTime(videoDuration)}
                     </span>
                   </div>
@@ -2736,7 +2736,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     <div className="flex items-center gap-3.5">
                       <button
                         onClick={togglePlayVideo}
-                        className="p-1 hover:bg-white/10 rounded-lg transition-colors cursor-pointer text-white/90 hover:text-white"
+                        className="p-1 hover:bg-[color:var(--c-surface)]/10 rounded-lg transition-colors cursor-pointer text-white/90 hover:text-white"
                       >
                         {isVideoPlaying ? <Pause className="h-4.5 w-4.5" /> : <Play className="h-4.5 w-4.5" />}
                       </button>
@@ -2744,7 +2744,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                       <button
                         onClick={() => skipVideo(-10)}
                         title={t("media.skipBack")}
-                        className="p-1 hover:bg-white/10 rounded-lg transition-colors cursor-pointer text-white/85 hover:text-white"
+                        className="p-1 hover:bg-[color:var(--c-surface)]/10 rounded-lg transition-colors cursor-pointer text-white/85 hover:text-white"
                       >
                         <SkipBack className="h-4 w-4" />
                       </button>
@@ -2752,18 +2752,18 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                       <button
                         onClick={() => skipVideo(10)}
                         title={t("media.skipForward")}
-                        className="p-1 hover:bg-white/10 rounded-lg transition-colors cursor-pointer text-white/85 hover:text-white"
+                        className="p-1 hover:bg-[color:var(--c-surface)]/10 rounded-lg transition-colors cursor-pointer text-white/85 hover:text-white"
                       >
                         <SkipForward className="h-4 w-4" />
                       </button>
 
-                      <div className="h-4 w-px bg-white/10" />
+                      <div className="h-4 w-px bg-[color:var(--c-surface)]/10" />
 
                       {/* Volume controls */}
                       <div className="flex items-center gap-1.5 group/volume">
                         <button
                           onClick={toggleVideoMute}
-                          className="p-1 hover:bg-white/10 rounded-lg transition-colors cursor-pointer text-white/85 hover:text-white"
+                          className="p-1 hover:bg-[color:var(--c-surface)]/10 rounded-lg transition-colors cursor-pointer text-white/85 hover:text-white"
                         >
                           {isVideoMuted || videoVolume === 0 ? (
                             <VolumeX className="h-4.5 w-4.5" />
@@ -2778,7 +2778,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                           step={0.05}
                           value={isVideoMuted ? 0 : videoVolume}
                           onChange={handleVideoVolumeChange}
-                          className="w-16 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-white hover:accent-blue-500 focus:outline-none transition-all duration-200"
+                          className="w-16 h-1 bg-[color:var(--c-surface)]/20 rounded-lg appearance-none cursor-pointer accent-white hover:accent-blue-500 focus:outline-none transition-all duration-200"
                         />
                       </div>
                     </div>
@@ -2789,7 +2789,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                       <div className="relative">
                         <button
                           onClick={() => setShowSpeedMenu(!showSpeedMenu)}
-                          className="text-[11px] font-mono font-bold px-2 py-1 bg-white/10 hover:bg-white/20 border border-white/5 rounded-lg cursor-pointer transition-colors"
+                          className="text-[0.6875rem] font-mono font-bold px-2 py-1 bg-[color:var(--c-surface)]/10 hover:bg-[color:var(--c-surface)]/20 border border-white/5 rounded-lg cursor-pointer transition-colors"
                         >
                           {videoSpeed === 1 ? "1.0x" : `${videoSpeed}x`}
                         </button>
@@ -2800,7 +2800,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                               <button
                                 key={sp}
                                 onClick={() => handleVideoSpeedChange(sp)}
-                                className={`px-3 py-1 text-left text-[11px] font-mono hover:bg-white/10 transition-colors w-full cursor-pointer ${
+                                className={`px-3 py-1 text-left text-[0.6875rem] font-mono hover:bg-[color:var(--c-surface)]/10 transition-colors w-full cursor-pointer ${
                                   videoSpeed === sp ? "text-blue-400 font-bold" : ""
                                 }`}
                               >
@@ -2813,7 +2813,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
 
                       <button
                         onClick={handleVideoFullscreen}
-                        className="p-1 hover:bg-white/10 rounded-lg transition-colors cursor-pointer text-white/85 hover:text-white"
+                        className="p-1 hover:bg-[color:var(--c-surface)]/10 rounded-lg transition-colors cursor-pointer text-white/85 hover:text-white"
                       >
                         {isVideoFullscreen ? <Minimize className="h-4.5 w-4.5" /> : <Maximize className="h-4.5 w-4.5" />}
                       </button>
@@ -2857,7 +2857,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   className={`flex flex-col items-center gap-6 p-8 rounded-3xl max-w-sm w-full border backdrop-blur-lg shadow-2xl transition-all duration-350 ${
                     isDark
                       ? "bg-slate-900/60 border-slate-800/40 shadow-[0_0_50px_rgba(20,184,166,0.15)]"
-                      : "bg-white/60 border-slate-200/50 shadow-[0_0_40px_rgba(20,184,166,0.1)]"
+                      : "bg-[color:var(--c-surface)]/60 border-slate-200/50 shadow-[0_0_40px_rgba(20,184,166,0.1)]"
                   }`}
                 >
                   {/* Vinyl/CD Disc Layout */}
@@ -2916,12 +2916,12 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   {/* Track Info */}
                   <div className="text-center min-w-0 w-full">
                     <p
-                      className="text-[15px] font-bold truncate leading-snug"
+                      className="text-[0.9375rem] font-bold truncate leading-snug"
                       style={{ color: colors.text }}
                     >
                       {file.name}
                     </p>
-                    <p className="text-[11px] font-semibold mt-1 flex items-center justify-center gap-1.5" style={{ color: colors.muted }}>
+                    <p className="text-[0.6875rem] font-semibold mt-1 flex items-center justify-center gap-1.5" style={{ color: colors.muted }}>
                       <span className="h-1.5 w-1.5 rounded-full bg-teal-500 animate-ping" style={{ animationPlayState: isAudioPlaying ? "running" : "paused" }} />
                       {t("media.audioTrack")}
                     </p>
@@ -2936,9 +2936,9 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                       step={0.1}
                       value={audioCurrentTime}
                       onChange={handleAudioSeek}
-                      className="w-full h-1 bg-slate-200 dark:bg-[#161719] rounded-lg appearance-none cursor-pointer accent-teal-500 dark:accent-teal-400 focus:outline-none"
+                      className="w-full h-1 bg-slate-200 dark:bg-[color:var(--c-161719)] rounded-lg appearance-none cursor-pointer accent-teal-500 dark:accent-teal-400 focus:outline-none"
                     />
-                    <div className="flex items-center justify-between text-[10px] font-mono" style={{ color: colors.muted }}>
+                    <div className="flex items-center justify-between text-[0.625rem] font-mono" style={{ color: colors.muted }}>
                       <span>{formatTime(audioCurrentTime)}</span>
                       <span>{formatTime(audioDuration)}</span>
                     </div>
@@ -2949,7 +2949,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     <button
                       onClick={() => skipAudio(-10)}
                       title={t("media.skipBack")}
-                      className="p-2 hover:bg-slate-100 dark:hover:bg-[#1f2124] rounded-xl transition-colors cursor-pointer"
+                      className="p-2 hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] rounded-xl transition-colors cursor-pointer"
                       style={{ color: colors.muted }}
                     >
                       <SkipBack className="h-5 w-5" />
@@ -2969,7 +2969,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     <button
                       onClick={() => skipAudio(10)}
                       title={t("media.skipForward")}
-                      className="p-2 hover:bg-slate-100 dark:hover:bg-[#1f2124] rounded-xl transition-colors cursor-pointer"
+                      className="p-2 hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] rounded-xl transition-colors cursor-pointer"
                       style={{ color: colors.muted }}
                     >
                       <SkipForward className="h-5 w-5" />
@@ -2982,7 +2982,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={toggleAudioMute}
-                        className="p-1 hover:bg-slate-100 dark:hover:bg-[#1f2124] rounded-lg transition-colors cursor-pointer"
+                        className="p-1 hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] rounded-lg transition-colors cursor-pointer"
                         style={{ color: colors.muted }}
                       >
                         {isAudioMuted || audioVolume === 0 ? (
@@ -2998,7 +2998,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                         step={0.05}
                         value={isAudioMuted ? 0 : audioVolume}
                         onChange={handleAudioVolumeChange}
-                        className="w-16 h-1 bg-slate-200 dark:bg-[#161719] rounded-lg appearance-none cursor-pointer accent-teal-500 dark:accent-teal-400 focus:outline-none"
+                        className="w-16 h-1 bg-slate-200 dark:bg-[color:var(--c-161719)] rounded-lg appearance-none cursor-pointer accent-teal-500 dark:accent-teal-400 focus:outline-none"
                       />
                     </div>
 
@@ -3006,7 +3006,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     <div className="relative">
                       <button
                         onClick={() => setShowAudioSpeedMenu(!showAudioSpeedMenu)}
-                        className="text-[10px] font-mono font-bold px-2.5 py-1 bg-slate-100 dark:bg-[#161719] border border-slate-200/50 dark:border-white/[0.06] rounded-lg cursor-pointer transition-colors hover:dark:bg-[#1f2124]"
+                        className="text-[0.625rem] font-mono font-bold px-2.5 py-1 bg-slate-100 dark:bg-[color:var(--c-161719)] border border-slate-200/50 dark:border-white/[0.06] rounded-lg cursor-pointer transition-colors hover:dark:bg-[color:var(--c-1F2124)]"
                         style={{ color: colors.text }}
                       >
                         {audioSpeed === 1 ? "1.0x" : `${audioSpeed}x`}
@@ -3017,14 +3017,14 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                           className={`absolute bottom-full right-0 mb-2 py-1 w-20 rounded-xl border shadow-xl flex flex-col z-35 animate-in fade-in slide-in-from-bottom-2 duration-150 ${
                             isDark
                               ? "bg-[#141518] border-white/[0.06] text-white"
-                              : "bg-white border-slate-200 text-slate-800"
+                              : "bg-[color:var(--c-surface)] border-slate-200 text-slate-800"
                           }`}
                         >
                           {[0.5, 1, 1.25, 1.5, 2].map((sp) => (
                             <button
                               key={sp}
                               onClick={() => handleAudioSpeedChange(sp)}
-                              className={`px-3 py-1 text-left text-[11px] font-mono hover:bg-slate-100 dark:hover:bg-[#1f2124] transition-colors w-full cursor-pointer ${
+                              className={`px-3 py-1 text-left text-[0.6875rem] font-mono hover:bg-slate-100 dark:hover:bg-[color:var(--c-1F2124)] transition-colors w-full cursor-pointer ${
                                 audioSpeed === sp
                                   ? "text-teal-500 font-bold"
                                   : isDark
@@ -3078,7 +3078,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                 sandbox=""
                 srcDoc={textContent}
                 title={currentFile.name}
-                className="w-full h-full border-0 bg-white"
+                className="w-full h-full border-0 bg-[color:var(--c-surface)]"
               />
             )}
 
@@ -3086,7 +3086,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
             {isTableView && activeTableContent !== null && (
               <div className="absolute inset-0 flex flex-col">
                 {workbookSheets && workbookSheets.length > 1 && (
-                  <div className="shrink-0 flex items-center gap-1 px-3 py-1.5 border-b border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-[#111214] overflow-x-auto no-scrollbar">
+                  <div className="shrink-0 flex items-center gap-1 px-3 py-1.5 border-b border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-[color:var(--c-111214)] overflow-x-auto no-scrollbar">
                     {workbookSheets.map((sheet, idx) => (
                       <button
                         key={`${sheet.name}-${idx}`}
@@ -3163,10 +3163,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     {currentFile.name}
                   </h3>
                   <div className="flex items-center gap-2 mb-4">
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-md font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                    <span className="text-[0.6875rem] font-mono px-2 py-0.5 rounded-md font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">
                       {t("archive.badge", { ext: ext.toUpperCase() })}
                     </span>
-                    <span className="text-[11px] font-mono" style={{ color: colors.muted }}>
+                    <span className="text-[0.6875rem] font-mono" style={{ color: colors.muted }}>
                       {formatSize(currentFile.size)}
                     </span>
                   </div>
@@ -3176,7 +3176,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   <div className="flex items-center gap-3">
                     <button
                       onClick={handleOpenInSystemApp}
-                      className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-[#0b57d0] hover:bg-[#0842a0] text-white shadow-xs transition-colors cursor-pointer"
+                      className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0842A0)] text-white shadow-xs transition-colors cursor-pointer"
                     >
                       <ExternalLink className="h-4 w-4" />
                       {t("archive.openInSystem", "Open in System App")}
@@ -3215,17 +3215,17 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                     border: `1px solid ${colors.border}`,
                   }}
                 >
-                  <div className="h-16 w-16 rounded-2xl bg-slate-100 dark:bg-[#161719] text-slate-500 dark:text-slate-400 flex items-center justify-center mb-4">
+                  <div className="h-16 w-16 rounded-2xl bg-slate-100 dark:bg-[color:var(--c-161719)] text-slate-500 dark:text-slate-400 flex items-center justify-center mb-4">
                     <FallbackIcon className="h-8 w-8" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-base font-bold mb-1 truncate max-w-full" style={{ color: colors.text }}>
                     {currentFile.name}
                   </h3>
                   <div className="flex items-center gap-2 mb-4">
-                    <code className="text-[11px] font-mono px-2 py-0.5 rounded-md font-semibold" style={{ background: colors.badgeBg, color: colors.badgeText }}>
+                    <code className="text-[0.6875rem] font-mono px-2 py-0.5 rounded-md font-semibold" style={{ background: colors.badgeBg, color: colors.badgeText }}>
                       {currentFile.mime || "application/octet-stream"}
                     </code>
-                    <span className="text-[11px] font-mono" style={{ color: colors.muted }}>
+                    <span className="text-[0.6875rem] font-mono" style={{ color: colors.muted }}>
                       {formatSize(currentFile.size)}
                     </span>
                   </div>
@@ -3235,7 +3235,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   <div className="flex items-center gap-3">
                     <button
                       onClick={handleOpenInSystemApp}
-                      className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-[#0b57d0] hover:bg-[#0842a0] text-white shadow-xs transition-colors cursor-pointer"
+                      className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0842A0)] text-white shadow-xs transition-colors cursor-pointer"
                     >
                       <ExternalLink className="h-4 w-4" />
                       {t("unsupported.openInSystem", "Open in System App")}
@@ -3267,13 +3267,13 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
         >
           <div className="flex items-center gap-2 sm:gap-3 whitespace-nowrap">
             {statusParts.map((part, i) => (
-              <span key={i} className="text-[10px] sm:text-[11px] font-mono tracking-tight" style={{ color: colors.muted }}>
+              <span key={i} className="text-[0.625rem] sm:text-[0.6875rem] font-mono tracking-tight" style={{ color: colors.muted }}>
                 {part}
               </span>
             ))}
           </div>
           {isEditMode && (
-            <span className="text-[10px] sm:text-[11px] font-mono whitespace-nowrap pl-2 hidden xs:inline" style={{ color: isDark ? "#4b5563" : "#94a3b8" }}>
+            <span className="text-[0.625rem] sm:text-[0.6875rem] font-mono whitespace-nowrap pl-2 hidden xs:inline" style={{ color: isDark ? "#4b5563" : "#94a3b8" }}>
               {t("status.editorInfo")}
             </span>
           )}

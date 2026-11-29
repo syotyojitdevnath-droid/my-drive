@@ -2,8 +2,7 @@ import { useState } from "react";
 import { logger } from "@/lib/logger";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ChevronRight, Smartphone, Eye, HardDrive, Info, Shield, Languages, Lock, SlidersHorizontal, Palette } from "lucide-react";
-import { useBrandStore } from "@/stores/brandStore";
+import { ArrowLeft, ChevronRight, Smartphone, Eye, HardDrive, Info, Shield, Languages, Lock, SlidersHorizontal, Palette, RefreshCw } from "lucide-react";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { isDesktopStartupSupported } from "@/lib/runtime/desktopStartup";
 import { Button } from "@/components/ui/button";
@@ -11,6 +10,7 @@ import TelegramAccountSection from "@/components/settings/TelegramAccountSection
 import GeneralSection from "@/components/settings/GeneralSection";
 import AppearanceSection from "@/components/settings/AppearanceSection";
 import CustomizationSection from "@/components/settings/CustomizationSection";
+import UpdatesSection from "@/components/settings/UpdatesSection";
 import LanguageSection from "@/components/settings/LanguageSection";
 import StorageSection from "@/components/settings/StorageSection";
 import BackupSection from "@/components/settings/BackupSection";
@@ -18,13 +18,12 @@ import SecuritySection from "@/components/settings/SecuritySection";
 import AboutSection from "@/components/settings/AboutSection";
 import RecoveryDialog from "@/components/settings/RecoveryDialog";
 
-type SectionType = "account" | "backup" | "security" | "general" | "appearance" | "customize" | "language" | "storage" | "about";
+type SectionType = "account" | "backup" | "security" | "general" | "appearance" | "customize" | "language" | "storage" | "updates" | "about";
 
 export default function SettingsPage() {
   const { t } = useTranslation("settings");
   const navigate = useNavigate();
   const isMobile = useIsMobile();
-  const appName = useBrandStore((st) => st.appName) || "TeleDrive";
 
   // Default active section is Telegram Account
   const [activeSection, setActiveSection] = useState<SectionType>("account");
@@ -84,6 +83,12 @@ export default function SettingsPage() {
       label: t("nav.storage"),
       icon: HardDrive,
       component: StorageSection,
+    },
+    {
+      id: "updates" as const,
+      label: t("nav.updates", "Updates"),
+      icon: RefreshCw,
+      component: UpdatesSection,
     },
     {
       id: "about" as const,
@@ -182,7 +187,7 @@ export default function SettingsPage() {
         <Button
           variant="ghost"
           size="icon"
-          className="rounded-full h-10 w-10 hover:bg-[#EDF2FC] dark:hover:bg-[#1f2124] text-[#444746] dark:text-[#C4C7C5] hover:text-[#1F1F1F] dark:hover:text-[#E3E3E3] cursor-pointer transition-colors"
+          className="rounded-full h-10 w-10 hover:bg-[color:var(--c-EDF2FC)] dark:hover:bg-[color:var(--c-1F2124)] text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] hover:text-[color:var(--c-1F1F1F)] dark:hover:text-[color:var(--c-E3E3E3)] cursor-pointer transition-colors"
           onClick={() => {
             if (isMobile && mobileShowContent) {
               setMobileShowContent(false);
@@ -195,8 +200,8 @@ export default function SettingsPage() {
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div className="flex items-center gap-2.5">
-          <img src="/teledrive.png" alt={appName} className="h-7 w-7 object-contain" />
-          <h2 className="text-lg font-semibold tracking-tight text-[#1F1F1F] dark:text-[#E3E3E3]">
+          <img src="/teledrive.png" alt="TeleDrive" className="h-7 w-7 object-contain" />
+          <h2 className="text-lg font-semibold tracking-tight text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)]">
             {isMobile && mobileShowContent
               ? sections.find((s) => s.id === activeSection)?.label ?? t("page.title")
               : t("page.title")}
@@ -219,15 +224,15 @@ export default function SettingsPage() {
                     onClick={() => (isMobile ? handleMobileSelect(sec.id) : setActiveSection(sec.id))}
                     className={`w-full flex items-center justify-between gap-3.5 px-4 h-12 md:h-10 rounded-2xl md:rounded-full text-sm font-medium transition-colors text-left cursor-pointer ${
                       isSelected && !isMobile
-                        ? "bg-[#C2E7FF] dark:bg-[#004A77]/60 text-[#001D35] dark:text-[#C2E7FF] font-semibold"
-                        : "text-[#444746] dark:text-[#C4C7C5] hover:bg-[#F0F4F9] dark:hover:bg-white/[0.04] active:bg-[#F0F4F9] dark:active:bg-white/[0.06] hover:text-[#1F1F1F] dark:hover:text-[#E3E3E3]"
+                        ? "bg-[color:var(--c-C2E7FF)] dark:bg-[color:var(--c-004A77)]/60 text-[color:var(--c-001D35)] dark:text-[color:var(--c-C2E7FF)] font-semibold"
+                        : "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] hover:bg-[color:var(--c-F0F4F9)] dark:hover:bg-white/[0.04] active:bg-[color:var(--c-F0F4F9)] dark:active:bg-white/[0.06] hover:text-[color:var(--c-1F1F1F)] dark:hover:text-[color:var(--c-E3E3E3)]"
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <Icon className={`h-5 w-5 md:h-4.5 md:w-4.5 shrink-0 ${isSelected && !isMobile ? "text-[#0B57D0] dark:text-[#8ab4f8]" : "text-[#444746] dark:text-[#C4C7C5]"}`} />
+                      <Icon className={`h-5 w-5 md:h-4.5 md:w-4.5 shrink-0 ${isSelected && !isMobile ? "text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" : "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]"}`} />
                       <span className="truncate">{sec.label}</span>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[#747775]/60 dark:text-[#9aa0a6]/60 shrink-0 md:hidden" />
+                    <ChevronRight className="h-4 w-4 text-[color:var(--c-747775)]/60 dark:text-[color:var(--c-9AA0A6)]/60 shrink-0 md:hidden" />
                   </button>
                 );
               })}
@@ -279,7 +284,7 @@ export default function SettingsPage() {
             onClick={() => !isLoggingOut && setLogoutDialogOpen(false)}
           />
           {/* Dialog card */}
-          <div className="relative z-10 w-full max-w-sm bg-white dark:bg-[#0d0e11] border border-slate-200 dark:border-white/[0.08] rounded-3xl shadow-2xl p-6 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative z-10 w-full max-w-sm bg-[color:var(--c-surface)] dark:bg-[#0d0e11] border border-slate-200 dark:border-white/[0.08] rounded-3xl shadow-2xl p-6 animate-in fade-in zoom-in-95 duration-200">
             {/* Icon */}
             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-500/20 text-rose-600 dark:text-rose-400 mx-auto mb-4">
               <svg
@@ -297,17 +302,17 @@ export default function SettingsPage() {
               </svg>
             </div>
 
-            <h3 className="text-base font-semibold text-[#1F1F1F] dark:text-[#E3E3E3] text-center mb-1.5">
+            <h3 className="text-base font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] text-center mb-1.5">
               {t("logout.title")}
             </h3>
-            <p className="text-sm text-[#444746] dark:text-[#C4C7C5] text-center leading-relaxed mb-6">
+            <p className="text-sm text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] text-center leading-relaxed mb-6">
               {t("logout.description")}
             </p>
 
             <div className="flex gap-3">
               <Button
                 variant="ghost"
-                className="flex-1 rounded-full h-10 text-sm font-medium border border-slate-300 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 hover:bg-[#F0F4F9] dark:hover:bg-white/[0.06] cursor-pointer"
+                className="flex-1 rounded-full h-10 text-sm font-medium border border-slate-300 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 hover:bg-[color:var(--c-F0F4F9)] dark:hover:bg-white/[0.06] cursor-pointer"
                 disabled={isLoggingOut}
                 onClick={() => setLogoutDialogOpen(false)}
               >

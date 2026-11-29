@@ -1,7 +1,6 @@
 import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
-import { useBrandStore, BRAND_DEFAULTS } from "../stores/brandStore";
 
 /**
  * Translation resources live in `locales/<language>/<namespace>.json`.
@@ -22,66 +21,30 @@ for (const [path, mod] of Object.entries(modules)) {
 
 export const SUPPORTED_LANGUAGES = [
   { code: "en", label: "English" },
-  { code: "pt-BR", label: "Português (Brasil)" },
-  { code: "es", label: "Español" },
-  { code: "zh-TW", label: "繁體中文" },
-  { code: "zh-CN", label: "简体中文" },
-  { code: "hi", label: "हिन्दी" },
-  { code: "fr", label: "Français" },
-  { code: "id", label: "Bahasa Indonesia" },
-  { code: "ja", label: "日本語" },
-  { code: "de", label: "Deutsch" },
-  { code: "ru", label: "Русский" },
+  { code: "bn", label: "বাংলা" },
 ] as const;
 
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]["code"];
 
 export const LANGUAGE_STORAGE_KEY = "teledrive-language";
 
-/** Replaces the built-in app name inside every translated string with the user's custom name. */
-const brandNameProcessor = {
-  type: "postProcessor" as const,
-  name: "brandName",
-  process(value: string) {
-    const name = useBrandStore.getState().appName.trim();
-    if (!name || name === BRAND_DEFAULTS.appName || typeof value !== "string") return value;
-    return value.split(BRAND_DEFAULTS.appName).join(name);
-  },
-};
-
 void i18n
-  .use(brandNameProcessor)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
     fallbackLng: "en",
     supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
-    // "pt" / "pt-PT" system locales fall back to pt-BR before English.
     nonExplicitSupportedLngs: false,
     load: "currentOnly",
     defaultNS: "common",
     ns: Object.keys(resources.en ?? {}),
-    postProcess: ["brandName"],
     interpolation: { escapeValue: false },
     detection: {
       order: ["localStorage", "navigator"],
       lookupLocalStorage: LANGUAGE_STORAGE_KEY,
       caches: ["localStorage"],
-      convertDetectedLanguage: (lng: string) => {
-        const lower = lng.toLowerCase();
-        if (lower.startsWith("pt")) return "pt-BR";
-        if (lower.startsWith("es")) return "es";
-        if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-mo" || lower.includes("hant")) return "zh-TW";
-        if (lower.startsWith("zh")) return "zh-CN";
-        if (lower.startsWith("hi")) return "hi";
-        if (lower.startsWith("fr")) return "fr";
-        if (lower.startsWith("id") || lower.startsWith("in")) return "id";
-        if (lower.startsWith("ja")) return "ja";
-        if (lower.startsWith("de")) return "de";
-        if (lower.startsWith("ru")) return "ru";
-        return lng;
-      },
+      convertDetectedLanguage: (lng: string) => (lng.toLowerCase().startsWith("bn") ? "bn" : lng),
     },
     returnNull: false,
   });

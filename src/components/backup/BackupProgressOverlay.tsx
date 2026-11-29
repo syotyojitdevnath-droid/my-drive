@@ -155,12 +155,12 @@ export function BackupProgressOverlay() {
     state.status === "failed"
       ? "border-rose-300 dark:border-rose-800 bg-rose-50/95 dark:bg-rose-950/70"
       : state.status === "cancelled"
-        ? "border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#141518]"
+        ? "border-slate-200 dark:border-white/[0.06] bg-[color:var(--c-surface)] dark:bg-[color:var(--c-141518)]"
         : isPartial
         ? "border-amber-300 dark:border-amber-800 bg-amber-50/95 dark:bg-amber-950/70"
         : state.status === "done"
           ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50/95 dark:bg-emerald-950/70"
-          : "border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#141518]";
+          : "border-slate-200 dark:border-white/[0.06] bg-[color:var(--c-surface)] dark:bg-[color:var(--c-141518)]";
 
   const iconColor =
     state.status === "failed"
@@ -171,7 +171,7 @@ export function BackupProgressOverlay() {
           ? "text-emerald-600 dark:text-emerald-400"
           : state.status === "cancelled"
           ? "text-slate-500 dark:text-slate-400"
-          : "text-[#0B57D0] dark:text-[#A8C7FA]";
+          : "text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-A8C7FA)]";
 
   return (
     <div
@@ -205,7 +205,7 @@ export function BackupProgressOverlay() {
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-[#1F1F1F] dark:text-[#E3E3E3] truncate">
+            <p className="text-sm font-semibold text-[color:var(--c-1F1F1F)] dark:text-[color:var(--c-E3E3E3)] truncate">
               {title}
             </p>
             {isActive && state.currentFile && (
@@ -221,7 +221,7 @@ export function BackupProgressOverlay() {
                     ? "text-rose-700/80 dark:text-rose-300/80"
                     : state.status === "done"
                       ? "text-emerald-700/80 dark:text-emerald-300/80"
-                      : "text-[#444746] dark:text-[#C4C7C5]",
+                      : "text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)]",
                 )}
                 title={sublabel}
               >
@@ -233,7 +233,7 @@ export function BackupProgressOverlay() {
           <button
             type="button"
             onClick={() => state.clear()}
-            className="h-7 w-7 rounded-full hover:bg-[#F0F4F9] dark:hover:bg-[#1f2124] flex items-center justify-center text-[#444746] dark:text-[#C4C7C5] hover:text-[#1F1F1F] dark:hover:text-[#E3E3E3] shrink-0 transition-colors cursor-pointer"
+            className="h-7 w-7 rounded-full hover:bg-[color:var(--c-F0F4F9)] dark:hover:bg-[color:var(--c-1F2124)] flex items-center justify-center text-[color:var(--c-444746)] dark:text-[color:var(--c-C4C7C5)] hover:text-[color:var(--c-1F1F1F)] dark:hover:text-[color:var(--c-E3E3E3)] shrink-0 transition-colors cursor-pointer"
             aria-label={t("backup.dismiss")}
           >
             <X className="h-4 w-4" />
@@ -243,23 +243,23 @@ export function BackupProgressOverlay() {
         {/* Progress bar (only while active) */}
         {isActive && (
           <div className="px-4 pb-3">
-            <div className="h-1.5 rounded-full bg-slate-200 dark:bg-[#161719] overflow-hidden">
+            <div className="h-1.5 rounded-full bg-slate-200 dark:bg-[color:var(--c-161719)] overflow-hidden">
               {state.total > 0 ? (
                 <div
-                  className="h-full bg-[#0B57D0] dark:bg-[#A8C7FA] transition-all duration-300 ease-out"
+                  className="h-full bg-[color:var(--c-0B57D0)] dark:bg-[color:var(--c-A8C7FA)] transition-all duration-300 ease-out"
                   style={{ width: `${percent}%` }}
                 />
               ) : (
                 // Indeterminate (walking phase): animated shimmer
                 <div
-                  className="h-full w-1/3 bg-[#0B57D0] dark:bg-[#A8C7FA] animate-[indeterminate_1.4s_ease-in-out_infinite]"
+                  className="h-full w-1/3 bg-[color:var(--c-0B57D0)] dark:bg-[color:var(--c-A8C7FA)] animate-[indeterminate_1.4s_ease-in-out_infinite]"
                   style={{ animationName: "indeterminate" }}
                 />
               )}
             </div>
             <div className="flex items-center justify-between mt-1.5">
               {state.total > 0 ? (
-                <p className="text-[10px] font-medium uppercase tracking-wider text-[#747775]">
+                <p className="text-[0.625rem] font-medium uppercase tracking-wider text-[color:var(--c-747775)]">
                   {percent}%
                 </p>
               ) : (
@@ -268,7 +268,7 @@ export function BackupProgressOverlay() {
               <button
                 type="button"
                 onClick={() => cancelBackup()}
-                className="text-[10px] font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                className="text-[0.625rem] font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
               >
                 {t("backup.cancel")}
               </button>
@@ -277,7 +277,7 @@ export function BackupProgressOverlay() {
         )}
         {state.status === "failed" && state.error && (
           <div className="px-4 pb-3 flex items-center gap-2">
-            <p className="text-[11px] text-red-500 truncate">{state.error}</p>
+            <p className="text-[0.6875rem] text-red-500 truncate">{state.error}</p>
           </div>
         )}
       </div>

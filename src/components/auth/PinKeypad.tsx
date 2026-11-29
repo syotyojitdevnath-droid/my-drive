@@ -62,11 +62,11 @@ export function PinKeypad({
           className={cn(
             "h-16 w-16 sm:h-20 sm:w-20 mx-auto rounded-full flex flex-col items-center justify-center cursor-pointer",
             "border border-slate-200/80 dark:border-white/[0.08]",
-            "bg-white/80 dark:bg-white/[0.04] backdrop-blur-md",
+            "bg-[color:var(--c-surface)]/80 dark:bg-white/[0.04] backdrop-blur-md",
             "text-slate-900 dark:text-white shadow-xs",
-            "hover:bg-[#f0f4f9] dark:hover:bg-white/[0.1] hover:border-slate-300 dark:hover:border-white/[0.15]",
+            "hover:bg-[color:var(--c-F0F4F9)] dark:hover:bg-white/[0.1] hover:border-slate-300 dark:hover:border-white/[0.15]",
             "active:scale-95 active:bg-[#e2e8f0] dark:active:bg-white/[0.18]",
-            "outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/60 dark:focus-visible:ring-[#8ab4f8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/60 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             "transition-all duration-150 ease-out",
             "disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
           )}
@@ -75,7 +75,7 @@ export function PinKeypad({
             {digit}
           </span>
           {letters && (
-            <span className="text-[9px] sm:text-[10px] font-semibold tracking-wider text-slate-400 dark:text-slate-500 mt-0.5 leading-none">
+            <span className="text-[0.5625rem] sm:text-[0.625rem] font-semibold tracking-wider text-slate-400 dark:text-slate-500 mt-0.5 leading-none">
               {letters}
             </span>
           )}
@@ -93,7 +93,7 @@ export function PinKeypad({
           "text-slate-500 dark:text-slate-400",
           "hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/[0.06]",
           "active:scale-95 transition-all duration-150 ease-out",
-          "outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/60 dark:focus-visible:ring-[#8ab4f8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/60 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
         )}
       >
@@ -109,11 +109,11 @@ export function PinKeypad({
         className={cn(
           "h-16 w-16 sm:h-20 sm:w-20 mx-auto rounded-full flex flex-col items-center justify-center cursor-pointer",
           "border border-slate-200/80 dark:border-white/[0.08]",
-          "bg-white/80 dark:bg-white/[0.04] backdrop-blur-md",
+          "bg-[color:var(--c-surface)]/80 dark:bg-white/[0.04] backdrop-blur-md",
           "text-slate-900 dark:text-white shadow-xs",
-          "hover:bg-[#f0f4f9] dark:hover:bg-white/[0.1] hover:border-slate-300 dark:hover:border-white/[0.15]",
+          "hover:bg-[color:var(--c-F0F4F9)] dark:hover:bg-white/[0.1] hover:border-slate-300 dark:hover:border-white/[0.15]",
           "active:scale-95 active:bg-[#e2e8f0] dark:active:bg-white/[0.18]",
-          "outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/60 dark:focus-visible:ring-[#8ab4f8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/60 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "transition-all duration-150 ease-out",
           "disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
         )}
@@ -131,10 +131,10 @@ export function PinKeypad({
         aria-label="Submit passcode"
         className={cn(
           "h-16 w-16 sm:h-20 sm:w-20 mx-auto rounded-full flex items-center justify-center cursor-pointer",
-          "text-[#0B57D0] dark:text-[#8ab4f8]",
-          "hover:bg-[#0B57D0]/10 dark:hover:bg-[#8ab4f8]/10",
+          "text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]",
+          "hover:bg-[color:var(--c-0B57D0)]/10 dark:hover:bg-[color:var(--c-8AB4F8)]/10",
           "active:scale-95 transition-all duration-150 ease-out",
-          "outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/60 dark:focus-visible:ring-[#8ab4f8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/60 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
         )}
       >

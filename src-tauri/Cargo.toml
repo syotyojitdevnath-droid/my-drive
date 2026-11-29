@@ -1,6 +1,6 @@
 [package]
 name = "teledrive"
-version = "0.1.5"
+version = "0.1.6"
 description = "A modern, cross-platform, zero-overhead cloud storage application that transforms a private Telegram channel into your own unlimited personal drive"
 authors = ["Syotyojit Dev Nath Ovi"]
 edition = "2021"
@@ -45,6 +45,9 @@ tokio = { version = "1", features = ["sync", "time", "net", "io-util"] }
 
 # Tray icons, autostart, and single-instance locking are desktop-only; keep them
 # off mobile builds so the underlying platform crates are never pulled into Android/iOS.
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-biometric = "2"
+
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
 tauri-plugin-autostart = "2.7.0"

@@ -199,7 +199,7 @@ export const CsvTableViewer = memo(function CsvTableViewer({
             {filterQuery && (
               <button
                 onClick={() => setFilterQuery("")}
-                className="text-[10px] opacity-60 hover:opacity-100 cursor-pointer"
+                className="text-[0.625rem] opacity-60 hover:opacity-100 cursor-pointer"
               >
                 {t("csv.clear")}
               </button>
@@ -243,7 +243,7 @@ export const CsvTableViewer = memo(function CsvTableViewer({
               <tr>
                 {/* Row Number Header corner */}
                 <th
-                  className="sticky left-0 z-30 p-2 text-center text-[10px] font-bold border-b border-r select-none w-14"
+                  className="sticky left-0 z-30 p-2 text-center text-[0.625rem] font-bold border-b border-r select-none w-14"
                   style={{
                     background: isDark ? "#141518" : "#e9eef6",
                     borderColor: isDark ? "rgba(255, 255, 255, 0.04)" : "#d3d7de",
@@ -265,7 +265,7 @@ export const CsvTableViewer = memo(function CsvTableViewer({
                     <div className="flex items-center justify-between gap-1.5">
                       <span className="truncate">{h || t("csv.columnFallback", { letter: getColLetter(i) })}</span>
                       <span
-                        className="text-[9px] font-normal px-1 py-0.5 rounded opacity-60"
+                        className="text-[0.5625rem] font-normal px-1 py-0.5 rounded opacity-60"
                         style={{ background: isDark ? "#1f2124" : "#dfe3eb" }}
                       >
                         {getColLetter(i)}
@@ -296,7 +296,7 @@ export const CsvTableViewer = memo(function CsvTableViewer({
                   >
                     {/* Sticky Row Number */}
                     <td
-                      className="sticky left-0 z-10 p-2 text-center text-[10px] font-bold border-b border-r select-none"
+                      className="sticky left-0 z-10 p-2 text-center text-[0.625rem] font-bold border-b border-r select-none"
                       style={{
                         background: isEven
                           ? isDark
@@ -330,7 +330,7 @@ export const CsvTableViewer = memo(function CsvTableViewer({
                         >
                           <span className="truncate block">{cellVal}</span>
                           {isCopied && (
-                            <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-emerald-500 font-bold text-[10px] flex items-center gap-0.5 bg-emerald-500/10 px-1 rounded">
+                            <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-emerald-500 font-bold text-[0.625rem] flex items-center gap-0.5 bg-emerald-500/10 px-1 rounded">
                               <Check className="h-3 w-3" />
                             </span>
                           )}
@@ -362,7 +362,7 @@ export const CsvTableViewer = memo(function CsvTableViewer({
             </span>
             <button
               onClick={() => setVisibleCount((prev) => prev + 500)}
-              className="px-3 py-1 rounded-lg bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#001d35] hover:opacity-90 transition font-medium cursor-pointer"
+              className="px-3 py-1 rounded-lg bg-[color:var(--c-0B57D0)] dark:bg-[color:var(--c-A8C7FA)] text-white dark:text-[color:var(--c-001D35)] hover:opacity-90 transition font-medium cursor-pointer"
             >
               {t("csv.loadMore", { count: 500, defaultValue: "+500 more" })}
             </button>

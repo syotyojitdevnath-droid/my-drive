@@ -259,10 +259,12 @@ export function LockScreen() {
       ? t("security.lockScreen.faceId", "Unlock with Face ID")
       : biometricsType === "windows_hello"
       ? t("security.lockScreen.windowsHello", "Unlock with Windows Hello")
+      : biometricsType === "generic_biometric"
+      ? t("security.lockScreen.biometric", "Unlock with Biometrics")
       : t("security.lockScreen.deviceCreds", "Unlock with Device Password");
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-between p-6 sm:p-10 select-none bg-white/90 dark:bg-[#090A0D]/95 backdrop-blur-3xl animate-in fade-in duration-200 overflow-y-auto max-h-screen">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-between p-6 sm:p-10 select-none bg-[color:var(--c-surface)]/90 dark:bg-[#090A0D]/95 backdrop-blur-3xl animate-in fade-in duration-200 overflow-y-auto max-h-screen">
       {/* Top TeleDrive emblem & header */}
       <div className="w-full flex items-center justify-between max-w-sm sm:max-w-md">
         <div className="flex items-center gap-2.5">
@@ -277,7 +279,7 @@ export function LockScreen() {
         </div>
 
         <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-xs font-medium text-slate-600 dark:text-slate-300">
-          <Lock className="h-3 w-3 text-[#0B57D0] dark:text-[#8ab4f8]" />
+          <Lock className="h-3 w-3 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)]" />
           <span>{t("security.lockScreen.lockedBadge", "Locked")}</span>
         </div>
       </div>
@@ -291,7 +293,7 @@ export function LockScreen() {
       >
         {/* Animated Avatar / Lock Icon */}
         <div className="relative mb-5">
-          <div className="h-20 w-20 rounded-full bg-[#E8F0FE] dark:bg-[#0B57D0]/20 text-[#0B57D0] dark:text-[#8ab4f8] flex items-center justify-center shadow-inner">
+          <div className="h-20 w-20 rounded-full bg-[color:var(--c-E8F0FE)] dark:bg-[color:var(--c-0B57D0)]/20 text-[color:var(--c-0B57D0)] dark:text-[color:var(--c-8AB4F8)] flex items-center justify-center shadow-inner">
             {mode === "device_biometric" ? (
               <Fingerprint className="h-10 w-10 stroke-[1.6]" />
             ) : (
@@ -345,7 +347,7 @@ export function LockScreen() {
               type="button"
               disabled={isSubmitting || lockoutRemainingSec > 0}
               onClick={() => void unlockWithBiometrics()}
-              className="w-full h-12 rounded-full bg-[#0B57D0] hover:bg-[#0842a0] dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-98 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/60 dark:focus-visible:ring-[#8ab4f8]/60 focus-visible:ring-offset-2"
+              className="w-full h-12 rounded-full bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0842A0)] dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-98 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/60 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/60 focus-visible:ring-offset-2"
             >
               <Fingerprint className="h-5 w-5" />
               <span>{biometryLabel}</span>
@@ -372,7 +374,7 @@ export function LockScreen() {
                     className={cn(
                       "h-4 w-4 rounded-full transition-all duration-200 ease-out",
                       filled
-                        ? "bg-[#0B57D0] dark:bg-[#8ab4f8] scale-110 shadow-xs ring-2 ring-blue-500/20 dark:ring-blue-400/25"
+                        ? "bg-[color:var(--c-0B57D0)] dark:bg-[color:var(--c-8AB4F8)] scale-110 shadow-xs ring-2 ring-blue-500/20 dark:ring-blue-400/25"
                         : "border-2 border-slate-300 dark:border-white/20 bg-transparent scale-100"
                     )}
                   />
@@ -415,7 +417,7 @@ export function LockScreen() {
             <Button
               type="submit"
               disabled={isSubmitting || !passphrase.trim() || lockoutRemainingSec > 0}
-              className="w-full h-11 rounded-xl bg-[#0B57D0] hover:bg-[#0B57D0]/90 text-white font-medium text-sm flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="w-full h-11 rounded-xl bg-[color:var(--c-0B57D0)] hover:bg-[color:var(--c-0B57D0)]/90 text-white font-medium text-sm flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -432,7 +434,7 @@ export function LockScreen() {
         <button
           type="button"
           onClick={() => setForgotDialogOpen(true)}
-          className="text-xs font-medium text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer transition-colors px-2.5 py-1 rounded-lg outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/50 dark:focus-visible:ring-[#8ab4f8]/50"
+          className="text-xs font-medium text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer transition-colors px-2.5 py-1 rounded-lg outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--c-0B57D0)]/50 dark:focus-visible:ring-[color:var(--c-8AB4F8)]/50"
         >
           {t("security.lockScreen.forgot", "Forgot passcode?")}
         </button>
@@ -440,7 +442,7 @@ export function LockScreen() {
 
       {/* Forgot Passcode Recovery Modal */}
       <Dialog open={forgotDialogOpen} onOpenChange={setForgotDialogOpen}>
-        <DialogContent className="rounded-2xl max-w-md p-6 bg-white dark:bg-[#0E1015] border border-slate-200 dark:border-white/10 shadow-2xl">
+        <DialogContent className="rounded-2xl max-w-md p-6 bg-[color:var(--c-surface)] dark:bg-[color:var(--c-0E1015)] border border-slate-200 dark:border-white/10 shadow-2xl">
           <DialogHeader>
             <div className="flex items-center gap-2.5 mb-1.5">
               <div className="h-9 w-9 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 flex items-center justify-center shrink-0">
